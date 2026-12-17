@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Build & caches
+dist/
+build/
+out/
+.next/
+.turbo/
+.cache/
+coverage/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

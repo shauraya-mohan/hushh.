@@ -1,0 +1,1155 @@
+{
+  "id": "story1-lantern-night",
+  "title": "Lantern Night",
+  "tagline": "One rooftop. One midnight lantern. One very stubborn lighting designer.",
+  "characters": [
+    {
+      "id": "rei",
+      "name": "Rei Kurosawa",
+      "role": "Love interest · 23, final-year architecture student and the festival's lighting lead",
+      "accentColor": "#B48CFF",
+      "avatarUrl": "/assets/story1/avatars/rei.webp"
+    },
+    {
+      "id": "mika",
+      "name": "Mika Aoyama",
+      "role": "Side character (stills only) · 24, grad-school TA and Rei's chaotic best friend",
+      "accentColor": "#FF8A5B",
+      "avatarUrl": "/assets/story1/avatars/mika.webp"
+    },
+    {
+      "id": "you",
+      "name": "You",
+      "role": "Player · 22, final-year exchange student on festival crew",
+      "accentColor": "#7FD1C7",
+      "avatarUrl": "/assets/story1/avatars/you.webp"
+    }
+  ],
+  "startNodeId": "n01",
+  "initialState": {
+    "affinity": 3,
+    "flags": []
+  },
+  "nodes": [
+    {
+      "id": "n01",
+      "title": "The Wrong Rooftop",
+      "characterId": "rei",
+      "mood": "guarded",
+      "clipUrl": "/assets/story1/clips/C01_rooftop_idle.mp4",
+      "posterUrl": "/assets/story1/posters/N01.webp",
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "text": "Hoshimi University, last night of the Winter Lantern Festival. The crew sheet says you're assigned to the rooftop. With her."
+        },
+        {
+          "speaker": "rei",
+          "text": "You're the replacement? Great. The last one tripped over my main cable and blacked out half the quad."
+        },
+        {
+          "speaker": "rei",
+          "text": "Touch nothing. Breathe quietly. We light the final lantern at midnight."
+        }
+      ],
+      "choices": [
+        {
+          "id": "help",
+          "label": "Grab the other end of the cable",
+          "intentHint": "sincere, helpful, sweet"
+        },
+        {
+          "id": "tease",
+          "label": "\"So you're the famous Lantern Tyrant.\"",
+          "intentHint": "playful, bold, teasing"
+        },
+        {
+          "id": "snack",
+          "label": "\"I mostly volunteered for the free taiyaki.\"",
+          "intentHint": "goofy, self-deprecating, funny"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n01_help",
+          "label": "Player offers real help",
+          "nextNodeId": "n02",
+          "clipUrl": "/assets/story1/stills/S31_rei_surprised.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "helper"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "...Huh. You actually know how to coil a cable. Fine. Hold this. Don't let go."
+            }
+          ]
+        },
+        {
+          "id": "n01_tease",
+          "label": "Player teases or flirts",
+          "nextNodeId": "n03",
+          "clipUrl": "/assets/story1/stills/S32_rei_smirk.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "teaser"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Tyrant? Bold, for someone standing on my extension cord."
+            }
+          ]
+        },
+        {
+          "id": "n01_snack",
+          "label": "Player jokes or deflects",
+          "nextNodeId": "n04",
+          "clipUrl": "/assets/story1/stills/S33_rei_eyeroll.webp",
+          "affinityDelta": 0,
+          "flagsSet": [
+            "clown"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Unbelievable. ...What flavour?"
+            }
+          ]
+        },
+        {
+          "id": "n01_fallback",
+          "label": "Anything else or rude",
+          "nextNodeId": "n04",
+          "clipUrl": "/assets/story1/stills/S33_rei_eyeroll.webp",
+          "affinityDelta": -1,
+          "flagsSet": [],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Okay. Cool. Stand over there. Far over there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "title": "Tangled Wires",
+      "characterId": "rei",
+      "mood": "soft",
+      "clipUrl": "/assets/story1/clips/C02_wire_hands.mp4",
+      "posterUrl": "/assets/story1/posters/N02.webp",
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "text": "The lantern rig is a knot of fairy lights. Your fingers bump hers more than once."
+        },
+        {
+          "speaker": "rei",
+          "text": "Your hands are freezing. Have you been out here this whole time?"
+        },
+        {
+          "speaker": "rei",
+          "text": "...Hold still. If this sparks, I'm blaming you."
+        }
+      ],
+      "choices": [
+        {
+          "id": "steady",
+          "label": "Steady her hands with yours",
+          "intentHint": "gentle physical reassurance, sincere"
+        },
+        {
+          "id": "compliment",
+          "label": "\"You designed all of this? It's beautiful.\"",
+          "intentHint": "genuine admiration of her work"
+        },
+        {
+          "id": "joke",
+          "label": "\"If I get electrocuted, tell my mom I was brave.\"",
+          "intentHint": "light humour"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n02_steady",
+          "label": "Player steadies her hands",
+          "nextNodeId": "n05",
+          "clipUrl": "/assets/story1/stills/S34_rei_blush.webp",
+          "affinityDelta": 2,
+          "flagsSet": [
+            "steady_hands"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "..."
+            },
+            {
+              "speaker": "rei",
+              "text": "Okay. That helped. Don't make it weird."
+            }
+          ]
+        },
+        {
+          "id": "n02_compliment",
+          "label": "Player compliments her design",
+          "nextNodeId": "n05",
+          "clipUrl": "/assets/story1/stills/S35_rei_softsmile.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "admirer"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "It's three hundred lanterns and zero sleep. But... thanks."
+            }
+          ]
+        },
+        {
+          "id": "n02_joke",
+          "label": "Player jokes",
+          "nextNodeId": "n04",
+          "clipUrl": "/assets/story1/stills/S36_rei_laugh_small.webp",
+          "affinityDelta": 0,
+          "flagsSet": [
+            "clown"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Your mom would say you were annoying. Come on, snack break before I strangle the rig."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "title": "Sparring",
+      "characterId": "rei",
+      "mood": "playful",
+      "clipUrl": "/assets/story1/clips/C03_lean_smirk.mp4",
+      "posterUrl": "/assets/story1/posters/N03.webp",
+      "dialogue": [
+        {
+          "speaker": "rei",
+          "text": "Here's the deal, replacement. There's a test lantern. Whoever lights it first picks the midnight playlist."
+        },
+        {
+          "speaker": "rei",
+          "text": "Loser carries every crate down six flights of stairs."
+        },
+        {
+          "speaker": "rei",
+          "text": "Unless you're scared."
+        }
+      ],
+      "choices": [
+        {
+          "id": "bet",
+          "label": "\"Deal. And when I win, you owe me a dance.\"",
+          "intentHint": "accept with flirty stakes"
+        },
+        {
+          "id": "backdown",
+          "label": "\"I'd rather watch you show off.\"",
+          "intentHint": "smooth, flattering retreat"
+        },
+        {
+          "id": "cheat",
+          "label": "Light it while she's still talking",
+          "intentHint": "chaotic, mischievous"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n03_bet",
+          "label": "Player accepts with stakes",
+          "nextNodeId": "n06",
+          "clipUrl": "/assets/story1/stills/S32_rei_smirk.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "bet_on"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "A dance. Cute. Hope you're good with crates."
+            }
+          ]
+        },
+        {
+          "id": "n03_backdown",
+          "label": "Player flatters",
+          "nextNodeId": "n05",
+          "clipUrl": "/assets/story1/stills/S34_rei_blush.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "admirer"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Wow. Okay. That was smoother than you look."
+            }
+          ]
+        },
+        {
+          "id": "n03_cheat",
+          "label": "Player cheats or causes chaos",
+          "nextNodeId": "n07",
+          "clipUrl": "/assets/story1/stills/S37_rei_shocked.webp",
+          "affinityDelta": 0,
+          "flagsSet": [
+            "clown",
+            "cheated"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "You did NOT just— MIKA. Get up here and witness this crime."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "title": "Taiyaki Diplomacy",
+      "characterId": "rei",
+      "mood": "amused",
+      "clipUrl": "/assets/story1/clips/C04_taiyaki_laugh.mp4",
+      "posterUrl": "/assets/story1/posters/N04.webp",
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "text": "You produce two slightly squashed taiyaki from your coat pocket."
+        },
+        {
+          "speaker": "rei",
+          "text": "Custard? You brought custard?"
+        },
+        {
+          "speaker": "rei",
+          "text": "...Okay. I take back about forty percent of what I said."
+        }
+      ],
+      "choices": [
+        {
+          "id": "share",
+          "label": "Give her the less-squashed one",
+          "intentHint": "small kindness"
+        },
+        {
+          "id": "bribe",
+          "label": "\"Sixty percent for the second one.\"",
+          "intentHint": "playful negotiating"
+        },
+        {
+          "id": "mika",
+          "label": "Wave at the girl yelling from the stairwell",
+          "intentHint": "distracted, curious"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n04_share",
+          "label": "Player is kind",
+          "nextNodeId": "n05",
+          "clipUrl": "/assets/story1/stills/S35_rei_softsmile.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "kind"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "You gave me the good one. ...Noted."
+            }
+          ]
+        },
+        {
+          "id": "n04_bribe",
+          "label": "Player negotiates or flirts",
+          "nextNodeId": "n03",
+          "clipUrl": "/assets/story1/stills/S32_rei_smirk.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "teaser"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Negotiator, huh? Then let's make this interesting."
+            }
+          ]
+        },
+        {
+          "id": "n04_mika",
+          "label": "Player gets distracted",
+          "nextNodeId": "n07",
+          "clipUrl": "/assets/story1/stills/S47_mika_wave.webp",
+          "affinityDelta": 0,
+          "flagsSet": [
+            "met_mika"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "mika",
+              "text": "REI! Is that a BOY on your sacred rooftop?"
+            },
+            {
+              "speaker": "rei",
+              "text": "Please fall down the stairs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "title": "The Sketchbook",
+      "characterId": "rei",
+      "mood": "vulnerable",
+      "clipUrl": "/assets/story1/clips/C05_sketchbook_wind.mp4",
+      "posterUrl": "/assets/story1/posters/N05.webp",
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "text": "A gust flips Rei's sketchbook open at your feet. Lantern studies. Rooftop plans. And a pencil sketch of someone who looks a lot like you."
+        },
+        {
+          "speaker": "rei",
+          "text": "Don't— that's— it's a scale reference. For proportions."
+        },
+        {
+          "speaker": "rei",
+          "text": "Give it back. Please."
+        }
+      ],
+      "choices": [
+        {
+          "id": "gentle",
+          "label": "Hand it back. \"It's really good.\"",
+          "intentHint": "respectful, gentle, sincere"
+        },
+        {
+          "id": "tease",
+          "label": "\"Scale reference. Sure. Can I get a signed copy?\"",
+          "intentHint": "teasing, confident"
+        },
+        {
+          "id": "pretend",
+          "label": "\"I didn't see anything. At all. Nope.\"",
+          "intentHint": "awkward, comedic denial"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n05_gentle",
+          "label": "Player is respectful and sincere",
+          "nextNodeId": "n08",
+          "clipUrl": "/assets/story1/stills/S38_rei_flustered.webp",
+          "affinityDelta": 2,
+          "flagsSet": [
+            "sketch_seen"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "I drew it on day one. Before I knew you'd be... like this."
+            },
+            {
+              "speaker": "you",
+              "text": "Like what?"
+            },
+            {
+              "speaker": "rei",
+              "text": "Annoyingly decent."
+            }
+          ]
+        },
+        {
+          "id": "n05_tease",
+          "label": "Player teases",
+          "nextNodeId": "n06",
+          "clipUrl": "/assets/story1/stills/S32_rei_smirk.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "teaser"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Signed? You'll have to earn it. Test lantern. Now."
+            }
+          ]
+        },
+        {
+          "id": "n05_pretend",
+          "label": "Player denies awkwardly",
+          "nextNodeId": "n07",
+          "clipUrl": "/assets/story1/stills/S36_rei_laugh_small.webp",
+          "affinityDelta": 0,
+          "flagsSet": [
+            "clown"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "You're the worst liar on this campus."
+            },
+            {
+              "speaker": "mika",
+              "text": "(from the stairwell) He really is!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "title": "The Bet",
+      "characterId": "rei",
+      "mood": "competitive",
+      "clipUrl": "/assets/story1/clips/C06_lantern_race.mp4",
+      "posterUrl": "/assets/story1/posters/N06.webp",
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "text": "You both lunge for the test lantern. Two lighters. One wick. Her face is suddenly very close to yours."
+        },
+        {
+          "speaker": "rei",
+          "text": "You're in my light."
+        },
+        {
+          "speaker": "you",
+          "text": "You're in mine."
+        }
+      ],
+      "choices": [
+        {
+          "id": "letwin",
+          "label": "Pull back a millimetre and let her win",
+          "intentHint": "chivalrous, flirty"
+        },
+        {
+          "id": "hold",
+          "label": "Hold her gaze and don't move",
+          "intentHint": "bold, confident tension"
+        },
+        {
+          "id": "blow",
+          "label": "Blow the flame out with a dramatic gasp",
+          "intentHint": "comic sabotage"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n06_letwin",
+          "label": "Player lets her win, flirty",
+          "nextNodeId": "n09",
+          "clipUrl": "/assets/story1/stills/S39_rei_wink.webp",
+          "affinityDelta": 2,
+          "flagsSet": [
+            "too_close"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "You let me win."
+            },
+            {
+              "speaker": "you",
+              "text": "Prove it."
+            },
+            {
+              "speaker": "rei",
+              "text": "...I'll collect my playlist. You can still have your dance."
+            }
+          ]
+        },
+        {
+          "id": "n06_hold",
+          "label": "Player holds the tension",
+          "nextNodeId": "n09",
+          "clipUrl": "/assets/story1/stills/S40_rei_closeup_flustered.webp",
+          "affinityDelta": 2,
+          "flagsSet": [
+            "too_close",
+            "bold"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Okay. You win. I mean— the lantern's lit. Whatever. Stop looking at me like that."
+            }
+          ]
+        },
+        {
+          "id": "n06_blow",
+          "label": "Player sabotages for laughs",
+          "nextNodeId": "n10",
+          "clipUrl": "/assets/story1/stills/S37_rei_shocked.webp",
+          "affinityDelta": 0,
+          "flagsSet": [
+            "clown"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "You absolute gremlin."
+            },
+            {
+              "speaker": "mika",
+              "text": "Photo booth. Both of you. Settle this like adults."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "title": "Mika Interrupts",
+      "characterId": "mika",
+      "mood": "chaotic",
+      "clipUrl": "/assets/story1/clips/C07_rei_pout.mp4",
+      "posterUrl": "/assets/story1/posters/N07.webp",
+      "dialogue": [
+        {
+          "speaker": "mika",
+          "text": "Hi! I'm the best friend. I've heard nothing about you, which means she likes you."
+        },
+        {
+          "speaker": "rei",
+          "text": "Mika."
+        },
+        {
+          "speaker": "mika",
+          "text": "I'm stealing your crew member for the photo booth. Ten minutes. Rei, you can sulk."
+        }
+      ],
+      "choices": [
+        {
+          "id": "go",
+          "label": "Go with Mika (and glance back at Rei)",
+          "intentHint": "playful, makes Rei jealous"
+        },
+        {
+          "id": "stay",
+          "label": "\"Sorry, I promised Rei I'd stay.\"",
+          "intentHint": "loyal, sweet"
+        },
+        {
+          "id": "both",
+          "label": "\"Only if Rei comes too.\"",
+          "intentHint": "inclusive, charming"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n07_go",
+          "label": "Player leaves with Mika",
+          "nextNodeId": "n10",
+          "clipUrl": "/assets/story1/stills/S48_mika_drag.webp",
+          "affinityDelta": -1,
+          "flagsSet": [
+            "jealous_rei"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "(quietly) ...Ten minutes."
+            }
+          ]
+        },
+        {
+          "id": "n07_stay",
+          "label": "Player stays loyal",
+          "nextNodeId": "n08",
+          "clipUrl": "/assets/story1/stills/S35_rei_softsmile.webp",
+          "affinityDelta": 2,
+          "flagsSet": [
+            "loyal"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "mika",
+              "text": "Ohhh. Okay. Okay! I'll leave you two."
+            },
+            {
+              "speaker": "rei",
+              "text": "...You promised?"
+            },
+            {
+              "speaker": "you",
+              "text": "I'm promising now."
+            }
+          ]
+        },
+        {
+          "id": "n07_both",
+          "label": "Player invites Rei",
+          "nextNodeId": "n10",
+          "clipUrl": "/assets/story1/stills/S49_mika_grin.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "photo_trio"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Fine. One photo. One."
+            },
+            {
+              "speaker": "mika",
+              "text": "It's never one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "title": "Lanterns Rise",
+      "characterId": "rei",
+      "mood": "tender",
+      "clipUrl": "/assets/story1/clips/C08_lanterns_rise.mp4",
+      "posterUrl": "/assets/story1/posters/N08.webp",
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "text": "11:58. Across campus, three hundred lanterns lift off the quad. Rei goes quiet beside you."
+        },
+        {
+          "speaker": "rei",
+          "text": "Every year I build this and watch it from up here. Alone. It's kind of the point."
+        },
+        {
+          "speaker": "rei",
+          "text": "This year it's... not alone."
+        }
+      ],
+      "choices": [
+        {
+          "id": "hand",
+          "label": "Offer your hand",
+          "intentHint": "sincere romantic gesture"
+        },
+        {
+          "id": "confess",
+          "label": "\"I asked for the rooftop shift. On purpose.\"",
+          "intentHint": "honest confession"
+        },
+        {
+          "id": "joke",
+          "label": "\"Statistically, one of those is landing on the library.\"",
+          "intentHint": "nervous joke"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n08_hand",
+          "label": "Player offers hand",
+          "nextNodeId": "n11",
+          "clipUrl": "/assets/story1/stills/S41_rei_handhold.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "held_hand"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Your hands are still freezing."
+            },
+            {
+              "speaker": "rei",
+              "text": "(she doesn't let go)"
+            }
+          ]
+        },
+        {
+          "id": "n08_confess",
+          "label": "Player confesses",
+          "nextNodeId": "n11",
+          "clipUrl": "/assets/story1/stills/S38_rei_flustered.webp",
+          "affinityDelta": 2,
+          "flagsSet": [
+            "confessed"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "You did WHAT. Mika said the roster was random."
+            },
+            {
+              "speaker": "rei",
+              "text": "...I'm going to kill her. Later."
+            }
+          ]
+        },
+        {
+          "id": "n08_joke",
+          "label": "Player deflects",
+          "nextNodeId": "n11",
+          "clipUrl": "/assets/story1/stills/S36_rei_laugh_small.webp",
+          "affinityDelta": 0,
+          "flagsSet": [
+            "clown"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "If it hits the dean's office, I'm saying it was your design."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "title": "Too Close",
+      "characterId": "rei",
+      "mood": "charged",
+      "clipUrl": "/assets/story1/clips/C09_jacket_share.mp4",
+      "posterUrl": "/assets/story1/posters/N09.webp",
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "text": "The wind picks up. Rei shivers in her cardigan and pretends she isn't."
+        },
+        {
+          "speaker": "rei",
+          "text": "I'm fine. I'm a lighting designer. I run on spite and warm LEDs."
+        },
+        {
+          "speaker": "you",
+          "text": "Your teeth are chattering."
+        }
+      ],
+      "choices": [
+        {
+          "id": "jacket",
+          "label": "Wrap your jacket around both of you",
+          "intentHint": "bold, warm, flirty"
+        },
+        {
+          "id": "dance",
+          "label": "\"I believe I'm owed a dance.\"",
+          "intentHint": "confident, playful"
+        },
+        {
+          "id": "scarf",
+          "label": "Hand her your scarf and step back",
+          "intentHint": "gentlemanly, sweet"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n09_jacket",
+          "label": "Player shares the jacket",
+          "nextNodeId": "n11",
+          "clipUrl": "/assets/story1/stills/S42_rei_jacket_close.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "shared_jacket",
+            "bold"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "This is a heat-efficiency decision. Purely technical."
+            },
+            {
+              "speaker": "you",
+              "text": "Of course."
+            },
+            {
+              "speaker": "rei",
+              "text": "Don't 'of course' me."
+            }
+          ]
+        },
+        {
+          "id": "n09_dance",
+          "label": "Player claims the dance",
+          "nextNodeId": "n11",
+          "clipUrl": "/assets/story1/stills/S39_rei_wink.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "danced",
+            "bold"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Here? On a roof? With no music?"
+            },
+            {
+              "speaker": "rei",
+              "text": "...Fine. Lead, then."
+            }
+          ]
+        },
+        {
+          "id": "n09_scarf",
+          "label": "Player is gentle and gives space",
+          "nextNodeId": "n11",
+          "clipUrl": "/assets/story1/stills/S35_rei_softsmile.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "kind"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "It smells like taiyaki."
+            },
+            {
+              "speaker": "rei",
+              "text": "I'm keeping it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "title": "Photo Booth Chaos",
+      "characterId": "mika",
+      "mood": "chaotic",
+      "clipUrl": "/assets/story1/clips/C10_photobooth.mp4",
+      "posterUrl": "/assets/story1/posters/N10.webp",
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "text": "Four flashes. Mika's in every frame. Rei photobombs the last one with a peace sign and a look you can't read."
+        },
+        {
+          "speaker": "mika",
+          "text": "Oh, it's 11:57. Isn't someone supposed to light a very important lantern?"
+        },
+        {
+          "speaker": "rei",
+          "text": "...MIKA."
+        }
+      ],
+      "choices": [
+        {
+          "id": "run",
+          "label": "Grab Rei's hand and sprint for the stairs",
+          "intentHint": "impulsive, romantic"
+        },
+        {
+          "id": "strip",
+          "label": "Give Rei the photo strip",
+          "intentHint": "sweet, thoughtful"
+        },
+        {
+          "id": "one_more",
+          "label": "\"One more photo?\"",
+          "intentHint": "oblivious, funny"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n10_run",
+          "label": "Player runs with Rei",
+          "nextNodeId": "n11",
+          "clipUrl": "/assets/story1/stills/S43_rei_running_laugh.webp",
+          "affinityDelta": 2,
+          "flagsSet": [
+            "held_hand"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Six flights! SIX!"
+            },
+            {
+              "speaker": "rei",
+              "text": "(laughing) Don't you dare let go!"
+            }
+          ]
+        },
+        {
+          "id": "n10_strip",
+          "label": "Player gives the photo strip",
+          "nextNodeId": "n11",
+          "clipUrl": "/assets/story1/stills/S35_rei_softsmile.webp",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "photo_strip"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "You look ridiculous in all four."
+            },
+            {
+              "speaker": "rei",
+              "text": "I'm framing it."
+            }
+          ]
+        },
+        {
+          "id": "n10_more",
+          "label": "Player is oblivious",
+          "nextNodeId": "n11",
+          "clipUrl": "/assets/story1/stills/S44_rei_facepalm.webp",
+          "affinityDelta": -1,
+          "flagsSet": [
+            "late"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "We have NINETY SECONDS."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n11",
+      "title": "Midnight",
+      "characterId": "rei",
+      "mood": "decisive",
+      "clipUrl": "/assets/story1/clips/C11_countdown.mp4",
+      "posterUrl": "/assets/story1/posters/N11.webp",
+      "dialogue": [
+        {
+          "speaker": "narrator",
+          "text": "10... 9... 8... The final lantern trembles in your joined hands, or between you, or in Rei's alone."
+        },
+        {
+          "speaker": "rei",
+          "text": "Last chance to say something you mean."
+        },
+        {
+          "speaker": "rei",
+          "text": "3... 2..."
+        }
+      ],
+      "choices": [
+        {
+          "id": "true",
+          "label": "Say what you actually feel",
+          "intentHint": "sincere, romantic"
+        },
+        {
+          "id": "dare",
+          "label": "\"Dare me to stay till sunrise.\"",
+          "intentHint": "bold, teasing"
+        },
+        {
+          "id": "panic",
+          "label": "Panic and say \"Happy New Year\"",
+          "intentHint": "comic, flustered"
+        }
+      ],
+      "allowedCases": [
+        {
+          "id": "n11_sweet",
+          "label": "Sweet ending: sincere + high affinity",
+          "nextNodeId": "end_sweet",
+          "clipUrl": "/assets/story1/clips/C12_end_sweet.mp4",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "ending_sweet"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Then light it with me. Every year. Deal?"
+            }
+          ],
+          "requires": {
+            "minAffinity": 8,
+            "flagsAny": [
+              "sketch_seen",
+              "steady_hands",
+              "held_hand",
+              "loyal",
+              "confessed"
+            ]
+          }
+        },
+        {
+          "id": "n11_bold",
+          "label": "Bold ending: teasing path + affinity",
+          "nextNodeId": "end_bold",
+          "clipUrl": "/assets/story1/clips/C13_end_bold.mp4",
+          "affinityDelta": 1,
+          "flagsSet": [
+            "ending_bold"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "rei",
+              "text": "Sunrise? Bold. I'll allow it. You're carrying the crates, though."
+            }
+          ],
+          "requires": {
+            "minAffinity": 6,
+            "flagsAny": [
+              "too_close",
+              "bold",
+              "shared_jacket",
+              "danced"
+            ]
+          }
+        },
+        {
+          "id": "n11_funny",
+          "label": "Funny ending: fallback / low affinity / panic",
+          "nextNodeId": "end_funny",
+          "clipUrl": "/assets/story1/clips/C14_end_funny.mp4",
+          "affinityDelta": 0,
+          "flagsSet": [
+            "ending_funny"
+          ],
+          "outcomeDialogue": [
+            {
+              "speaker": "you",
+              "text": "Happy New— "
+            },
+            {
+              "speaker": "rei",
+              "text": "It's DECEMBER— oh no. Oh no, it's floating away."
+            }
+          ],
+          "requires": {}
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "end_sweet",
+      "title": "A Lantern for Two",
+      "badge": "Sweet",
+      "description": "The lantern rises from both your hands. Rei rests her head on your shoulder and admits the sketch was never a scale reference. Next year's crew sheet already has your name on it, in her handwriting.",
+      "clipUrl": "/assets/story1/clips/C12_end_sweet.mp4"
+    },
+    {
+      "id": "end_bold",
+      "title": "Dare Accepted",
+      "badge": "Bold",
+      "description": "Forehead to forehead under your shared jacket, Rei steals your scarf, winks, and tells you sunrise is in six hours. 'Try to keep up, replacement.' The screen fades before anyone blinks.",
+      "clipUrl": "/assets/story1/clips/C13_end_bold.mp4"
+    },
+    {
+      "id": "end_funny",
+      "title": "Missed the Countdown",
+      "badge": "Cliffhanger",
+      "description": "The lantern escapes early and drifts straight toward the dean's window. Rei laughs so hard she has to sit down, then texts you at 12:04: 'Same rooftop next year. Don't be late.' To be continued.",
+      "clipUrl": "/assets/story1/clips/C14_end_funny.mp4"
+    }
+  ]
+}

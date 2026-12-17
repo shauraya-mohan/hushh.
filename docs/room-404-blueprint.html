@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room 404: Story Blueprint — Hush</title>
+  <style>
+    :root {
+      --bg: #FFF5F2;
+      --surface: #FFFFFF;
+      --surface-soft: #FCF0EC;
+      --surface-tint: #F7EAE6;
+      --ink: #2A2140;
+      --ink-secondary: #3A2E46;
+      --ink-muted: #6C5F7A;
+      --plum: #6B4E8C;
+      --plum-soft: rgba(107, 78, 140, 0.11);
+      --blush: #E8A69A;
+      --blush-soft: rgba(232, 166, 154, 0.18);
+      --peach: #FFC9A8;
+      --peach-soft: rgba(255, 201, 168, 0.24);
+      --border: rgba(42, 33, 64, 0.10);
+      --border-strong: rgba(42, 33, 64, 0.18);
+      --shadow-sm: 0 1px 2px rgba(42, 33, 64, 0.05);
+      --shadow-md: 0 10px 30px rgba(42, 33, 64, 0.07);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 600px at 90% -10%, rgba(255, 201, 168, 0.28), transparent 60%),
+        radial-gradient(900px 500px at 10% 0%, rgba(107, 78, 140, 0.08), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 245, 242, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--plum), var(--blush));
+      box-shadow: 0 0 0 3px var(--plum-soft);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-links a:hover {
+      background: var(--plum-soft);
+      color: var(--plum);
+    }
+
+    /* Main Editorial Container */
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 28px 96px;
+    }
+
+    /* Hero Header */
+    .hero {
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--plum);
+      background: var(--plum-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.4vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .hero-summary {
+      margin: 0 0 18px;
+      max-width: 820px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .palette-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(42, 33, 64, 0.18);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-note {
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--plum);
+      border-radius: var(--radius-sm);
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 48px;
+      scroll-margin-top: 76px;
+    }
+    .section-head {
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .section-caption {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .body-text {
+      margin: 14px 0;
+      color: var(--ink-secondary);
+      font-size: 15px;
+      max-width: 920px;
+    }
+    .subhead {
+      margin: 24px 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--plum);
+    }
+
+    /* Grids */
+    .grid {
+      display: grid;
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .page { padding: 24px 16px 72px; }
+      .topbar-inner { padding: 10px 16px; }
+    }
+
+    /* Portrait Figures */
+    .portrait-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: zoom-in;
+    }
+    .portrait-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .portrait-frame {
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      background: #1C1629;
+      overflow: hidden;
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .portrait-card figcaption {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 8px 0 18px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--plum);
+      box-shadow: 0 1px 3px rgba(42, 33, 64, 0.12);
+    }
+
+    /* Cards & Properties */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin: 14px 0;
+    }
+    .props-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .prop-row {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .prop-row:first-child { padding-top: 2px; }
+    .prop-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .prop-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--plum);
+    }
+    .prop-value {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+    @media (max-width: 640px) {
+      .prop-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      margin: 14px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    thead th {
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-secondary);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(255, 245, 242, 0.55); }
+    tbody tr.emphasis td {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--ink);
+      border-top: 1.5px solid var(--border-strong);
+    }
+    .align-end { text-align: right; font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-size: 12.5px; }
+
+    /* Flavor Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-normal { background: rgba(42, 33, 64, 0.08); color: var(--ink); }
+    .badge-romantic { background: var(--blush-soft); color: #8A3C36; }
+    .badge-suggestive { background: var(--plum-soft); color: var(--plum); }
+
+    /* Quote & Callout */
+    .quote {
+      margin: 18px 0;
+      padding: 18px 22px;
+      background: linear-gradient(135deg, rgba(107, 78, 140, 0.06), rgba(232, 166, 154, 0.10));
+      border-left: 4px solid var(--plum);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .quote p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .quote footer {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--plum);
+    }
+    .callout {
+      margin: 18px 0;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid rgba(232, 166, 154, 0.55);
+      border-left: 4px solid var(--blush);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+    .callout strong {
+      color: var(--ink);
+      margin-right: 6px;
+    }
+
+    /* Charts & SVG Containers */
+    .viz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin: 16px 0;
+    }
+    .viz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .viz-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    svg text {
+      font-family: var(--font-sans);
+    }
+
+    /* Credit Bars */
+    .bars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 105px;
+      align-items: center;
+      gap: 14px;
+    }
+    .bar-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .bar-track {
+      height: 14px;
+      background: var(--surface-tint);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--plum), var(--blush));
+    }
+    .bar-val {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    @media (max-width: 680px) {
+      .bar-row { grid-template-columns: 1fr; gap: 6px; }
+      .bar-val { text-align: left; }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(24, 18, 36, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 92vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: var(--radius-md);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-caption {
+      color: #FFF5F2;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>Hush · Room 404 Blueprint</span>
+      </a>
+      <nav class="nav-links" aria-label="Blueprint sections">
+        <a href="#visual-style">1. Visual Style</a>
+        <a href="#cast">2. Cast</a>
+        <a href="#state-engine">3. State Engine</a>
+        <a href="#set-pieces">4. Set Pieces</a>
+        <a href="#scene-map">5. Scene Map</a>
+        <a href="#endings">6. Endings</a>
+        <a href="#credits">7. 240 Credits</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="page">
+    <section class="hero">
+      <div class="hero-eyebrow">Hush · Interactive Story Bible</div>
+      <h1>Room 404: Story Blueprint</h1>
+      <p class="hero-summary">
+        Kling 4.5 modern TV anime visual guide, full character dossiers with portraits, state engine, seven set pieces, a branching 22-scene map, six endings, and a 240-credit asset plan.
+      </p>
+      <div class="hero-meta">
+        <div class="palette-bar" title="Soft Blush / Twilight Plum Palette">
+          <span class="swatch" style="background:#6B4E8C" title="#6B4E8C Twilight Plum"></span>
+          <span class="swatch" style="background:#E8A69A" title="#E8A69A Soft Blush"></span>
+          <span class="swatch" style="background:#FFC9A8" title="#FFC9A8 Warm Peach"></span>
+          <span class="swatch" style="background:#2A2140" title="#2A2140 Deep Ink"></span>
+          <span class="swatch" style="background:#3A2E46" title="#3A2E46 Velvet Slate"></span>
+        </div>
+        <span style="font-size:13px;color:var(--ink-muted);">Standalone Interactive Blueprint · Zero External Dependencies</span>
+      </div>
+      <div class="hero-note">
+        All characters are 21 and over. Modern seinen/josei TV anime with realistic adult proportions. The tone is PG-13: steam, silhouettes, borrowed clothes, and held eye contact. Nothing explicit is ever shown. Tension leads, backed by Connection.
+      </div>
+    </section>
+
+    <section id="visual-style" class="section"></section>
+    <section id="cast" class="section"></section>
+    <section id="state-engine" class="section"></section>
+    <section id="set-pieces" class="section"></section>
+    <section id="scene-map" class="section"></section>
+    <section id="endings" class="section"></section>
+    <section id="credits" class="section"></section>
+
+    <footer class="footer">
+      <span>Hush Monorepo · Room 404 Story Blueprint</span>
+      <span>Click any character portrait to inspect full-size</span>
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Portrait viewer">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    // === Exact Story Blueprint Data ===
+    const ACTS = [
+  {
+    id: "a1",
+    label: "Act 1",
+    when: "Gate 12 and The Lie · Friday night",
+    goal: "Meet, get stranded, commit to the lie. End the act on a locked door and one bed.",
+    scenes: [
+      { n: 1, title: "Last Seat at the Bar", where: "Airport lounge bar", beat: "Hana steals your pretzel, then your stool, then wins an argument with a departures board.", shift: "T+4 · C+4", hook: "She rates your small talk 4 out of 10 and asks for a retake.", picks: 3 },
+      { n: 2, title: "Cancelled", where: "Gate 12", beat: "Every screen flips red. Whiteout. Two hundred people rush one desk and she stays seated, recording the noise.", shift: "T+2 · C+3", hook: "She holds the recorder up to your face: say something true, the room is loud enough to hide it.", picks: 3 },
+      { n: 3, title: "Tell Them We're Together", where: "Airline desk", beat: "Only partner vouchers get the last hotel beds; solo travellers get cots at the gate. She grabs your sleeve.", shift: "T+8 · C+2", hook: "Her whisper lands against your ear and the agent is already typing your names as a couple.", picks: 3, sp: "Fake-couple commitment" },
+      { n: 4, title: "The Check-In Whisper", where: "Hotel lobby", beat: "Odile, the night concierge, asks how long you've been married. Hana answers in a different year than you do.", shift: "T+12 · C+3", hook: "One key card. Odile slides it across with two fingers and says, enjoy the honeymoon.", picks: 6, sp: "SP1 Check-In Whisper" },
+      { n: 5, title: "Door Shuts", where: "Room 404", beat: "King bed, radiator knocking, a bathroom latch that clearly has a history. She presses record: room tone, forty seconds.", shift: "T+6 · C+2", hook: "Forty seconds of silence has never been this loud.", picks: 3 }
+    ],
+    samples: [
+      {
+        scene: 1, title: "Last Seat at the Bar", setup: "Hana sits on your stool while you are in the restroom queue, and has already ordered your drink wrong on purpose.",
+        hana: "You were gone eleven minutes. In airport time that's a divorce. I took the stool as part of the settlement.",
+        choices: [
+          { flavor: "Normal", line: "That's my pretzel too. I'm not leaving without a lawyer or a refund.", shift: "T+2 · C+3", reply: "A lawyer. Cute. Sit. You get half the stool and none of the pretzel." },
+          { flavor: "Romantic", line: "Keep the stool. I'll stand if you tell me what you're drinking to.", shift: "T+1 · C+6", reply: "Cancelled flights. And a person who might be interesting. Jury's still out." },
+          { flavor: "Suggestive", line: "You could just ask me to share. Closer is warmer.", shift: "T+7 · C+1", reply: "Closer. Okay. Eight inches. Don't make it weird, I can see your face." }
+        ]
+      },
+      {
+        scene: 3, title: "Tell Them We're Together", setup: "The agent pauses over the voucher screen. Hana has your sleeve in a fist and has not looked at you once.",
+        hana: "Babe, tell the nice lady what we promised each other at the airport. Slowly. With feeling.",
+        choices: [
+          { flavor: "Normal", line: "We promised never to book the last flight of the night. Again.", shift: "T+3 · C+2", reply: "Again. Good. He's improvising. I love him, apparently." },
+          { flavor: "Romantic", line: "That we'd go anywhere as long as it's the same room.", shift: "T+4 · C+5", reply: "She quietly lets go of your sleeve and takes your hand, like she checked it twice." },
+          { flavor: "Suggestive", line: "That I'd stop teasing you in public. Obviously I lied.", shift: "T+10 · C+0", reply: "Her smile stays and her grip does not. Later. You'll pay for that later." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "a2",
+    label: "Act 2",
+    when: "Ground Rules and Morning After · late Friday to Saturday morning",
+    goal: "Rules, tests, a steam-filled accident, a borrowed shirt. Build the first real crack in the act.",
+    scenes: [
+      { n: 6, title: "Ground Rules", where: "Room 404", beat: "One bed, three rules each. She writes hers on hotel stationery and signs it.", shift: "T+5 · C+4", hook: "Rule 3 is crossed out and you can't read what it said.", picks: 3 },
+      { n: 7, title: "Two Truths and a Lie", where: "Minibar floor picnic", beat: "A game she's too good at. You learn her tell. She learns yours.", shift: "T+4 · C+9", hook: "Her third truth is quiet enough that she plays it off as the lie.", picks: 6 },
+      { n: 8, title: "Steam", where: "Bathroom door, Room 404", beat: "The frosted latch sticks. You push. Backlit steam, a towel silhouette, and one second that lasts a week.", shift: "T+10 to T+22 · C-2 to C+6", hook: "Whatever you do next gets remembered. Permanently.", picks: 3, sp: "SP2 Washroom Barge-In" },
+      { n: 9, title: "The Zipper", where: "Room 404", beat: "Her wet jacket zipper jams in front of the window. Your oversized shirt becomes the only dry thing in the room.", shift: "T+14 · C+4", hook: "She walks out in your shirt, sleeves over her hands, and says: do not comment.", picks: 6, sp: "SP3 Stuck Zipper and Borrowed Shirt" },
+      { n: 10, title: "Pillow Wall", where: "Room 404, 2 AM to dawn", beat: "You build the wall together. You wake up with it on the floor and no memory of who moved it.", shift: "T+8 · C+5", hook: "Her feet are on your side. She is awake, and not moving them.", picks: 3 },
+      { n: 11, title: "Flights Pushed to Sunday", where: "Breakfast room", beat: "New itinerary, same lie. Odile has left a welcome basket with a card: for the happy couple.", shift: "T+3 · C+6", hook: "Odile has also left a 2 PM Couples' Itinerary on your door.", picks: 3 }
+    ],
+    samples: [
+      {
+        scene: 7, title: "Two Truths and a Lie", setup: "She has just told you two true things and a lie, and you guessed right. Now it's your turn and she's watching your hands.",
+        hana: "Careful. Your left hand does a thing when you lie. I'm not telling you which thing. That's mine.",
+        choices: [
+          { flavor: "Normal", line: "I've never been on a flight I wasn't nervous about. That one's true. Your turn.", shift: "T+1 · C+6", reply: "Nervous flyer, brave liar. That's a very specific pairing." },
+          { flavor: "Romantic", line: "I told the agent we met a year ago. Part of me wishes we had.", shift: "T+4 · C+9", reply: "She laughs too loudly, then stops. You didn't have to make that one easy." },
+          { flavor: "Suggestive", line: "Truth: I noticed your mouth before your name. Lie: I've stopped.", shift: "T+11 · C+2", reply: "...Lie. Obviously the lie. She turns the recorder off. Not the second one. The first." }
+        ]
+      },
+      {
+        scene: 9, title: "The Zipper", setup: "Her jacket zipper has jammed halfway, and she has frozen hands. You hold the oversized shirt you were going to sleep in.",
+        hana: "I can do this myself. I've done this myself for twenty-three years. It's just currently very, very stuck.",
+        choices: [
+          { flavor: "Normal", line: "Let me hold the bottom. You work the pull. Two-person job.", shift: "T+4 · C+5", reply: "Teamwork. Gross. Fine. Left a little. No, my left." },
+          { flavor: "Romantic", line: "Take the shirt. It's clean, and it's the warmest thing I own.", shift: "T+6 · C+8", reply: "She takes it and looks at the label too long. Thank you, she says, in a voice you haven't heard yet." },
+          { flavor: "Suggestive", line: "I can look away, or I can help. You pick, but pick fast.", shift: "T+13 · C-1", reply: "Eyes on the window. Count to thirty. If you cheat I'll know. I'll hear it." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "a3",
+    label: "Act 3",
+    when: "Playing the Couple · Saturday afternoon to 2 AM",
+    goal: "The big split. Three routes, three flavors of pressure, one blackout where they converge.",
+    scenes: [
+      { n: 12, title: "The Couples' Itinerary", where: "Lobby", beat: "Odile has scheduled you: fireside hour, rooftop soak, a table at the bar. This is your branch point.", shift: "T+4 · C+3", hook: "Pick the day you want to have. Hana pretends not to be reading over your shoulder.", picks: 3, sp: "BRANCH HUB" },
+      { n: 13, title: "Snow Walk", where: "Hotel grounds", beat: "Forty metres of snow, one pair of gloves between you. The route you choose is decided here.", shift: "T+5 · C+6", hook: "Wherever you head next, Theo is already watching from the terrace.", picks: 3 },
+      { n: 14, title: "Rooftop Heat / Fireside Quiet / Theo's Corner", where: "Three variants", beat: "Path A: heated rooftop pool in the snow. Path B: library fireside with a chessboard no one plays. Path C: Theo corners you in the games room.", shift: "A: T+18 · B: C+14 · C: T+8 and C+2", hook: "The act's centrepiece. Each path leaves its own flag behind.", picks: 6, sp: "SP4 Rooftop Snow-Steam" },
+      { n: 15, title: "The Bar Jealousy Bluff", where: "Hotel bar", beat: "Theo arrives and says what he knows: Hana's been single since last spring. Prove it, he says.", shift: "T+14 · C+2 (or C-6 if the bluff fails)", hook: "Ruben puts a bell on the counter. Whoever speaks first loses.", picks: 6, sp: "SP5 Bar Jealousy Bluff" },
+      { n: 16, title: "Last Call", where: "Hotel bar, 11 PM", beat: "Ruben pours two waters and one hard truth. Hana returns from the restroom and the story has changed.", shift: "T+2 · C+10", hook: "She asks: if we didn't have to pretend, what would you have done tonight?", picks: 3 },
+      { n: 17, title: "Blackout and One Blanket", where: "Room 404", beat: "The power dies. Radiator off, wall of snow-light on the window, one blanket, one rule left. Real talk is possible now.", shift: "T+12 · C+12", hook: "She turns the recorder on. It's recording you both breathing.", picks: 6, sp: "SP6 Midnight Power-Outage" },
+      { n: 18, title: "2 AM: Are We Still Pretending?", where: "Room 404, the window seat", beat: "Nobody is performing anymore. She asks the question and gives you thirty seconds to answer it.", shift: "T+16 · C+10", hook: "This single answer locks your ending branch.", picks: 6, sp: "SP7 The Stand-Off" }
+    ],
+    samples: [
+      {
+        scene: 14, title: "Rooftop Heat (Path A)", setup: "Heated pool, falling snow, steam making halos around the lamps. Hana is sitting on the edge with her feet in the water, dress still on.",
+        hana: "Do not make a joke about how this is romantic. I can feel you building it.",
+        choices: [
+          { flavor: "Normal", line: "No joke. The snow's actually kind of quiet. Listen.", shift: "T+4 · C+6", reply: "She tilts her head. Huh. That's the best room tone I've heard in months." },
+          { flavor: "Romantic", line: "I wasn't going to. I was going to say I'm glad it was your sleeve.", shift: "T+8 · C+10", reply: "She looks at the water for five whole seconds. Okay. That was a good one." },
+          { flavor: "Suggestive", line: "Your feet in the water, steam on your shoulders. Yeah, I'm building something.", shift: "T+17 · C+1", reply: "She leans back on both hands. Then build slowly. I have a very small attention span and a very good view." }
+        ]
+      },
+      {
+        scene: 15, title: "The Bar Jealousy Bluff", setup: "Theo has just said, loudly, that he'd love to buy 'the single lady' a drink. Ruben polishes the same glass for the fourth time.",
+        hana: "Don't. He's baiting you. That's how he gets what he wants. Don't, or do, but pick one.",
+        choices: [
+          { flavor: "Normal", line: "She's with me. Next round's on me too, Theo. Good to see you.", shift: "T+6 · C+3", reply: "Calm, boring, convincing. Theo frowns. That's a win." },
+          { flavor: "Romantic", line: "Come here. I'll say it properly. She's not 'single', she's mine to worry about.", shift: "T+9 · C+8", reply: "She lets you tuck her hair, forgets the audience, and bites her lip on the wrong side." },
+          { flavor: "Suggestive", line: "Kiss for the room, or kiss for me? Your call, one breath, then back to the bar.", shift: "T+22 · C+0 (flag: bar_kiss_bluff)", reply: "She doesn't answer in words. Her hand finds your collar. The camera cuts to Ruben not watching." }
+        ]
+      },
+      {
+        scene: 17, title: "Blackout and One Blanket", setup: "The lights are gone. Snow-light only. The radiator ticks, cooling, and Hana is wearing your shirt and holding the only blanket.",
+        hana: "Rules say split the blanket evenly. Rules didn't account for one blanket. Rules are being flexible tonight.",
+        choices: [
+          { flavor: "Normal", line: "Take it. I'll run the radiator loop with my coat. Two hours, tops.", shift: "T+2 · C+7", reply: "She pulls it aside anyway. You are not freezing for a rule I wrote." },
+          { flavor: "Romantic", line: "We share it. Not a bit, not a bluff. Cold is cold.", shift: "T+8 · C+11", reply: "She shifts to make room. For the record, my feet are freezing. For the record, I don't mind." },
+          { flavor: "Suggestive", line: "Come here. I'll bring the heat, you bring the rules.", shift: "T+16 · C+0 (flag: blanket_shared)", reply: "Her laugh catches. Rule four: you don't say things like that and expect me to answer calmly." }
+        ]
+      },
+      {
+        scene: 18, title: "2 AM: Are We Still Pretending?", setup: "She has turned the recorder on and put it between you on the window seat. Nobody is making a joke.",
+        hana: "Thirty seconds. Are we still pretending? And if you say yes, I need you to mean the yes you say out loud.",
+        choices: [
+          { flavor: "Normal", line: "Part of it was never pretend. I just don't know how to say which part.", shift: "T+6 · C+10 (stand_off_answer: honest)", reply: "That's the most uncomfortable honest thing I've heard. Thank you." },
+          { flavor: "Romantic", line: "No. I haven't been pretending since the zipper. Maybe since the bar.", shift: "T+10 · C+14 (stand_off_answer: all-in)", reply: "She stops the recording and holds it. You don't want that on tape. Neither do I. Say it again." },
+          { flavor: "Suggestive", line: "I stopped pretending the second you walked out in my shirt.", shift: "T+18 · C+3 (stand_off_answer: heat)", reply: "Her pulse is visible at her throat. Then don't talk. She takes the recorder off the seat and the screen cuts to the window." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "a4",
+    label: "Act 4",
+    when: "Flights Reopen · Sunday morning",
+    goal: "Phones buzz. Everything you built gets cashed in as one decision at a time.",
+    scenes: [
+      { n: 19, title: "5 AM: Phones Buzz", where: "Room 404", beat: "Both screens light up with boarding passes. She reads hers three times. You read yours once.", shift: "T+4 · C+5", hook: "She has a voicemail scheduled to send at 9 AM. Does she tell you why?", picks: 3 },
+      { n: 20, title: "Checkout", where: "Lobby", beat: "Odile pays you the dryest compliment of the weekend and gives a verdict depending on your flags.", shift: "T+2 · C+4", hook: "She tells you which door in the lobby leads to the shuttle and which leads back upstairs.", picks: 3 },
+      { n: 21, title: "The Shuttle Seat", where: "Airport shuttle", beat: "Two seats, one armrest. Hana puts the recorder in your pocket without asking.", shift: "T+6 · C+6", hook: "She falls quiet at the gate sign. It lights up: final call.", picks: 3 },
+      { n: 22, title: "Gate 12, Again", where: "Gate 12", beat: "The room where it began. The final fork. Your last move, plus a free-text line.", shift: "Final scoring", hook: "Whatever you say, it goes to the ending resolver.", picks: 6, sp: "ENDING RESOLVER" }
+    ],
+    samples: [
+      {
+        scene: 22, title: "Gate 12, Again", setup: "Final boarding call. She stands at the line holding her boarding pass in one hand and the recorder in the other.",
+        hana: "I don't say goodbye. That's a rule. I've never broken it. Go ahead and give me a reason.",
+        choices: [
+          { flavor: "Normal", line: "Text me when you land. Lots of cities have flights. I'll find one.", shift: "C+6 (Strangers or Same City)", reply: "A plan that's boring. She almost smiles. I'll text you the room tone." },
+          { flavor: "Romantic", line: "Don't board yet. Tell me where you're really going, and I'll tell you what I'd skip a flight for.", shift: "C+12 (Missed Flight if the secret was learned)", reply: "Her hand loosens on the pass. Okay. Sit. This is going to take longer than boarding." },
+          { flavor: "Suggestive", line: "One more night. Or one more kiss to remember. Either one makes me miss this flight.", shift: "T+14 (One More Night if Tension is 80 or more)", reply: "She looks at the gate. Then at you. Then pockets her boarding pass. Don't let me regret it." }
+        ]
+      }
+    ]
+  }
+];
+
+const FLAGS = [
+  { flag: "washroom_reaction", values: "respectful · deflected · lingered", setIn: "Scene 8", effect: "Changes Hana's tone for the rest of the game and sets up a payback beat in Scene 14 or 17. Lingered adds a Tension bonus; respectful adds Connection." },
+  { flag: "bar_kiss_bluff", values: "none · cheek · kissed · failed", setIn: "Scene 15", effect: "Kissed unlocks One More Night. Failed, with Theo challenged, opens Cover Blown." },
+  { flag: "learned_real_secret", values: "true · false", setIn: "Scene 17 or 18 (requires Connection 55 or higher)", effect: "Required for Missed Flight and Same City Next Week. Without it, Hana stays elusive at Gate 12." },
+  { flag: "pillow_wall_status", values: "up · fell · never_built", setIn: "Scene 10", effect: "Never built gives a Tension bump in Scene 10 and a more charged blanket scene. Up keeps Hana comfortable and lowers the stakes." },
+  { flag: "borrowed_shirt", values: "true · false", setIn: "Scene 9", effect: "If true, Hana wears it in Scenes 10 to 18, and returns it (or doesn't) at Gate 12. The strongest visual callback in the game." },
+  { flag: "odile_ally", values: "true · false", setIn: "Scenes 4, 11, 20", effect: "True gives you a spare blanket, an early shuttle, or a verdict that tips a borderline ending. False means no help." },
+  { flag: "theo_challenged", values: "ignored · handled · escalated", setIn: "Scenes 14 and 15", effect: "Escalated plus a failed bluff triggers Cover Blown. Handled can turn Theo into an ally." },
+  { flag: "stand_off_answer", values: "honest · all_in · heat · dodge", setIn: "Scene 18", effect: "The main fork into Act 4. Dodge pushes toward Ghost at Gate 12." }
+];
+
+const TENSION_BANDS = [
+  ["0 to 29", "Polite", "Hana uses full sentences, the room is cold, jokes stay public."],
+  ["30 to 59", "Charged", "Shared glances, short pauses, her tells start to show."],
+  ["60 to 79", "Electric", "Lines get unfinished, proximity beats change, the camera drifts to hands."],
+  ["80 to 100", "Combustible", "Suggestive endings unlock. Safe choices feel loud. Hana dares you."]
+];
+const CONNECTION_BANDS = [
+  ["0 to 29", "Strangers", "She answers questions with questions."],
+  ["30 to 54", "Allies", "She starts giving small true things. Inside jokes."],
+  ["55 to 79", "Close", "The secret becomes available. She says your name."],
+  ["80 to 100", "Known", "She drops the performance. She asks for something."]
+];
+
+const TRAJ_T = [6, 9, 18, 30, 34, 40, 44, 64, 76, 58, 56, 60, 66, 80, 86, 72, 90, 94, 62, 66, 72, 78];
+const TRAJ_C = [5, 9, 11, 14, 17, 22, 34, 38, 46, 50, 58, 60, 64, 68, 72, 78, 84, 88, 90, 92, 94, 96];
+
+const SETPIECES = [
+  { id: "sp1", label: "1 Check-In Whisper", act: "Act 1", scene: "Scene 4", where: "Hotel lobby, 11:40 PM", staging: "Hana leans over the desk, lips almost on your ear, while Odile watches in the mirror behind the counter. Camera holds on the gap between faces.", choices: "Fake an anniversary date, defer to her, or squeeze her hand and talk over her.", state: "T+12 · C+3. Sets odile_ally if you ask Odile a question.", clip: "Close-up on two faces, Odile's reflection, the key card sliding across marble. 7.5 credits." },
+  { id: "sp2", label: "2 Washroom Barge-In", act: "Act 2", scene: "Scene 8", where: "Room 404 bathroom, late Friday", staging: "The old latch sticks and you shoulder through. Backlit steam, a towel silhouette behind frosted glass, a long soft beat. Nothing is shown, only suggested. Her eyes meet yours and the music drops out.", choices: "Three reactions, one permanent flag.", state: "T+10 to T+22. Sets washroom_reaction. Payback beat in Scene 14 or 17.", clip: "Steam, backlight, frosted glass, door handle, her voice off-screen. 7.5 credits." },
+  { id: "sp3", label: "3 Stuck Zipper and Shirt", act: "Act 2", scene: "Scene 9", where: "Room 404, by the window", staging: "Wet jacket, stuck zipper, frozen fingers. You offer your shirt. She walks out in it, sleeves over her hands, turning slowly so you can see it fits.", choices: "Help her with the zipper, give her the shirt, or offer to look away.", state: "T+14 · C+4. Sets borrowed_shirt.", clip: "Medium shot, her silhouette in the window, the oversized shirt, a half-smile at the hem. 7.5 credits." },
+  { id: "sp4", label: "4 Rooftop Snow-Steam", act: "Act 3", scene: "Scene 14, Path A", where: "Rooftop heated pool", staging: "Snow falling into steam, lamps with halos, her feet in the water, a dress that is still very much on. Camera lingers on shoulders, collarbone, the gap between your hands on the edge.", choices: "A quiet observation, a sincere line, or a slow tease.", state: "T+8 to T+17. If washroom_reaction is lingered, Hana brings back the payback beat here.", clip: "Slow push-in through steam, snow on her shoulders. 7.5 credits." },
+  { id: "sp5", label: "5 Bar Jealousy Bluff", act: "Act 3", scene: "Scene 15", where: "Hotel bar, 10:15 PM", staging: "Theo says out loud that Hana is single. Ruben rings the bell. The only way out is to sell the couple or lose it all.", choices: "Handle Theo calmly, show real tenderness, or kiss her for the room (or not).", state: "T+6 to T+22. Sets bar_kiss_bluff and theo_challenged.", clip: "Stool turn, collar grab, cut away to Ruben. 7.5 credits." },
+  { id: "sp6", label: "6 Midnight Blackout and Blanket", act: "Act 3", scene: "Scene 17", where: "Room 404, midnight", staging: "The power dies mid-sentence. Snow-light fills the room, the radiator ticks cold. One blanket. She turns on the recorder and the two of you listen to yourselves breathing.", choices: "Give her the blanket, share it, or invite her closer.", state: "T+12 · C+12. Opens the real talk, where learned_real_secret can unlock.", clip: "Window light, blanket edge, recorder LED. 7.5 credits." },
+  { id: "sp7", label: "7 The 2 AM Stand-Off", act: "Act 3", scene: "Scene 18", where: "Room 404 window seat, 2 AM", staging: "Thirty seconds on the clock. She puts the recorder between you. No jokes, no audience, nothing to hide behind. The camera never cuts away from her face.", choices: "Honest, all-in, or heat. A dodge is a fourth option.", state: "T+6 to T+18 · C+3 to C+14. Locks stand_off_answer.", clip: "Held two-shot, her pulse in the throat, the window's snow-light. 7.5 credits." }
+];
+
+const WASHROOM = [
+  ["respectful", "Back out, eyes on the ceiling, apologise through the door.", "T+10 · C+6", "Hana: Knock. Like a person. Then, very quietly, thank you. Connection bonus; Scene 14 payback becomes a gentle joke."],
+  ["deflected", "Crack a joke and retreat with a bad pun.", "T+12 · C+3", "Hana, through the door: Do not narrate. Do not narrate. A pillow flies when you come out. Neutral flag, funniest version."],
+  ["lingered", "A beat too long before you look away.", "T+22 · C-2", "Hana: Eyes. Up. Her voice shakes. Payback arrives in Scene 14, and Tension opens at a higher baseline for every later scene."]
+];
+
+const ENDINGS = [
+  { id: "e1", label: "Missed Flight", flavor: "True Romance", unlock: "Connection 75 or more, Tension 55 or more, learned_real_secret, stand_off_answer honest or all_in.", clip: "Gate 12 at dawn. Hana tears the voicemail's send time off her phone's screen and plays you the recording from the blackout instead.", payoff: "She tells you the real destination, the one-way ticket, the mother she hasn't told. She stays one more day, then books a later flight. You are her first goodbye, and she doesn't say it.", replay: "Replay to hear the full 9 AM voicemail she wrote for her mother. It has a different last line depending on your Scene 18 answer.", point: { label: "Missed Flight", x: 0.7, y: 0.87 } },
+  { id: "e2", label: "One More Night", flavor: "Electric Slow-Burn", unlock: "Tension 80 or more, Connection 45 to 74, bar_kiss_bluff kissed, stand_off_answer heat.", clip: "The shuttle door closes without you. Hana pockets the boarding pass and drags you back toward the hotel in the snow.", payoff: "Off-screen, in the best way. A fade into the Room 404 sign, the radiator humming, a Do Not Disturb card swinging on the handle.", replay: "She leaves a cliffhanger note on the nightstand. Replay to find out what it says when Connection is higher.", point: { label: "One More Night", x: 0.9, y: 0.62 } },
+  { id: "e3", label: "Same City Next Week", flavor: "Warm Slow-Burn", unlock: "Connection 65 or more, Tension under 55, learned_real_secret, stand_off_answer honest.", clip: "Airport doors, a shared coffee, her boarding pass in one hand and your number scribbled on her wrist in the other.", payoff: "She doesn't say goodbye. She says see you Tuesday. A quiet, earned promise, one scene of warm light and the sound of a recorder clicking off.", replay: "The tone is warm, not electric. Replay with higher Tension to see how the same scene turns into Missed Flight.", point: { label: "Same City Next Week", x: 0.4, y: 0.78 } },
+  { id: "e4", label: "Cover Blown", flavor: "Chaotic Wildcard", unlock: "theo_challenged escalated, bar_kiss_bluff failed, or three or more lies caught. Any Tension or Connection in the middle band.", clip: "The lobby at checkout: Theo, Odile, Ruben, and the airline agent all in one frame as Theo says the quiet part loudly.", payoff: "Mortification, then laughter. Odile hands you both a receipt for the honeymoon basket. You walk out of the hotel as the least convincing couple alive, and weirdly closer than before.", replay: "The funniest ending. Replay to find the version where Odile saves you (odile_ally).", point: { label: "Cover Blown", x: 0.5, y: 0.45 } },
+  { id: "e5", label: "Ghost at Gate 12", flavor: "Bittersweet Tease", unlock: "Tension 60 or more with Connection under 40, or stand_off_answer dodge, or rattled_hana active at Scene 22.", clip: "Gate 12, one empty stool, a boarding-pass stub on the counter, a pretzel with a note.", payoff: "She's gone. The note says: I'm bad at this. Ask me again. Tension without trust. A hook for replay.", replay: "Replay the Scene 18 answer and a single sentence changes everything. The ending shows a ghost of what could have been.", point: { label: "Ghost at Gate 12", x: 0.78, y: 0.22 } },
+  { id: "e6", label: "Strangers With a Story", flavor: "Grounded", unlock: "Tension under 45 and Connection under 45 at Scene 22.", clip: "A friendly handshake at the gate, a smile, a plane window. In the last frame, you tell the story to someone.", payoff: "No kiss, no promise. A weekend that mattered, and a story that gets better every time you tell it. Honest, a bit wistful.", replay: "The baseline. Every other ending feels bigger because this one exists.", point: { label: "Strangers With a Story", x: 0.2, y: 0.2 } }
+];
+
+const ASSETS = [
+  { item: "Soul 2.0 stills (dialogue beats, expressions, reactions)", qty: 210, unit: 0.12, note: "About 9 per scene across 22 scenes, plus cast reference sheets." },
+  { item: "Ambient looping clips (bar, gate, room by day, room at night, rooftop, lobby)", qty: 6, unit: 7.5, note: "Reused across scenes with different stills and subtitle layers." },
+  { item: "Signature set piece clips (SP1 to SP7)", qty: 7, unit: 7.5, note: "Washroom reactions use one clip plus three Soul stills." },
+  { item: "Ending clips (6 alternate endings)", qty: 6, unit: 7.5, note: "One bespoke clip per ending." },
+  { item: "Reroll buffer (bad generations)", qty: 5, unit: 7.5, note: "About 10 percent of all clips redone." }
+];
+
+const NODES = [
+  { id: "a1", label: "Act 1: Gate 12 and The Lie", detail: "Scenes 1 to 5 · Friday night", kind: "box", series: 0 },
+  { id: "a2", label: "Act 2: Ground Rules", detail: "Scenes 6 to 11 · Washroom, zipper, pillow wall", kind: "box", series: 0 },
+  { id: "hub", label: "Scene 12: how do you play the couple?", kind: "decision" },
+  { id: "pa", label: "Path A: Rooftop Heat", detail: "Tension-led · snow-steam", kind: "box", series: 1 },
+  { id: "pb", label: "Path B: Fireside Quiet", detail: "Connection-led · library", kind: "box", series: 2 },
+  { id: "pc", label: "Path C: Theo's Corner", detail: "Bluff-led · pressure", kind: "box", series: 3 },
+  { id: "conv", label: "Scenes 15 to 18: Bar, Blackout, Stand-Off", detail: "Paths reconverge with different flags", kind: "box", series: 0 },
+  { id: "a4", label: "Act 4: Flights Reopen", detail: "Scenes 19 to 22 · Gate 12 resolver", kind: "decision" },
+  { id: "e1", label: "Missed Flight", kind: "terminal" },
+  { id: "e2", label: "One More Night", kind: "terminal" },
+  { id: "e3", label: "Same City Next Week", kind: "terminal" },
+  { id: "e4", label: "Cover Blown", kind: "terminal" },
+  { id: "e5", label: "Ghost at Gate 12", kind: "terminal" },
+  { id: "e6", label: "Strangers With a Story", kind: "terminal" }
+];
+const EDGES = [
+  { from: "a1", to: "a2" },
+  { from: "a2", to: "hub" },
+  { from: "hub", to: "pa", label: "bold" },
+  { from: "hub", to: "pb", label: "warm" },
+  { from: "hub", to: "pc", label: "face Theo" },
+  { from: "pa", to: "conv" },
+  { from: "pb", to: "conv" },
+  { from: "pc", to: "conv" },
+  { from: "pc", to: "e4", label: "bluff fails", dashed: true },
+  { from: "conv", to: "a4" },
+  { from: "a4", to: "e1", label: "C75+ and secret" },
+  { from: "a4", to: "e2", label: "T80+ and kiss" },
+  { from: "a4", to: "e3", label: "C65+ and T under 55" },
+  { from: "a4", to: "e5", label: "T60+ and C under 40" },
+  { from: "a4", to: "e6", label: "both under 45" }
+];
+
+
+const VISUAL_GUIDE = [
+  ["Inspiration benchmark", "Anchored directly to the Instagram reel reference (DhBopTroUdc): high-budget 2D theatrical Japanese anime film stills combining crisp hand-drawn character cel art with richly painted, tactile atmospheric environments."],
+  ["Medium and linework", "Confident hand-drawn dark charcoal ink outlines and clean two-tone cel shading on characters, set inside lush, painterly 2D backgrounds (hand-painted wood grain, frosted glass, snow, brass lamps) with delicate 35mm anime film grain. Never 3D plastic, never glossy airbrushed skin."],
+  ["Adult proportions (21+)", "Realistic adult anime-film bone structure, natural jawlines, defined collarbones, expressive dark eyes with clean hand-drawn highlights. Zero chibi, zero moe, zero juvenile styling."],
+  ["Dual-tone chiaroscuro", "Signature lighting straight from the reference reel: cool cobalt-blue winter snowlight streaming in diagonal volumetric god rays with floating dust and snow motes through frosted windows, balanced against rich warm amber tungsten interior glow (bar lamps, bedside lamp, fireplace) and soft optical bloom."],
+  ["Key frame pipeline", "Character portraits locked via OpenAI gpt-image-2 (1024×1536, high quality) as crisp 2D key frames before passing into Kling 4.5 / Higgsfield video animation so faces and ink weight stay on model across takes."],
+  ["Prompt formula", "Theatrical 2D anime film still style line + Subject & wardrobe + Dual-tone snow-blue god rays vs. warm amber glow + Richly painted environment + Avoid (3D render, glossy skin, photorealism, chibi, text)."]
+];
+
+
+
+
+const CAST = [
+  {
+    id: "hana",
+    label: "Hana Sato",
+    age: "23",
+    role: "The lead. Freelance field recordist from outside Hamilton who records 40 seconds of room tone in every room she sleeps in.",
+    portraits: [
+      { src: "../assets/characters/room-404/hana-airport.png", alt: "Hana Sato in the airport lounge bar during the blizzard, charcoal wool coat and oatmeal scarf", caption: "Look A — Act 1 Airport Lounge (over-the-shoulder glance, charcoal coat, leather recorder strap)" },
+      { src: "../assets/characters/room-404/hana-room404.png", alt: "Hana Sato in Room 404 wearing an oversized ivory cotton button-down shirt by a snowy window", caption: "Look B — Acts 2–3 Room 404 Evening (hair clipped up, borrowed ivory shirt, warm lamp vs. snow)" }
+    ],
+    backstory: [
+      { label: "Origin and family", value: "Raised above a family hardware store outside Hamilton, Ontario. First Sato to leave town instead of taking the counter. Learned to read a room by its silence before she ever learned to trust small talk." },
+      { label: "What shaped her", value: "Freelance sound recordist for indie documentaries and games—mostly broke, fiercely independent, carrying a pocket field recorder everywhere. She records 40 seconds of room tone wherever she sleeps: a diary for people who hate talking about themselves." },
+      { label: "Why she is at Gate 12 tonight", value: "She booked a one-way flight across the Pacific for a permanent Tokyo studio contract she has not told her family about yet. Her mother still thinks it is a three-week freelance gig." },
+      { label: "What she hides (learned_real_secret)", value: "She has a voicemail scheduled for 9 AM Sunday to break the news after her plane is already in the air. She never says goodbye—she rehearses leaving. Unlocked only at Connection 55+ during Blackout or the 2 AM Stand-Off." },
+      { label: "Emotional core", value: "The fake-couple act feels effortless to her because performing distance is her cardio. What terrifies her is someone who actually pays attention when she stops performing." }
+    ],
+    appearance: [
+      { label: "Age, height and build", value: "23, 5'6\" (168 cm), slender and agile with expressive posture—leans in when teasing, folds her arms tight when caught off guard." },
+      { label: "Face and eyes", value: "Japanese-Canadian with sharp adult bone structure, high cheekbones, and observant dark brown eyes that flick straight to your hands when she thinks you are lying." },
+      { label: "Hair", value: "Shoulder-length layered jet-black hair with loose strands that catch wind and snow in Act 1; loosely clipped up with stray neck tendrils in Room 404." },
+      { label: "Signature details", value: "Small silver cuff on her left ear, a thin silver thumb ring she spins when flustered, and the worn brown leather strap of her pocket field recorder." }
+    ],
+    wardrobe: [
+      { act: "Act 1 (Airport & Check-In)", outfit: "Oversized charcoal wool overcoat, fitted black ribbed mock-neck, oatmeal cashmere scarf, dark trousers, leather recorder strap.", note: "Armored, sharp silhouette; warm amber bar light vs. twilight-plum blizzard." },
+      { act: "Act 2 (Room 404 Evening)", outfit: "Hair clipped up loosely, borrowed oversized ivory cotton button-down with rolled sleeves and relaxed collar.", note: "Key visual shift after the stuck-zipper scene; sleeves fall past her wrists." },
+      { act: "Act 3 (Rooftop & Bar)", outfit: "Black mock-neck and tailored wool skirt under her coat for the bar; dark knit dress with bare feet dipped in the heated rooftop pool.", note: "Steam halos and snow on shoulders; strictly PG-13." },
+      { act: "Act 4 (Gate 12 Dawn)", outfit: "Back in the charcoal coat—unless she kept your ivory shirt folded inside her carry-on.", note: "Borrowed-shirt callback pays off at final boarding call." }
+    ],
+    persona: [
+      { label: "Speech cadence", value: "Deadpan, dry, rhythmic. Rates your lines out of ten, coins nicknames from your worst sentence, and drops callbacks two scenes later." },
+      { label: "Flirting vs. deflection", value: "Flirts like a dare—steps half a step too close, holds eye contact a beat too long—then snaps back to irony the second a line lands sincerely." },
+      { label: "When you play too safe", value: "Goes politely icy ('You're being very kind. Is that a bit?'). Tension drops 4 and she throws a dare to test your nerve." },
+      { label: "When you play too cocky", value: "One raised eyebrow, then frost ('You're doing a voice.'). Connection drops 6 and she hides behind the ground rules until you say something real." },
+      { label: "5-second Kling 4.5 loop tells", value: "Spins her silver thumb ring; tucks hair behind her left ear then immediately untucks it; glances down at her recorder LED before looking back up through her lashes." }
+    ],
+    voice: "I don't believe in love at first sight. I believe in first drinks, second stools, and a very specific kind of bad luck. Don't look so pleased. It's only bad luck.",
+    cite: "Hana, Scene 1"
+  },
+  {
+    id: "theo",
+    label: "Theo Lindqvist",
+    age: "26",
+    role: "The charming foil. Well-connected boutique-hotel guest who knows Hana from a festival last year—and knows she is single.",
+    portraits: [
+      { src: "../assets/characters/room-404/theo.png", alt: "Theo Lindqvist leaning against a warm hotel bar in a camel overcoat and charcoal turtleneck holding whiskey", caption: "Theo (26) — Hotel Bar Foil (camel overcoat, steel watch, confident half-smirk)" }
+    ],
+    backstory: [
+      { label: "Origin and world", value: "Stockholm-born music-festival producer and hospitality investor who grew up bouncing between European ski towns and Montreal. Smooth, multilingual, used to being the best-dressed man in any closed bar." },
+      { label: "History with Hana", value: "Met Hana at a documentary sound showcase last spring. Tried to charm her for two nights; she turned him down politely and vanished before breakfast. He has never quite let that sting go." },
+      { label: "Why he is at this hotel", value: "In town scouting a winter arts residency at the mountain lodge; stranded by the same blizzard and delighted to spot Hana checking into Room 404 with a 'partner.'" },
+      { label: "What he hides", value: "Under the effortless bravado, he genuinely hates losing an audience—and respects anyone who refuses to flinch when he presses them." },
+      { label: "Story function", value: "The public bluff-caller in Scenes 14–15. He forces you and Hana to prove the lie in front of the bar, turning fake-dating tension into an immediate physical stakes test." }
+    ],
+    appearance: [
+      { label: "Age, height and build", value: "26, 6'1\" (185 cm), lean athletic frame, relaxed predator posture—always leaning one elbow on marble or mahogany." },
+      { label: "Face and eyes", value: "Sharp Scandinavian jawline, straight nose, cool hazel-grey eyes with a half-lidded, amused stare." },
+      { label: "Hair", value: "Slightly tousled dark ash-blond hair parted naturally across his forehead, never looks over-styled." },
+      { label: "Signature details", value: "Brushed steel dress watch he spins on his wrist whenever he is about to needle someone, plus a crystal rocks glass of neat amber whiskey." }
+    ],
+    wardrobe: [
+      { act: "Act 1–2 (Brief Terrace Sighting)", outfit: "Tailored camel wool overcoat, dark charcoal cashmere turtleneck, leather gloves.", note: "First spotted watching from the snow terrace in Scene 13." },
+      { act: "Act 3 (Games Room & Hotel Bar)", outfit: "Overcoat draped over his shoulders or off at the bar, charcoal turtleneck sleeves pushed slightly to show the steel watch.", note: "Commands the warm bar frame during the Jealousy Bluff." },
+      { act: "Act 4 (Lobby Checkout)", outfit: "Crisp dark trench and weekend duffel, either exposing the lie (Cover Blown) or tipping his glass in quiet respect.", note: "Outcome depends on theo_challenged." }
+    ],
+    persona: [
+      { label: "Speech cadence", value: "Unrushed, velvety, conversational. Tells anecdotes where you are cast as an extra, smiling the whole time." },
+      { label: "How he pushes buttons", value: "Never shouts. Uses polite questions with traps inside them ('Funny, how did you two meet again?')." },
+      { label: "Guard-drop trigger", value: "Meet his challenge calmly without puffing your chest or losing your temper, and his smirk turns genuinely impressed—he backs off and lets the lie stand." },
+      { label: "5-second Kling 4.5 loop tells", value: "Slowly rotates the bezel of his steel watch; tilts his whiskey glass so amber light catches the rim; raises one corner of his mouth before speaking." }
+    ],
+    voice: "No, no, keep going. I love a couple who finish each other's sentences. It's just that you keep finishing them wrong.",
+    cite: "Theo, Scene 15"
+  },
+  {
+    id: "odile",
+    label: "Odile Ferreira",
+    age: "44",
+    role: "The perceptive night concierge. Has checked in four hundred fake couples, clocked your lie in ten seconds, and decided to play along.",
+    portraits: [
+      { src: "../assets/characters/room-404/odile.png", alt: "Odile Ferreira standing behind a walnut hotel reception desk holding a vintage brass room key", caption: "Odile (44) — Night Concierge (silver-streaked chignon, tortoiseshell glasses, brass key)" }
+    ],
+    backstory: [
+      { label: "Origin and world", value: "Portuguese-French hotelier who spent fifteen years managing boutique properties in Lisbon and Lyon before taking the quiet night desk at this mountain hotel for peace—and better people-watching." },
+      { label: "What shaped her", value: "Two decades of watching guests pretend to be richer, happier, or more married than they are gave her X-ray vision for human chemistry." },
+      { label: "Why she escalates your lie", value: "She clocked that you and Hana were strangers within ten seconds at check-in—real couples argue over pillows, not what year they met. She pushes the honeymoon bit because she is genuinely rooting to see which of you cracks first." },
+      { label: "What she hides", value: "A quiet romantic streak under her razor-dry professionalism. She still keeps a spare key and an unmarked linen closet for guests who actually treat her like a person." },
+      { label: "Story function", value: "The institutional pressure valve: one key card, the welcome basket, the Couples' Itinerary, and—if you earn odile_ally—real late-game rescue." }
+    ],
+    appearance: [
+      { label: "Age, height and build", value: "44, 5'8\" (173 cm), poised, razor-straight posture that makes the lobby desk feel like her courtroom." },
+      { label: "Face and eyes", value: "Refined mature adult features, warm olive complexion, subtle laugh lines around knowing dark espresso eyes." },
+      { label: "Hair", value: "Sleek dark hair swept cleanly into a low chignon with striking natural silver streaks at both temples." },
+      { label: "Signature details", value: "Thin tortoiseshell half-rim glasses, small gold stud earrings, and a heavy vintage brass Room 404 key tag." }
+    ],
+    wardrobe: [
+      { act: "Act 1 (Check-In, 11:40 PM)", outfit: "Tailored deep plum-black double-breasted blazer, silk cream blouse, brass hotel lapel pin.", note: "Lit by warm antique brass banker lamps." },
+      { act: "Act 2–3 (Morning & Itinerary)", outfit: "Same sharp silhouette with a burgundy silk neck scarf; carries a leather-bound guest ledger.", note: "Drops the Couples' Itinerary with theatrical innocence." },
+      { act: "Act 4 (Sunday Checkout)", outfit: "Wool shawl over her blazer by the frost-rimmed lobby doors, holding the shuttle manifest.", note: "Delivers her final verdict on whether you two were ever pretending." }
+    ],
+    persona: [
+      { label: "Speech cadence", value: "Crisp, economical, impeccably polite—every compliment has a subtle double edge." },
+      { label: "How she tests you", value: "Refers to Room 404 as 'having opinions' and calls you 'the husband' until you earn your real name." },
+      { label: "Guard-drop trigger", value: "Show genuine courtesy, ask her advice instead of bluffing past her, and she drops the theatrical concierge act to become your sharpest ally (odile_ally)." },
+      { label: "5-second Kling 4.5 loop tells", value: "Adjusts her glasses just enough to look over the rims; straightens a pen or key card on the walnut desk; slides the brass key across marble with two fingers." }
+    ],
+    voice: "I've checked in four hundred couples, sir. Real ones argue about the key card. You two argued about which year you met. That's either love or a very bad alibi.",
+    cite: "Odile, Scene 4"
+  },
+  {
+    id: "ruben",
+    label: "Ruben Castillo",
+    age: "35",
+    role: "The deadpan late-night bartender. Ex-pastry chef, silent scorekeeper, accidental referee of the hotel bar.",
+    portraits: [
+      { src: "../assets/characters/room-404/ruben.png", alt: "Ruben Castillo polishing a crystal coupe glass behind a softly lit amber hotel bar", caption: "Ruben (35) — Late-Night Bartender (rolled slate sleeves, canvas apron, coupe glass)" }
+    ],
+    backstory: [
+      { label: "Origin and world", value: "Former fine-dining pastry chef from Guadalajara and Toronto who burned out on 4 AM kitchen shifts and traded sugar work for a quiet mountain hotel bar where the hours are late and the drama belongs to other people." },
+      { label: "What shaped him", value: "Years behind the bar taught him that people never say the real thing on drink one—they say it when they switch to water at 11 PM." },
+      { label: "Why he matters to the story", value: "He is the room's calm anchor when Theo turns up the heat in Scene 15, and the one person who hands you an unvarnished truth in Scene 16 ('She watched the door the entire time you were gone')." },
+      { label: "What he hides", value: "He still bakes warm brioche in the back kitchen during blizzards and quietly slips plates to staff and stranded guests who look like they need one." }
+    ],
+    appearance: [
+      { label: "Age, height and build", value: "35, 5'11\" (180 cm), broad-shouldered, grounded, unhurried movements." },
+      { label: "Face and eyes", value: "Warm tan complexion, realistic adult features, neatly trimmed light stubble, calm observant dark eyes with dry amusement." },
+      { label: "Hair", value: "Short wavy dark hair with a clean natural taper at the sides." },
+      { label: "Signature details", value: "Worn brown leather watch strap on his left wrist, crisp white linen polishing cloth, and a crystal coupe glass." }
+    ],
+    wardrobe: [
+      { act: "Act 1–2 (Off-Shift / Lobby)", outfit: "Dark knit crewneck and heavy canvas utility jacket if spotted coming in from the snow.", note: "Brief background presence before the bar scenes." },
+      { act: "Act 3 (Hotel Bar, Scenes 15–16)", outfit: "Slate-black button-down with sleeves rolled cleanly to the forearms, minimalist dark canvas bar apron.", note: "Framed against warm amber bottle bokeh." },
+      { act: "Act 4 (Morning Coffee)", outfit: "Apron off, collar unbuttoned, pouring black coffee at the dawn breakfast counter.", note: "Gives a single knowing nod as you head to the shuttle." }
+    ],
+    persona: [
+      { label: "Speech cadence", value: "Minimalist, deadpan, warm underneath. Long stretches of comfortable silence followed by one sentence that rearranges your entire night." },
+      { label: "Role in high-tension scenes", value: "Acts as referee without ever breaking cool—sets a brass service bell on the counter during the Jealousy Bluff and pours two waters when it is time to tell the truth." },
+      { label: "Guard-drop trigger", value: "Drop the performance when Hana steps away in Scene 16 and ask him honestly what he thinks; he drops the deadpan and gives you the one detail that unlocks her trust." },
+      { label: "5-second Kling 4.5 loop tells", value: "Polishes the exact same coupe glass slowly without looking up; sets two glasses of water down in perfect symmetry; lifts his chin half an inch in silent commentary." }
+    ],
+    voice: "I've served this exact fight in four languages. It always ends the same way. Someone orders water.",
+    cite: "Ruben, Scene 16"
+  }
+];
+
+
+
+    // === Helpers ===
+    const esc = (s) => String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    function renderProps(items) {
+      return `<div class="card"><dl class="props-list">${items.map(i => `
+        <div class="prop-row">
+          <dt class="prop-label">${esc(i.label)}</dt>
+          <dd class="prop-value" style="margin:0">${esc(i.value)}</dd>
+        </div>`).join("")}</dl></div>`;
+    }
+
+    function renderTable(columns, rows, opts = {}) {
+      const aligns = opts.align || [];
+      const emphasisIdx = typeof opts.emphasis === "number" ? opts.emphasis : -1;
+      return `<div class="table-wrap"><table>
+        <thead><tr>${columns.map((c, i) => `<th class="${aligns[i] === "end" ? "align-end" : ""}">${esc(c)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map((r, rIdx) => `<tr class="${rIdx === emphasisIdx ? "emphasis" : ""}">${r.map((cell, cIdx) => {
+          let html = esc(cell);
+          if (opts.flavorCol === cIdx) {
+            const cls = cell === "Romantic" ? "badge-romantic" : cell === "Suggestive" ? "badge-suggestive" : "badge-normal";
+            html = `<span class="badge ${cls}">${esc(cell)}</span>`;
+          } else if (opts.monoCols && opts.monoCols.includes(cIdx)) {
+            html = `<span class="mono">${esc(cell)}</span>`;
+          }
+          return `<td class="${aligns[cIdx] === "end" ? "align-end" : ""}">${html}</td>`;
+        }).join("")}</tr>`).join("")}</tbody>
+      </table></div>`;
+    }
+
+    function renderPortrait(src, alt, caption) {
+      return `<figure class="portrait-card" data-lightbox-src="${esc(src)}" data-lightbox-caption="${esc(caption)}">
+        <div class="portrait-frame"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" /></div>
+        <figcaption>${esc(caption)}</figcaption>
+      </figure>`;
+    }
+
+    // === Lightbox ===
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCap = document.getElementById("lightbox-caption");
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest("[data-lightbox-src]");
+      if (fig) {
+        lightboxImg.src = fig.getAttribute("data-lightbox-src");
+        lightboxImg.alt = fig.getAttribute("data-lightbox-caption") || "";
+        lightboxCap.textContent = fig.getAttribute("data-lightbox-caption") || "";
+        lightbox.classList.add("open");
+      } else if (e.target === lightbox || e.target.closest("#lightbox")) {
+        lightbox.classList.remove("open");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+
+    // === 1. Visual Style ===
+    document.getElementById("visual-style").innerHTML = `
+      <div class="section-head">
+        <h2>1. Visual Style — Theatrical 2D Anime Film Still</h2>
+        <p class="section-caption">Anchored to the DhBopTroUdc reel benchmark: crisp hand-drawn dark ink cel art inside richly painted environments with cobalt snowlight god rays vs. warm amber glow.</p>
+      </div>
+      <p class="body-text">Every character key frame is generated with OpenAI gpt-image-2 (1024×1536, high quality) to match the theatrical 2D anime film grammar of the reference reel—clean dark charcoal ink outlines, two-tone cel shading, tactile painted backgrounds, 35mm film grain, and dramatic cool-blue blizzard god rays balanced against warm amber tungsten interior light—before animating takes in Kling 4.5 or Higgsfield.</p>
+      <div class="grid grid-4">
+        ${renderPortrait("../assets/characters/room-404/hana-airport.png", "Hana Sato, 23, Airport Lounge Look", "Hana Sato (23) — Act 1")}
+        ${renderPortrait("../assets/characters/room-404/theo.png", "Theo Lindqvist, 26, Hotel Bar Foil", "Theo Lindqvist (26) — Foil")}
+        ${renderPortrait("../assets/characters/room-404/odile.png", "Odile Ferreira, 44, Night Concierge", "Odile Ferreira (44) — Concierge")}
+        ${renderPortrait("../assets/characters/room-404/ruben.png", "Ruben Castillo, 35, Late-Night Bartender", "Ruben Castillo (35) — Bartender")}
+      </div>
+      ${renderTable(["Visual pillar", "Direction for Room 404"], VISUAL_GUIDE)}
+    `;
+
+    // === 2. The Cast ===
+    let activeCast = "hana";
+    function renderCast() {
+      const c = CAST.find(x => x.id === activeCast) || CAST[0];
+      const topBlock = c.portraits.length === 2
+        ? `<div class="grid grid-2">
+            ${renderPortrait(c.portraits[0].src, c.portraits[0].alt, c.portraits[0].caption)}
+            ${renderPortrait(c.portraits[1].src, c.portraits[1].alt, c.portraits[1].caption)}
+          </div>
+          ${renderProps(c.appearance)}`
+        : `<div class="grid grid-2">
+            ${renderPortrait(c.portraits[0].src, c.portraits[0].alt, c.portraits[0].caption)}
+            <div>${renderProps(c.appearance)}</div>
+          </div>`;
+
+      document.getElementById("cast").innerHTML = `
+        <div class="section-head">
+          <h2>2. The Cast — Character Dossiers</h2>
+          <p class="section-caption">Realistic 21+ adults with sharp contradictions, wardrobe arcs, and 5-second animatable tells.</p>
+        </div>
+        <div class="segmented" role="tablist">
+          ${CAST.map(x => `<button class="seg-btn ${x.id === activeCast ? "active" : ""}" data-cast="${esc(x.id)}">${esc(x.label)} (${esc(x.age)})</button>`).join("")}
+        </div>
+        <p class="body-text"><strong>${esc(c.label)}, ${esc(c.age)}.</strong> ${esc(c.role)}</p>
+        ${topBlock}
+        <div class="subhead">Backstory and emotional core</div>
+        ${renderProps(c.backstory)}
+        <div class="subhead">Wardrobe progression across Acts 1 to 4</div>
+        ${renderTable(["Act", "Outfit", "Visual / story note"], c.wardrobe.map(w => [w.act, w.outfit, w.note]))}
+        <div class="subhead">Persona, voice, and animatable micro-tells</div>
+        ${renderProps(c.persona)}
+        <blockquote class="quote">
+          <p>“${esc(c.voice)}”</p>
+          <footer>— ${esc(c.cite)}</footer>
+        </blockquote>
+      `;
+      document.querySelectorAll("[data-cast]").forEach(btn => {
+        btn.addEventListener("click", () => { activeCast = btn.getAttribute("data-cast"); renderCast(); });
+      });
+    }
+    renderCast();
+
+    // === 3. State Engine ===
+    function renderMatrixSVG() {
+      const W = 520, H = 360, padL = 56, padR = 26, padT = 30, padB = 46;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const midX = padL + pw / 2, midY = padT + ph / 2;
+      const pointsSvg = ENDINGS.map((e, i) => {
+        const cx = padL + e.point.x * pw;
+        const cy = padT + (1 - e.point.y) * ph;
+        const colors = ["#6B4E8C", "#C85A6A", "#4A7A8C", "#C27D48", "#8B5E83", "#6C5F7A"];
+        const col = colors[i % colors.length];
+        const anchor = e.point.x > 0.72 ? "end" : "start";
+        const dx = e.point.x > 0.72 ? -10 : 10;
+        return `
+          <g>
+            <circle cx="${cx}" cy="${cy}" r="11" fill="${col}" opacity="0.16" />
+            <circle cx="${cx}" cy="${cy}" r="5.5" fill="${col}" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${cx + dx}" y="${cy + 4}" text-anchor="${anchor}" font-size="11.5" font-weight="600" fill="#2A2140">${esc(e.point.label)}</text>
+          </g>`;
+      }).join("");
+
+      return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin:0 auto;">
+        <rect x="${padL}" y="${padT}" width="${pw/2}" height="${ph/2}" fill="rgba(255,201,168,0.16)" />
+        <rect x="${midX}" y="${padT}" width="${pw/2}" height="${ph/2}" fill="rgba(107,78,140,0.10)" />
+        <rect x="${padL}" y="${midY}" width="${pw/2}" height="${ph/2}" fill="rgba(42,33,64,0.03)" />
+        <rect x="${midX}" y="${midY}" width="${pw/2}" height="${ph/2}" fill="rgba(232,166,154,0.15)" />
+        <rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="none" stroke="rgba(42,33,64,0.18)" rx="6" />
+        <line x1="${midX}" y1="${padT}" x2="${midX}" y2="${padT+ph}" stroke="rgba(42,33,64,0.18)" stroke-dasharray="4 4" />
+        <line x1="${padL}" y1="${midY}" x2="${padL+pw}" y2="${midY}" stroke="rgba(42,33,64,0.18)" stroke-dasharray="4 4" />
+
+        <text x="${padL + 10}" y="${padT + 18}" font-size="11" font-weight="600" fill="#6C5F7A">Warm and safe</text>
+        <text x="${padL + pw - 10}" y="${padT + 18}" text-anchor="end" font-size="11" font-weight="600" fill="#6B4E8C">Heat and trust</text>
+        <text x="${padL + 10}" y="${padT + ph - 10}" font-size="11" font-weight="600" fill="#6C5F7A">Strangers</text>
+        <text x="${padL + pw - 10}" y="${padT + ph - 10}" text-anchor="end" font-size="11" font-weight="600" fill="#9A4E45">Heat without trust</text>
+
+        <text x="${padL}" y="${H - 14}" font-size="11.5" font-weight="600" fill="#6C5F7A">← Low Tension</text>
+        <text x="${padL + pw}" y="${H - 14}" text-anchor="end" font-size="11.5" font-weight="600" fill="#6B4E8C">High Tension →</text>
+        <text x="16" y="${padT + ph/2}" transform="rotate(-90, 16, ${padT + ph/2})" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6C5F7A">Low Connection → High Connection</text>
+
+        ${pointsSvg}
+      </svg>`;
+    }
+
+    function renderLineChartSVG() {
+      const W = 600, H = 320, padL = 44, padR = 20, padT = 22, padB = 40;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const n = TRAJ_T.length;
+      const xOf = (i) => padL + (i / (n - 1)) * pw;
+      const yOf = (v) => padT + (1 - v / 100) * ph;
+
+      const grid = [0, 25, 50, 75, 100].map(v => `
+        <line x1="${padL}" y1="${yOf(v)}" x2="${padL + pw}" y2="${yOf(v)}" stroke="rgba(42,33,64,0.09)" />
+        <text x="${padL - 8}" y="${yOf(v) + 4}" text-anchor="end" font-size="11" fill="#6C5F7A">${v}</text>
+      `).join("");
+
+      const pathT = TRAJ_T.map((v, i) => `${i === 0 ? "M" : "L"} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(" ");
+      const pathC = TRAJ_C.map((v, i) => `${i === 0 ? "M" : "L"} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(" ");
+
+      const dotsT = TRAJ_T.map((v, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="3.5" fill="#6B4E8C" stroke="#FFF" stroke-width="1.5"><title>Scene ${i+1} · Tension: ${v}</title></circle>`).join("");
+      const dotsC = TRAJ_C.map((v, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="3.5" fill="#E8A69A" stroke="#FFF" stroke-width="1.5"><title>Scene ${i+1} · Connection: ${v}</title></circle>`).join("");
+
+      const xLabels = [1, 5, 8, 12, 14, 17, 18, 22].map(sc => `
+        <text x="${xOf(sc - 1).toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#6C5F7A">S${sc}</text>
+      `).join("");
+
+      return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;margin:0 auto;">
+        ${grid}
+        <path d="${pathT}" fill="none" stroke="#6B4E8C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="${pathC}" fill="none" stroke="#E8A69A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+        ${dotsT}
+        ${dotsC}
+        ${xLabels}
+      </svg>`;
+    }
+
+    document.getElementById("state-engine").innerHTML = `
+      <div class="section-head">
+        <h2>3. State Engine</h2>
+        <p class="section-caption">Tension, Connection, and eight flags decide every scene variant and every ending.</p>
+      </div>
+      <p class="body-text">Tension is how charged the room is, Connection is how much Hana trusts you. Tension follows a saw-tooth: spike, cool, spike higher. Connection climbs steadily underneath, so the biggest spikes land when it matters.</p>
+      <div class="grid grid-2">
+        <div class="viz-card">
+          <div class="viz-header">
+            <span class="viz-title">Ending Matrix: Tension × Connection</span>
+          </div>
+          ${renderMatrixSVG()}
+        </div>
+        <div class="viz-card">
+          <div class="viz-header">
+            <span class="viz-title">Target Pacing Curve (Missed Flight Run)</span>
+            <div class="legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#6B4E8C"></span>Tension</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#E8A69A"></span>Connection</span>
+            </div>
+          </div>
+          ${renderLineChartSVG()}
+        </div>
+      </div>
+      <p class="body-text">The chart shows a target pacing curve for a Missed Flight run. Tension spikes at Scenes 8, 14, 17, and 18, each followed by a cool-down. Connection never drops by more than 6 in a single scene.</p>
+      <div class="grid grid-2">
+        ${renderTable(["Tension", "Mode", "What changes"], TENSION_BANDS, { monoCols: [0] })}
+        ${renderTable(["Connection", "Mode", "What changes"], CONNECTION_BANDS, { monoCols: [0] })}
+      </div>
+      ${renderTable(["Flag", "Values", "Set in", "What it does"], FLAGS.map(f => [f.flag, f.values, f.setIn, f.effect]), { monoCols: [0, 1] })}
+      <div class="callout"><strong>Free-text moves:</strong> The AI Director reads typed moves and sorts them into Normal, Romantic, or Suggestive. It clamps the shift to plus or minus 12 so no single line wins the game, and checks them against Hana's tells before she replies.</div>
+    `;
+
+    // === 4. Seven Signature Set Pieces ===
+    let activeSP = "sp2";
+    function renderSetPieces() {
+      const s = SETPIECES.find(x => x.id === activeSP) || SETPIECES[0];
+      const washroomExtra = activeSP === "sp2" ? `
+        <p class="body-text">The three reactions. Whichever you pick sets <span class="mono">washroom_reaction</span> for the rest of the game.</p>
+        ${renderTable(["Flag value", "Your move", "Shift", "Result"], WASHROOM, { monoCols: [0, 2] })}
+        <p class="body-text"><strong>Payback:</strong> in Scene 14 or 17, Hana can walk in on you by accident the same way. The flag decides whether that is a gentle joke, a prank, or a mirror of the first scene.</p>
+      ` : "";
+
+      document.getElementById("set-pieces").innerHTML = `
+        <div class="section-head">
+          <h2>4. Seven Signature Set Pieces</h2>
+          <p class="section-caption">Every one is PG-13: silhouettes, steam, borrowed clothes, held eye contact. Nothing explicit, nothing shown.</p>
+        </div>
+        <div class="segmented" role="tablist">
+          ${SETPIECES.map(x => `<button class="seg-btn ${x.id === activeSP ? "active" : ""}" data-sp="${esc(x.id)}">${esc(x.label)}</button>`).join("")}
+        </div>
+        ${renderProps([
+          { label: "Where and when", value: s.act + ", " + s.scene + ", " + s.where },
+          { label: "Staging", value: s.staging },
+          { label: "Choices", value: s.choices },
+          { label: "State", value: s.state },
+          { label: "Clip concept", value: s.clip }
+        ])}
+        ${washroomExtra}
+      `;
+      document.querySelectorAll("[data-sp]").forEach(btn => {
+        btn.addEventListener("click", () => { activeSP = btn.getAttribute("data-sp"); renderSetPieces(); });
+      });
+    }
+    renderSetPieces();
+
+    // === 5. Scene Map & Branching Tree ===
+    function renderBranchDiagramSVG() {
+      // Hand-tuned clean horizontal DAG layout matching NODES & EDGES
+      const pos = {
+        a1:   { x: 20,  y: 165, w: 145, h: 66 },
+        a2:   { x: 195, y: 165, w: 155, h: 66 },
+        hub:  { x: 380, y: 165, w: 150, h: 66 },
+        pa:   { x: 585, y: 45,  w: 155, h: 62 },
+        pb:   { x: 585, y: 167, w: 155, h: 62 },
+        pc:   { x: 585, y: 290, w: 155, h: 62 },
+        conv: { x: 785, y: 165, w: 165, h: 66 },
+        a4:   { x: 985, y: 165, w: 155, h: 66 },
+        e1:   { x: 1215, y: 18,  w: 170, h: 42 },
+        e2:   { x: 1215, y: 78,  w: 170, h: 42 },
+        e3:   { x: 1215, y: 138, w: 170, h: 42 },
+        e4:   { x: 1215, y: 318, w: 170, h: 42 },
+        e5:   { x: 1215, y: 198, w: 170, h: 42 },
+        e6:   { x: 1215, y: 258, w: 170, h: 42 },
+      };
+
+      const seriesFill = {
+        0: { bg: "#FFFFFF", stroke: "#6B4E8C" },
+        1: { bg: "#FCF0EC", stroke: "#D07C72" },
+        2: { bg: "#F4F0F9", stroke: "#6B4E8C" },
+        3: { bg: "#FFF6EB", stroke: "#C98952" }
+      };
+
+      const edgeSvg = EDGES.map(e => {
+        const a = pos[e.from], b = pos[e.to];
+        const x1 = a.x + a.w, y1 = a.y + a.h / 2;
+        const x2 = b.x, y2 = b.y + b.h / 2;
+        const cx = (x1 + x2) / 2;
+        const d = `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
+        const lx = cx, ly = (y1 + y2) / 2 - 5;
+        return `
+          <path d="${d}" fill="none" stroke="${e.dashed ? "#C85A6A" : "rgba(42,33,64,0.34)"}" stroke-width="1.6" ${e.dashed ? 'stroke-dasharray="5 4"' : ""} marker-end="url(#arrow)" />
+          ${e.label ? `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${e.dashed ? "#B04656" : "#6C5F7A"}">${esc(e.label)}</text>` : ""}
+        `;
+      }).join("");
+
+      const nodeSvg = NODES.map(n => {
+        const p = pos[n.id];
+        let bg = "#FFFFFF", stroke = "#6B4E8C", rx = 10;
+        if (n.kind === "decision") { bg = "#F5EFFA"; stroke = "#6B4E8C"; rx = 16; }
+        else if (n.kind === "terminal") { bg = "#2A2140"; stroke = "#2A2140"; rx = 20; }
+        else if (typeof n.series === "number") {
+          bg = seriesFill[n.series].bg;
+          stroke = seriesFill[n.series].stroke;
+        }
+        const textColor = n.kind === "terminal" ? "#FFF5F2" : "#2A2140";
+        const subColor = n.kind === "terminal" ? "#FFC9A8" : "#6C5F7A";
+        return `
+          <g>
+            <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${rx}" fill="${bg}" stroke="${stroke}" stroke-width="1.6" />
+            <text x="${p.x + p.w/2}" y="${p.y + (n.detail ? 26 : p.h/2 + 4)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${textColor}">${esc(n.label.length > 26 ? n.label.slice(0, 25) + "…" : n.label)}</text>
+            ${n.detail ? `<text x="${p.x + p.w/2}" y="${p.y + 45}" text-anchor="middle" font-size="10" fill="${subColor}">${esc(n.detail.length > 30 ? n.detail.slice(0, 29) + "…" : n.detail)}</text>` : ""}
+            <title>${esc(n.label)}${n.detail ? " — " + esc(n.detail) : ""}</title>
+          </g>
+        `;
+      }).join("");
+
+      return `<div class="viz-card">
+        <div class="viz-header">
+          <span class="viz-title">Branching Architecture (Act 1 → Act 3 Split → Act 4 Resolver → 6 Endings)</span>
+        </div>
+        <div class="svg-scroll">
+          <svg viewBox="0 0 1405 380" width="1405" height="380" style="display:block;">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(42,33,64,0.45)" />
+              </marker>
+            </defs>
+            ${edgeSvg}
+            ${nodeSvg}
+          </svg>
+        </div>
+      </div>`;
+    }
+
+    let activeAct = "a1";
+    let activeSample = 0;
+    const totalPicks = ACTS.reduce((n, x) => n + x.scenes.reduce((m, s) => m + s.picks, 0), 0);
+    const totalScenes = ACTS.reduce((n, x) => n + x.scenes.length, 0);
+
+    function renderActMap() {
+      const a = ACTS.find(x => x.id === activeAct) || ACTS[0];
+      const sample = a.samples[Math.min(activeSample, a.samples.length - 1)];
+
+      document.getElementById("scene-map").innerHTML = `
+        <div class="section-head">
+          <h2>5. Scene Map and Branching Tree</h2>
+          <p class="section-caption">${totalScenes} scenes, ${totalPicks} planned choice slots, plus a free-text Director move on every scene.</p>
+        </div>
+        ${renderBranchDiagramSVG()}
+        <p class="body-text">Act 3 is the major split. The three paths leave different flags, then reconverge at the bar, the blackout, and the 2 AM stand-off. Act 4 reads Tension, Connection, and the flags to pick one of six endings.</p>
+        <div class="segmented" role="tablist">
+          ${ACTS.map(x => `<button class="seg-btn ${x.id === activeAct ? "active" : ""}" data-act="${esc(x.id)}">${esc(x.label)}</button>`).join("")}
+        </div>
+        <p class="body-text"><strong>${esc(a.when)}.</strong> ${esc(a.goal)}</p>
+        ${renderTable(
+          ["#", "Scene", "Where", "What happens", "Shift", "Closing hook", "Picks"],
+          a.scenes.map(s => [String(s.n), s.sp ? s.title + " (" + s.sp + ")" : s.title, s.where, s.beat, s.shift, s.hook, String(s.picks)]),
+          { monoCols: [0, 4, 6], align: ["end", "start", "start", "start", "start", "start", "end"] }
+        )}
+        <div class="subhead">Sample choices and Hana's lines</div>
+        <div class="segmented" role="tablist">
+          ${a.samples.map((s, i) => `<button class="seg-btn ${i === activeSample ? "active" : ""}" data-sample="${i}">Scene ${s.scene}</button>`).join("")}
+        </div>
+        <p class="body-text"><strong>Scene ${sample.scene}, ${esc(sample.title)}.</strong> ${esc(sample.setup)}</p>
+        <blockquote class="quote">
+          <p>“${esc(sample.hana)}”</p>
+          <footer>— Hana</footer>
+        </blockquote>
+        ${renderTable(
+          ["Flavor", "You say", "Shift", "Hana replies"],
+          sample.choices.map(c => [c.flavor, c.line, c.shift, c.reply]),
+          { flavorCol: 0, monoCols: [2] }
+        )}
+      `;
+
+      document.querySelectorAll("[data-act]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeAct = btn.getAttribute("data-act");
+          activeSample = 0;
+          renderActMap();
+        });
+      });
+      document.querySelectorAll("[data-sample]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSample = Number(btn.getAttribute("data-sample"));
+          renderActMap();
+        });
+      });
+    }
+    renderActMap();
+
+    // === 6. Six Alternate Endings ===
+    let activeEnding = "e1";
+    function renderEndings() {
+      const e = ENDINGS.find(x => x.id === activeEnding) || ENDINGS[0];
+      document.getElementById("endings").innerHTML = `
+        <div class="section-head">
+          <h2>6. Six Alternate Endings</h2>
+          <p class="section-caption">Each has a different unlock recipe, a bespoke final clip, and its own reason to replay.</p>
+        </div>
+        <div class="segmented" role="tablist">
+          ${ENDINGS.map(x => `<button class="seg-btn ${x.id === activeEnding ? "active" : ""}" data-ending="${esc(x.id)}">${esc(x.label)}</button>`).join("")}
+        </div>
+        ${renderProps([
+          { label: "Flavor", value: e.flavor },
+          { label: "Unlock", value: e.unlock },
+          { label: "Final clip", value: e.clip },
+          { label: "Payoff", value: e.payoff },
+          { label: "Replay hook", value: e.replay }
+        ])}
+      `;
+      document.querySelectorAll("[data-ending]").forEach(btn => {
+        btn.addEventListener("click", () => { activeEnding = btn.getAttribute("data-ending"); renderEndings(); });
+      });
+    }
+    renderEndings();
+
+    // === 7. The 240-Credit Plan ===
+    const creditRows = ASSETS.map(a => ({ ...a, total: Math.round(a.qty * a.unit * 100) / 100 }));
+    const creditSum = Math.round(creditRows.reduce((n, r) => n + r.total, 0) * 100) / 100;
+    const creditSpare = Math.round((240 - creditSum) * 100) / 100;
+    const maxCredit = Math.max(...creditRows.map(r => r.total), 1);
+
+    document.getElementById("credits").innerHTML = `
+      <div class="section-head">
+        <h2>7. The 240-Credit Plan</h2>
+        <p class="section-caption">Total ${creditSum} credits, leaving ${creditSpare} spare.</p>
+      </div>
+      ${renderTable(
+        ["Asset", "Qty", "Credits each", "Total", "Notes"],
+        [
+          ...creditRows.map(r => [r.item, String(r.qty), String(r.unit), String(r.total), r.note]),
+          ["Total", "", "", String(creditSum), "Cap: 240"]
+        ],
+        { emphasis: creditRows.length, align: ["start", "end", "end", "end", "start"] }
+      )}
+      <div class="viz-card">
+        <div class="viz-header">
+          <span class="viz-title">Credit Allocation Breakdown</span>
+          <span style="font-size:12.5px;color:var(--ink-muted);">${creditSum} / 240 credits used</span>
+        </div>
+        <div class="bars-list">
+          ${creditRows.map(r => `
+            <div class="bar-row">
+              <div class="bar-label">${esc(r.item.split(" (")[0])}</div>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, (r.total / maxCredit) * 100).toFixed(1)}%"></div></div>
+              <div class="bar-val">${r.total} credits</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+      <p class="body-text">The plan holds because dialogue is carried by cheap Soul 2.0 stills and ambient loops, while the 13 bespoke clips (7 set pieces and 6 endings) go to the moments players remember. The spare credits cover extra reactions for the washroom flag or a Theo ally clip.</p>
+    `;
+  </script>
+</body>
+</html>

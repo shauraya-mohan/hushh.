@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hushh. Typography</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Quicksand:wght@400..700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Quicksand,'Avenir Next','Segoe UI',sans-serif;font-weight:500;color:#FFF5F2}
+.d{font-family:Fredoka,'Arial Rounded MT Bold',sans-serif;font-weight:600}
+.g{background:linear-gradient(90deg,#FFC9A8,#E8A69A 45%,#C9B8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+button{cursor:pointer;color:inherit}
+h2{margin:0;font-family:Fredoka,'Arial Rounded MT Bold',sans-serif;font-size:28px;font-weight:600}
+.gl{background:rgba(255,245,242,.08);border:1px solid rgba(255,245,242,.16);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.card{background:rgba(255,245,242,.07);border:1px solid rgba(255,245,242,.14);border-radius:32px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:rgba(255,245,242,.1);color:#FFF5F2;font-size:13px;font-weight:700;white-space:nowrap}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lift{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.lift:hover{transform:translateY(-6px)}
+.nav{height:44px;padding:0 18px;border-radius:999px;display:flex;align-items:center;font-size:15px;font-weight:700}
+.nav:hover,.row:hover{background:rgba(255,245,242,.1)}
+.meta{font-size:13px;line-height:18px;font-weight:600;color:#CFC3DA}
+.btn{height:56px;padding:0 28px;border-radius:999px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;background:linear-gradient(90deg,#FFC9A8,#E8A69A 45%,#C9B8FF);color:#2A2140;border:0;box-shadow:0 16px 46px rgba(232,166,154,.35)}
+.btn2{height:56px;padding:0 24px;border-radius:999px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:Fredoka,sans-serif;font-size:18px;font-weight:600;background:rgba(255,245,242,.09);color:#FFF5F2;border:1px solid rgba(255,245,242,.22)}
+:focus-visible{outline:3px solid #C9B8FF;outline-offset:2px}
+input::placeholder{color:#CFC3DA;opacity:1}
+@media (prefers-reduced-motion:reduce){.lift{transition:none}}
+</style>
+<style>html{background:#0D0918}</style>
+</head>
+<body>
+
+<div style="width: 1280px; height: 1500px; box-sizing: border-box; padding: 56px 64px; background: radial-gradient(900px 640px at 6% 0px, rgba(201,184,255,0.38), rgba(201,184,255,0) 70%), radial-gradient(1000px 720px at 100% 520px, rgba(201,143,160,0.36), rgba(201,143,160,0) 70%), radial-gradient(1100px 760px at 20% 1500px, rgba(107,78,140,0.45), rgba(107,78,140,0) 70%), radial-gradient(900px 620px at 92% 100%, rgba(255,201,168,0.2), rgba(255,201,168,0) 70%), #171029; display: flex; flex-direction: column; gap: 40px">
+<header style="display: flex; align-items: baseline; justify-content: space-between; gap: 24px"><h1 class="d" style="margin: 0; font-size: 34px; font-weight: 600">Typography</h1><span class="meta" style="font-size: 15px">Two families, both round</span></header>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px">
+  <section class="card" style="padding: 32px 36px; display: flex; flex-direction: column; gap: 10px; border-radius: 40px">
+    <span class="d" style="font-size: 120px; font-weight: 700; line-height: 1; letter-spacing: -0.02em">Aa<span class="g">Gg</span></span>
+    <strong class="d" style="font-size: 26px">Fredoka</strong>
+    <span style="font-size: 15px; line-height: 22px; color: #EADCEF">Headlines, titles, buttons, names and numbers. Weights 600 and 700. It is the playful voice, so it never runs longer than two lines.</span>
+  </section>
+  <section class="card" style="padding: 32px 36px; display: flex; flex-direction: column; gap: 10px; border-radius: 40px">
+    <span style="font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.02em">Aa<span style="color: #C9B8FF">Gg</span></span>
+    <strong class="d" style="font-size: 26px">Quicksand</strong>
+    <span style="font-size: 15px; line-height: 22px; color: #EADCEF">Dialogue, choices, descriptions and labels. Weights 500 to 700. Over footage it is always 700 so it holds against a moving picture.</span>
+  </section>
+</div>
+<section class="card" style="padding: 12px 36px; border-radius: 40px">
+<table style="width: 100%; border-collapse: collapse">
+<tbody>
+<tr><th scope="row" style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 24px 22px 0; text-align: left; vertical-align: top; width: 210px; font-weight: 500"><span class="d" style="display: block; font-size: 19px">Hero</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #CFC3DA">Fredoka 700, 104 / 98</span></th><td style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 0; vertical-align: middle"><span style="font-family: Fredoka, 'Arial Rounded MT Bold', sans-serif; font-size: 88px; font-weight: 700; line-height: 0.94; letter-spacing: -0.02em; white-space: nowrap">Stories that flirt back.</span></td></tr>
+<tr><th scope="row" style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 24px 22px 0; text-align: left; vertical-align: top; width: 210px; font-weight: 500"><span class="d" style="display: block; font-size: 19px">Story title</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #CFC3DA">Fredoka 700, 42 / 44</span></th><td style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 0; vertical-align: middle"><span style="font-family: Fredoka, 'Arial Rounded MT Bold', sans-serif; font-size: 42px; font-weight: 700; line-height: 44px; letter-spacing: -0.02em">What should Hana call you?</span></td></tr>
+<tr><th scope="row" style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 24px 22px 0; text-align: left; vertical-align: top; width: 210px; font-weight: 500"><span class="d" style="display: block; font-size: 19px">Gradient line</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #CFC3DA">Fredoka 600, 32 / 38</span></th><td style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 0; vertical-align: middle"><span style="font-family: Fredoka, 'Arial Rounded MT Bold', sans-serif; font-size: 32px; font-weight: 600; line-height: 38px"><span class="g">Get snowed in with a stranger in Room 404.</span></span></td></tr>
+<tr><th scope="row" style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 24px 22px 0; text-align: left; vertical-align: top; width: 210px; font-weight: 500"><span class="d" style="display: block; font-size: 19px">Section heading</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #CFC3DA">Fredoka 600, 28 / 34</span></th><td style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 0; vertical-align: middle"><span style="font-family: Fredoka, 'Arial Rounded MT Bold', sans-serif; font-size: 28px; font-weight: 600; line-height: 34px">Trending this week</span></td></tr>
+<tr><th scope="row" style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 24px 22px 0; text-align: left; vertical-align: top; width: 210px; font-weight: 500"><span class="d" style="display: block; font-size: 19px">Card title</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #CFC3DA">Fredoka 600, 23 / 25</span></th><td style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 0; vertical-align: middle"><span style="font-family: Fredoka, 'Arial Rounded MT Bold', sans-serif; font-size: 23px; font-weight: 600; line-height: 25px">Night Shift at the Aquarium</span></td></tr>
+<tr><th scope="row" style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 24px 22px 0; text-align: left; vertical-align: top; width: 210px; font-weight: 500"><span class="d" style="display: block; font-size: 19px">Dialogue</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #CFC3DA">Quicksand 700, 20 / 28</span></th><td style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 0; vertical-align: middle"><span style="font-size: 20px; font-weight: 700; line-height: 28px; display: block; max-width: 620px">Don't look. The front desk only has a room for couples. So for the next five minutes, you adore me.</span></td></tr>
+<tr><th scope="row" style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 24px 22px 0; text-align: left; vertical-align: top; width: 210px; font-weight: 500"><span class="d" style="display: block; font-size: 19px">Body</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #CFC3DA">Quicksand 500, 17 / 25</span></th><td style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 0; vertical-align: middle"><span style="font-size: 17px; font-weight: 500; line-height: 25px; color: #EADCEF; display: block; max-width: 620px">A whiteout cancels every flight out of Gate 12. A stranger at the lounge bar grabs your arm.</span></td></tr>
+<tr><th scope="row" style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 24px 22px 0; text-align: left; vertical-align: top; width: 210px; font-weight: 500"><span class="d" style="display: block; font-size: 19px">Choice</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #CFC3DA">Quicksand 700, 16 / 22</span></th><td style="border-bottom: 1px solid rgba(255,245,242,0.12); padding: 22px 0; vertical-align: middle"><span style="font-size: 16px; font-weight: 700; line-height: 22px">"Adore you? Easy. Tell me when to stop."</span></td></tr>
+<tr><th scope="row" style=" padding: 22px 24px 22px 0; text-align: left; vertical-align: top; width: 210px; font-weight: 500"><span class="d" style="display: block; font-size: 19px">Meta</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #CFC3DA">Quicksand 600, 13 / 18</span></th><td style=" padding: 22px 0; vertical-align: middle"><span style="font-size: 13px; font-weight: 600; line-height: 18px; color: #CFC3DA">Fake dating, one bed. 22 scenes</span></td></tr>
+</tbody>
+</table>
+</section>
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+  <div style="display: flex; flex-direction: column; gap: 6px"><strong class="d" style="font-size: 20px">Sentence case everywhere</strong><span style="font-size: 15px; line-height: 22px; color: #EADCEF">No all-caps labels. The wordmark is the only thing set in lowercase on purpose.</span></div>
+  <div style="display: flex; flex-direction: column; gap: 6px"><strong class="d" style="font-size: 20px">One gradient line per screen</strong><span style="font-size: 15px; line-height: 22px; color: #EADCEF">The peach to lilac gradient sits on one line of type or one button, not both next to each other.</span></div>
+  <div style="display: flex; flex-direction: column; gap: 6px"><strong class="d" style="font-size: 20px">Frost on dusk, plum on frost</strong><span style="font-size: 15px; line-height: 22px; color: #EADCEF">Text is Frost on the sky and on glass, Twilight Plum on Frost buttons and on the gradient.</span></div>
+</section>
+</div>
+</body>
+</html>
