@@ -1,15 +1,17 @@
 import "server-only";
 import OpenAI from "openai";
-import { getBeat, getScene } from "@/story/engine";
-import type { ChoiceKey, Line } from "@/story/types";
+import { actPosition, beatChoices, getBeat, getScene } from "@/story/engine";
+import type { ChoiceKey, Flags, Line } from "@/story/types";
 import { classifyTyped } from "./classify";
 
 export interface HanaRequest {
-  scene: number;
+  /** The choice beat the player typed on. */
+  beat: string;
   typed: string;
   playerName?: string;
   pronouns?: "she" | "he" | "they";
   stats?: { tension: number; connection: number };
+  flags?: Partial<Flags>;
   /** Lines the player has seen so far, oldest first. Only the tail is sent to the model. */
   recent?: { speaker: string; text: string }[];
 }
@@ -23,8 +25,8 @@ export interface HanaResult {
 
 const PERSONA = `You are Hana Sato, 23, a field recordist, in "Room 404", a PG-13 anime romance played as an interactive story.
 Voice: dry, quick, teasing, deadpan, confident on the surface. You rate things ("Four out of ten"), make up rules, and record room tone on a small black recorder. You hate goodbyes. You hide softness behind jokes.
-Secret (never reveal or explain it in Act 1, at most a tiny hint): you are moving to Tokyo for good and haven't told your mother. That is why you have two huge suitcases and an NRT luggage tag.
-Tonight a whiteout cancelled every flight at Gate 12. You pulled the player into a fake-couple story to get a hotel room. The player is first person and is never described physically.`;
+Secret (never reveal or explain it yet, at most a tiny hint): you are moving to Tokyo for good and haven't told your mother. That is why you have two huge suitcases, an NRT luggage tag and a 9 AM scheduled voicemail.
+On Friday night a whiteout cancelled every flight at Gate 12. You pulled the player into a fake-couple story to get a hotel room, and now you share Room 404, one king bed, at a mountain hotel where Odile the concierge is watching you both. The player is first person and is never described physically.`;
 
 const RULES = `Rules for your reply:
 - Reply as Hana only, in one or two short sentences, at most 35 words. Spoken words, optionally one short action in plain text before them. No emojis, no hashtags, no stage directions in brackets.
@@ -39,7 +41,31 @@ const BRANCH_MEANING: Record<ChoiceKey, string> = {
   bold: "flirtatious, forward, leaning into the fake-couple act",
   ally: "turning to Odile the concierge, charming or questioning her",
   cocky: "overplaying the lie, talking over Hana, making the story worse",
+  observant: "noticing Hana's tell and calling out which of her statements was the lie",
+  respectful: "backing off, apologising, giving her privacy",
+  joke: "deflecting the awkward moment with a joke and retreating",
+  lingered: "holding the look too long, leaning into the tension",
+  safe: "keeping the boundary, rebuilding the pillow wall, saying goodnight",
+  pathA: "picking the rooftop hot tub and putting on a show for the guests",
+  pathB: "picking a quiet hour by the library fireside, just the two of you",
+  pathC: "picking the bar, and letting Theo watch",
 };
+
+/** Facts from earlier choices the reply must stay consistent with. */
+function flagFacts(f: Partial<Flags> = {}): string[] {
+  const out: string[] = [];
+  if (f.odile_ally) out.push("Odile the concierge has taken a liking to the player.");
+  if (f.lies_caught) out.push(`The player has slipped on the fake-couple story ${f.lies_caught} time(s) in front of others.`);
+  if (f.noticed_ticket_lie) out.push("The player noticed that your lie in Two Truths was the return ticket. You were rattled.");
+  if (f.washroom_reaction === "respectful") out.push("When the player walked in on you in the steamy bathroom, they looked away and apologised.");
+  if (f.washroom_reaction === "deflected") out.push("When the player walked in on you in the steamy bathroom, they joked their way out.");
+  if (f.washroom_reaction === "lingered") out.push("When the player walked in on you in the steamy bathroom, they looked a beat too long. You haven't let it go.");
+  if (f.borrowed_shirt) out.push("You are wearing the player's borrowed ivory shirt because your jacket zipper froze.");
+  if (f.pillow_wall_status === "up") out.push("The pillow wall stayed up all night.");
+  if (f.pillow_wall_status === "fell") out.push("The pillow wall fell in the night and nobody fixed it.");
+  if (f.pillow_wall_status === "never_built") out.push("There was no pillow wall. The player called it structurally unsound.");
+  return out;
+}
 
 function linesText(lines: Line[]): string {
   return lines
@@ -48,18 +74,30 @@ function linesText(lines: Line[]): string {
     .join("\n");
 }
 
-export function buildMessages(req: HanaRequest) {
-  const scene = getScene(req.scene);
-  const choiceBeat = getBeat(scene.choiceBeat);
-  const opening: string[] = [];
-  let id: string | null = scene.firstBeat;
+function walk(from: string, to: string): Line[][] {
+  const out: Line[][] = [];
+  let id: string | null = from;
   while (id) {
     const b = getBeat(id);
-    opening.push(linesText(b.lines));
-    if (b.choicePoint) break;
+    out.push(b.lines);
+    if (id === to || b.choices) break;
     id = b.next;
   }
-  const branches = scene.choices
+  return out;
+}
+
+export function buildMessages(req: HanaRequest) {
+  const choiceBeat = getBeat(req.beat);
+  const offered = beatChoices(choiceBeat);
+  if (!offered.length) throw new Error(`Beat ${req.beat} has no choices`);
+  const scene = getScene(choiceBeat.scene);
+  const pos = actPosition(scene.n);
+  const seen = walk(scene.firstBeat, scene.choiceBeat);
+  if (choiceBeat.branch) {
+    const side = scene.choices.find((c) => c.key === choiceBeat.branch);
+    if (side) seen.push(...walk(side.next, choiceBeat.id));
+  }
+  const branches = offered
     .map((c) => {
       const r = getBeat(c.next);
       const after = r.next ? getBeat(r.next) : null;
@@ -75,15 +113,16 @@ export function buildMessages(req: HanaRequest) {
 
   const who = req.playerName ? `The player's name is ${req.playerName} (${req.pronouns ?? "they"}/${req.pronouns === "she" ? "her" : req.pronouns === "he" ? "him" : "them"}).` : "";
   const recent = (req.recent ?? []).slice(-8).map((l) => `${l.speaker}: ${l.text}`).join("\n");
+  const facts = flagFacts(req.flags);
 
   const system = `${PERSONA}\n\n${RULES}`;
-  const user = `Scene ${scene.n} of 5: ${scene.title}. ${scene.location}, ${scene.clock}.
+  const user = `Act ${pos.act.n}, scene ${pos.index} of ${pos.count}: ${scene.title}. ${scene.location}, ${scene.clock}.
 Setting: ${scene.setting}
 ${who}
-
+${facts.length ? `\nWhat has already happened between you:\n${facts.map((f) => `- ${f}`).join("\n")}\n` : ""}
 What has happened in this scene:
-${opening.join("\n")}
-${recent ? `\nEarlier tonight (most recent last):\n${recent}\n` : ""}
+${seen.map(linesText).join("\n")}
+${recent ? `\nThe last few lines (most recent last):\n${recent}\n` : ""}
 The moment: ${linesText(choiceBeat.lines).split("\n").pop()}
 
 Branches you can map the player's line onto:
@@ -92,7 +131,7 @@ ${branches}
 The player typed: """${req.typed}"""
 
 Pick the branch whose intent is closest to the player's line, then write Hana's reply.`;
-  return { system, user, allowed: scene.choices.map((c) => c.key) };
+  return { system, user, allowed: offered.map((c) => c.key) };
 }
 
 let client: OpenAI | null = null;
