@@ -12,6 +12,14 @@ Open [`docs/room-404-blueprint.html`](./docs/room-404-blueprint.html) directly i
 - **22-Scene Branching Tree** (SVG flowchart + interactive Act 1–4 scene & choice browser)
 - **Six Alternate Endings** & **240-Credit Asset Plan**
 
+## Play Room 404 (web player)
+
+```bash
+cd apps/web && npm install && npm run dev   # http://localhost:3000
+```
+
+Act 1 (Scenes 1-5) is playable. Set `OPENAI_API_KEY` in `apps/web/.env.local` to let Hana answer typed moves; without it the player uses the scripted replies. See [`apps/web/README.md`](./apps/web/README.md).
+
 ## Repository Structure
 
 ```text
@@ -30,9 +38,10 @@ hush/
 │   ├── lantern-night/
 │   │   └── story1.json                      # Initial story-graph JSON schema reference
 │   └── room-404/
-│       └── README.md                        # Target home for Room 404 JSON + Higgsfield shot list
+│       ├── act1-script.md                   # Expanded Act 1 beats (source for the player)
+│       └── walkthrough.md                   # Full story walkthrough: cast, flags, stats, endings
 ├── design/
 │   └── README.md                            # Ready for ~/Desktop/hush design import
 └── apps/
-    └── web/                                 # Web application workspace
+    └── web/                                 # Next.js web player (Room 404 Act 1)
 ```
