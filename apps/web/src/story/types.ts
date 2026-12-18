@@ -47,6 +47,7 @@ export interface Scene {
   title: string;
   location: string;
   time: string;
+  clock: string;
   setting: string;
   choices: Choice[];
   firstBeat: string;

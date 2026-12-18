@@ -12,11 +12,11 @@ const imageDir = path.resolve(appRoot, "public/story/room-404/act1");
 
 // Locations and times come from the walkthrough; the script only names the scenes.
 const SCENE_META = {
-  1: { location: "Gate 12 lounge", time: "Friday, 9 PM", setting: "Airport lounge bar: brass-and-walnut bar, tarmac windows, a departures board overhead, snow outside." },
-  2: { location: "Gate 12", time: "Friday, 9:40 PM", setting: "Gate 12 boarding area: steel-and-leather seats, a red CANCELLED board, snow blasting the glass, crowds rushing one desk." },
-  3: { location: "Airline service desk", time: "Friday, 10:15 PM", setting: "Airline rebooking desk: velvet queue ropes, hotel voucher envelopes, stranded passengers. Only couples get the last hotel beds." },
-  4: { location: "Hotel lobby", time: "Friday, 11:40 PM", setting: "Boutique mountain-hotel lobby: carved reception desk, tall mirror behind the counter, stone fireplace, snow at the revolving door. Odile, the night concierge, is checking you in." },
-  5: { location: "Room 404", time: "Saturday, 12:10 AM", setting: "Room 404 at night: one king bed, a knocking radiator, frosted window, a bathroom door whose latch sticks." },
+  1: { location: "Gate 12 lounge", time: "Friday night", clock: "Friday, 9 PM", setting: "Airport lounge bar: brass-and-walnut bar, tarmac windows, a departures board overhead, snow outside." },
+  2: { location: "Gate 12", time: "Friday night", clock: "Friday, 9:40 PM", setting: "Gate 12 boarding area: steel-and-leather seats, a red CANCELLED board, snow blasting the glass, crowds rushing one desk." },
+  3: { location: "Airline service desk", time: "Friday night", clock: "Friday, 10:15 PM", setting: "Airline rebooking desk: velvet queue ropes, hotel voucher envelopes, stranded passengers. Only couples get the last hotel beds." },
+  4: { location: "Hotel lobby", time: "Friday night", clock: "Friday, 11:40 PM", setting: "Boutique mountain-hotel lobby: carved reception desk, tall mirror behind the counter, stone fireplace, snow at the revolving door. Odile, the night concierge, is checking you in." },
+  5: { location: "Room 404", time: "After midnight", clock: "Saturday, 12:10 AM", setting: "Room 404 at night: one king bed, a knocking radiator, frosted window, a bathroom door whose latch sticks." },
 };
 
 // Placeholder video slots from the walkthrough asset plan. src stays null until clips exist.

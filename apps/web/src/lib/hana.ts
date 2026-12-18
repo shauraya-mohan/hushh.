@@ -77,7 +77,7 @@ export function buildMessages(req: HanaRequest) {
   const recent = (req.recent ?? []).slice(-8).map((l) => `${l.speaker}: ${l.text}`).join("\n");
 
   const system = `${PERSONA}\n\n${RULES}`;
-  const user = `Scene ${scene.n} of 5: ${scene.title}. ${scene.location}, ${scene.time}.
+  const user = `Scene ${scene.n} of 5: ${scene.title}. ${scene.location}, ${scene.clock}.
 Setting: ${scene.setting}
 ${who}
 

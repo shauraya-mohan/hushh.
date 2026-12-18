@@ -14,7 +14,8 @@
       "id": "s01",
       "title": "Last Seat at the Bar",
       "location": "Gate 12 lounge",
-      "time": "Friday, 9 PM",
+      "time": "Friday night",
+      "clock": "Friday, 9 PM",
       "setting": "Airport lounge bar: brass-and-walnut bar, tarmac windows, a departures board overhead, snow outside.",
       "choices": [
         {
@@ -68,7 +69,8 @@
       "id": "s02",
       "title": "Cancelled",
       "location": "Gate 12",
-      "time": "Friday, 9:40 PM",
+      "time": "Friday night",
+      "clock": "Friday, 9:40 PM",
       "setting": "Gate 12 boarding area: steel-and-leather seats, a red CANCELLED board, snow blasting the glass, crowds rushing one desk.",
       "choices": [
         {
@@ -122,7 +124,8 @@
       "id": "s03",
       "title": "Tell Them We're Together",
       "location": "Airline service desk",
-      "time": "Friday, 10:15 PM",
+      "time": "Friday night",
+      "clock": "Friday, 10:15 PM",
       "setting": "Airline rebooking desk: velvet queue ropes, hotel voucher envelopes, stranded passengers. Only couples get the last hotel beds.",
       "choices": [
         {
@@ -176,7 +179,8 @@
       "id": "s04",
       "title": "The Check-In Whisper",
       "location": "Hotel lobby",
-      "time": "Friday, 11:40 PM",
+      "time": "Friday night",
+      "clock": "Friday, 11:40 PM",
       "setting": "Boutique mountain-hotel lobby: carved reception desk, tall mirror behind the counter, stone fireplace, snow at the revolving door. Odile, the night concierge, is checking you in.",
       "choices": [
         {
@@ -247,7 +251,8 @@
       "id": "s05",
       "title": "Door Shuts",
       "location": "Room 404",
-      "time": "Saturday, 12:10 AM",
+      "time": "After midnight",
+      "clock": "Saturday, 12:10 AM",
       "setting": "Room 404 at night: one king bed, a knocking radiator, frosted window, a bathroom door whose latch sticks.",
       "choices": [
         {
