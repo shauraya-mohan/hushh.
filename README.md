@@ -18,7 +18,7 @@ Open [`docs/room-404-blueprint.html`](./docs/room-404-blueprint.html) directly i
 cd apps/web && npm install && npm run dev   # http://localhost:3000
 ```
 
-Act 1 (Scenes 1-5) is playable. Set `OPENAI_API_KEY` in `apps/web/.env.local` to let Hana answer typed moves; without it the player uses the scripted replies. See [`apps/web/README.md`](./apps/web/README.md).
+Acts 1 and 2 (Scenes 1-11, with 10B) are playable, ending on a "to be continued" card after the Scene 11 path choice. Set `OPENAI_API_KEY` in `apps/web/.env.local` to let Hana answer typed moves; without it the player uses the scripted replies. Cloud saves through Supabase are optional. Deploy on Vercel with the project root at `apps/web`. See [`apps/web/README.md`](./apps/web/README.md) for the Vercel settings, environment variables and Supabase setup.
 
 ## Repository Structure
 
@@ -39,9 +39,13 @@ hush/
 │   │   └── story1.json                      # Initial story-graph JSON schema reference
 │   └── room-404/
 │       ├── act1-script.md                   # Expanded Act 1 beats (source for the player)
+│       ├── act2-script.md                   # Expanded Act 2 beats (source for the player)
 │       └── walkthrough.md                   # Full story walkthrough: cast, flags, stats, endings
 ├── design/
 │   └── README.md                            # Ready for ~/Desktop/hush design import
+├── supabase/
+│   ├── migrations/                          # Player profiles, saves and act completions, with RLS
+│   └── tests/                               # Local Postgres check of the migrations and RLS
 └── apps/
-    └── web/                                 # Next.js web player (Room 404 Act 1)
+    └── web/                                 # Next.js web player (Room 404 Acts 1-2), Vercel root
 ```
