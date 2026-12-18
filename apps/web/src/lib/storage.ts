@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import type { ChoiceKey, PlayState, Stats } from "@/story/types";
+import type { ChoiceKey, Flags, PlayState, Stats } from "@/story/types";
 
-// Part 1 keeps everything on this device. Swap these keys for Supabase later.
+// localStorage is the source of truth on the device. When Supabase is configured,
+// lib/cloud.ts mirrors these keys to the player's anonymous profile.
 export const KEYS = {
   profile: "hushh.profile.v1",
   save: "hushh.save.room-404.v1",
@@ -26,6 +27,7 @@ export interface ActCompletion {
   act: number;
   finalChoice: ChoiceKey;
   stats: Stats;
+  flags?: Flags;
   lies_caught: number;
   odile_ally: boolean;
   at: number;
@@ -49,6 +51,13 @@ export const DEFAULT_PROFILE: Profile = {
 export const DEFAULT_PROGRESS: Progress = { saved: [], completions: [] };
 
 const listeners = new Set<() => void>();
+const writeListeners = new Set<(key: string) => void>();
+
+/** Called after every local write, with the key that changed. Used by the cloud sync. */
+export function onWrite(cb: (key: string) => void): () => void {
+  writeListeners.add(cb);
+  return () => void writeListeners.delete(cb);
+}
 const cache = new Map<string, { raw: string | null; value: unknown }>();
 
 function subscribe(cb: () => void) {
@@ -84,7 +93,16 @@ function read<T>(key: string, fallback: T): T {
   return value;
 }
 
-export function write<T>(key: string, value: T | null) {
+export function readRaw<T>(key: string): T | null {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function write<T>(key: string, value: T | null, opts: { silent?: boolean } = {}) {
   try {
     if (value === null) window.localStorage.removeItem(key);
     else window.localStorage.setItem(key, JSON.stringify(value));
@@ -92,6 +110,7 @@ export function write<T>(key: string, value: T | null) {
     /* storage full or blocked: keep playing in memory */
   }
   listeners.forEach((l) => l());
+  if (!opts.silent) writeListeners.forEach((l) => l(key));
 }
 
 /** Returns [value, setValue, hydrated]. Value is the fallback until the client has mounted. */
