@@ -4,12 +4,13 @@ import { CATALOG, StoryCover } from "@/components/catalog";
 import { Footer, TopNav } from "@/components/TopNav";
 import { Back, Bolt, Heart, Lock, Play, Share } from "@/components/icons";
 import { SaveButton } from "./SaveButton";
+import { Trailer } from "./Trailer";
 
 export const metadata: Metadata = { title: "Room 404 | hushh." };
 
 const ACTS = [
   { n: 1, title: "Gate 12 and the lie", when: "Friday night, 5 scenes", text: "The lounge bar, a whiteout, and a front desk that only has a room for couples.", open: true },
-  { n: 2, title: "Ground rules and the morning after", when: "Late Friday to Saturday morning, 6 scenes", text: "Rules for the one bed, a stuck latch, and how quickly they get tested." },
+  { n: 2, title: "Ground rules and the morning after", when: "Late Friday to Saturday morning, 7 scenes", text: "Rules for the one bed, a stuck latch, and how quickly they get tested.", open: true },
   { n: 3, title: "Playing the couple", when: "Saturday afternoon to night, 7 scenes", text: "Out of the room: the concierge, the rooftop pool, the fireside, the bar." },
   { n: 4, title: "Flights reopen", when: "Sunday morning, 4 scenes and the endings", text: "Boarding passes go live. Your last choices decide how the weekend ends." },
 ];
@@ -22,12 +23,7 @@ export default function StoryPage() {
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--peach)", fontWeight: 700, fontSize: 14, marginTop: -18 }}><Back size={16} />All stories</Link>
 
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 40, alignItems: "center", marginTop: -20 }}>
-          <div style={{ position: "relative", aspectRatio: "9 / 13", maxWidth: 360, width: "100%", borderRadius: 200, overflow: "hidden", border: "2px solid rgba(255,245,242,.2)", boxShadow: "0 40px 100px rgba(8,5,16,.5)", justifySelf: "center" }}>
-            <img className="pic" src="/brand/scene-hana.jpg" alt="Hana leans in close, one hand on your sleeve" style={{ objectPosition: "50% 0%" }} />
-            <span className="btn2" style={{ position: "absolute", left: "50%", bottom: 28, transform: "translateX(-50%)", height: 44, fontSize: 15, background: "rgba(255,245,242,.92)", color: "var(--plum)", whiteSpace: "nowrap" }} aria-disabled="true">
-              <Play size={14} />Trailer soon
-            </span>
-          </div>
+          <Trailer />
           <div style={{ display: "flex", flexDirection: "column", gap: 18, gridColumn: "span 2", minWidth: 0 }}>
             <span className="chip" style={{ alignSelf: "flex-start" }}>New this week</span>
             <h1 style={{ fontSize: "clamp(64px, 9vw, 120px)", fontWeight: 700, lineHeight: 0.95, letterSpacing: "-0.02em" }}>Room 404</h1>
@@ -43,7 +39,7 @@ export default function StoryPage() {
               ))}
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-              <Link className="btn lift" href="/play/room-404"><Play />Play Act 1</Link>
+              <Link className="btn lift" href="/play/room-404"><Play />Play</Link>
               <SaveButton />
               <button className="btn2" type="button"><Share />Share</button>
             </div>

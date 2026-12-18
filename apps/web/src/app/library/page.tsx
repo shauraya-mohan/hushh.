@@ -7,11 +7,13 @@ import { CATALOG, StoryCover } from "@/components/catalog";
 import { Footer, TopNav } from "@/components/TopNav";
 import { Bookmark, Lock } from "@/components/icons";
 import { type Pronouns, useProfile, useProgress, useSave } from "@/lib/storage";
+import { useCloudStatus } from "@/lib/cloud-status";
 
 export default function Library() {
   const [profile, setProfile] = useProfile();
   const [progress] = useProgress();
   const [save] = useSave();
+  const cloud = useCloudStatus();
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState("");
   const inProgress = save && !save.finished && save.path.length > 1 ? 1 : 0;
@@ -41,7 +43,7 @@ export default function Library() {
           <section className="card" style={{ padding: 22, display: "flex", flexDirection: "column", gap: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, paddingBottom: 14 }}>
               <span className="avatar" style={{ width: 52, height: 52, fontSize: 22 }}>{initial}</span>
-              <span><strong className="d" style={{ fontSize: 19, display: "block" }}>{profile.name || "Guest"}</strong><span className="meta">Progress saved on this device</span></span>
+              <span><strong className="d" style={{ fontSize: 19, display: "block" }}>{profile.name || "Guest"}</strong><span className="meta">{cloud === "synced" ? "Progress backed up to your guest profile" : "Progress saved on this device"}</span></span>
             </div>
             <Row label="Name used in stories" value={profile.name || "Not set"}>
               {editing ? (
@@ -70,7 +72,7 @@ export default function Library() {
           <div className="card" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12, maxWidth: 460 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <span className="cover" style={{ width: 40, height: 48, borderRadius: 12 }}><img className="pic" src="/brand/scene-hana.jpg" alt="" /></span>
-              <span><strong className="d" style={{ fontSize: 17, display: "block" }}>Room 404</strong><span className="meta">{acts ? `Act 1 finished ${acts === 1 ? "once" : `${acts} times`}` : save ? "In progress" : "Not started"}</span></span>
+              <span><strong className="d" style={{ fontSize: 17, display: "block" }}>Room 404</strong><span className="meta">{acts ? [1, 2].map((n) => [n, progress.completions.filter((c) => c.act === n).length] as const).filter(([, c]) => c).map(([n, c]) => `Act ${n} finished ${c === 1 ? "once" : `${c} times`}`).join(", ") : save ? "In progress" : "Not started"}</span></span>
             </div>
             <div className="endings-row">{["Sweet", "Bold", "Cliffhanger"].map((b) => <div key={b} className="ending-slot"><Lock />{b}</div>)}</div>
             <span className="meta">Endings unlock in Act 4.</span>

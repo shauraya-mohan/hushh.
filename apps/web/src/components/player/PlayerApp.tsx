@@ -1,23 +1,20 @@
 "use client";
 
-import { useEffect } from "react";
-import { newGame, story } from "@/story/engine";
-import type { PlayState } from "@/story/types";
+import { useEffect, useMemo } from "react";
+import { loadState, newGame } from "@/story/engine";
 import { useProfile, useSave } from "@/lib/storage";
 import { Onboarding } from "./Onboarding";
 import { Player } from "./Player";
 
-function validSave(s: PlayState | null): s is PlayState {
-  return Boolean(s && s.version === 1 && story.beats[s.beatId] && Array.isArray(s.path) && s.stats);
-}
-
 export function PlayerApp({ fresh }: { fresh: boolean }) {
   const [profile, setProfile, hydrated] = useProfile();
   const [save, setSave] = useSave();
+  const game = useMemo(() => loadState(save), [save]);
 
   useEffect(() => {
     if (!hydrated) return;
-    if (fresh || !validSave(save)) setSave(newGame());
+    if (fresh || !game) setSave(newGame());
+    else if (save && save.version !== game.version) setSave(game);
     if (fresh) window.history.replaceState(null, "", "/play/room-404");
     // Only on first load.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -25,6 +22,6 @@ export function PlayerApp({ fresh }: { fresh: boolean }) {
 
   if (!hydrated) return <div className="player-bg" />;
   if (!profile.onboarded || !profile.ageConfirmed) return <Onboarding profile={profile} onDone={setProfile} />;
-  if (!validSave(save)) return <div className="player-bg" />;
-  return <Player game={save} setGame={setSave} profile={profile} setProfile={setProfile} />;
+  if (!game) return <div className="player-bg" />;
+  return <Player game={game} setGame={setSave} profile={profile} setProfile={setProfile} />;
 }
