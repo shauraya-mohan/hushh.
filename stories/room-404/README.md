@@ -1,6 +1,6 @@
 # Room 404 — Story Package
 
-- `act1-script.md`: expanded Act 1 beats in play order. `apps/web` compiles it with `npm run story:build` into `apps/web/src/story/act1.json`.
+- `act1-script.md` and `act2-script.md`: expanded Act 1 and Act 2 beats in play order. `apps/web` compiles them with `npm run story:build` into `apps/web/src/story/room-404.json`. Beat images live in `apps/web/public/story/room-404/act1/` and `act2/`, named by beat id.
 - `walkthrough.md`: full walkthrough with cast, flags, stats, the ending resolver, and production rules.
 
 ## Upcoming
