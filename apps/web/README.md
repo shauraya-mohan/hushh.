@@ -33,7 +33,7 @@ Environment variables (Project Settings > Environment Variables):
 
 | Name | Required | Exposed to the browser | Notes |
 | --- | --- | --- | --- |
-| `OPENAI_API_KEY` | No | No, server only | Turns on Hana's AI replies. Without it, typed moves use the scripted replies. |
+| `OPENAI_API_KEY` | No | No, server only | Turns on Hana's AI replies. Without it, typed moves use the scripted replies. `OPEN_AI_KEY` is accepted as a fallback name when `OPENAI_API_KEY` is not set. |
 | `OPENAI_MODEL` | No | No | Defaults to `gpt-5.4-mini`. |
 | `OPENAI_BASE_URL` | No | No | Only for a proxy. |
 | `NEXT_PUBLIC_SUPABASE_URL` | No | Yes | Supabase project URL. Turns on cloud saves together with the key below. |
@@ -79,7 +79,7 @@ Row Level Security limits every row to `auth.uid()`; the anon role has no access
 
 - On any choice beat the player can type a line. The player sends `POST /api/hana` with the choice beat id. The server builds the prompt from the scene setting, the scene so far, earlier choices as facts (from the save's flags), each offered branch's preset line, scripted reply and next beat, and the typed line. It calls OpenAI (`OPENAI_MODEL`, default `gpt-5.4-mini`) with a strict JSON schema whose branch enum is the beat's choices. The model returns the closest branch and a short in-character reply that leads into that branch's next beat.
 - The player shows the typed line and Hana's reply on the branch's first beat, labels how it was read, applies that branch's stats and flags, and continues down the branch.
-- `OPENAI_API_KEY` is read only on the server (`src/lib/hana.ts` imports `server-only`). If it is missing, the call fails, or the rate limit is hit, a keyword classifier picks the branch and the scripted reply is used, so the story never stalls.
+- `OPENAI_API_KEY` (or the fallback name `OPEN_AI_KEY`) is read only on the server (`src/lib/hana.ts` imports `server-only`). If it is missing, the call fails, or the rate limit is hit, a keyword classifier picks the branch and the scripted reply is used, so the story never stalls.
 
 ## Local saves
 

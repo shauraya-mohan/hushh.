@@ -134,11 +134,17 @@ Pick the branch whose intent is closest to the player's line, then write Hana's 
   return { system, user, allowed: offered.map((c) => c.key) };
 }
 
+/** OPENAI_API_KEY, or OPEN_AI_KEY as saved on the Vercel project. Server-side only. */
+export function openAiKey(): string | undefined {
+  return process.env.OPENAI_API_KEY || process.env.OPEN_AI_KEY || undefined;
+}
+
 let client: OpenAI | null = null;
 function getClient(): OpenAI | null {
-  if (!process.env.OPENAI_API_KEY) return null;
+  const apiKey = openAiKey();
+  if (!apiKey) return null;
   client ??= new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
+    apiKey,
     ...(process.env.OPENAI_BASE_URL ? { baseURL: process.env.OPENAI_BASE_URL } : {}),
     timeout: 15_000,
     maxRetries: 1,
@@ -147,7 +153,7 @@ function getClient(): OpenAI | null {
 }
 
 export function aiEnabled(): boolean {
-  return Boolean(process.env.OPENAI_API_KEY);
+  return Boolean(openAiKey());
 }
 
 function tidyReply(s: string): string {

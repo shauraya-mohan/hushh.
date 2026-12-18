@@ -76,10 +76,23 @@ describe("askHana", () => {
       process.env.OPENAI_BASE_URL = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`;
     } else {
       delete process.env.OPENAI_API_KEY;
+      delete process.env.OPEN_AI_KEY;
       delete process.env.OPENAI_BASE_URL;
     }
     return import("@/lib/hana");
   }
+
+  it("reads OPEN_AI_KEY when OPENAI_API_KEY is not set", async () => {
+    const { aiEnabled, openAiKey } = await load(false);
+    expect(aiEnabled()).toBe(false);
+    process.env.OPEN_AI_KEY = "sk-fallback-not-real";
+    expect(openAiKey()).toBe("sk-fallback-not-real");
+    expect(aiEnabled()).toBe(true);
+    process.env.OPENAI_API_KEY = "sk-primary-not-real";
+    expect(openAiKey()).toBe("sk-primary-not-real");
+    delete process.env.OPENAI_API_KEY;
+    delete process.env.OPEN_AI_KEY;
+  });
 
   it("falls back to the scripted reply with no key", async () => {
     const { askHana } = await load(false);
