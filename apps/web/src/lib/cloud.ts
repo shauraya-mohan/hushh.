@@ -134,24 +134,54 @@ async function push(sb: SupabaseClient, uid: string, keys: Set<string>) {
   if (failed) throw failed.error;
 }
 
-let started = false;
+/** Deletes the player's cloud save for this story. Profile and act completions stay. */
+export async function deleteCloudSave(sb: SupabaseClient, uid: string): Promise<void> {
+  const { error } = await sb.from("story_saves").delete().eq("user_id", uid).eq("story_id", STORY_ID);
+  if (error) throw error;
+}
+
+interface SyncState {
+  sb: SupabaseClient;
+  uid: string | null;
+  dirty: Set<string>;
+  inflight: Promise<void> | null;
+}
+let sync: SyncState | null = null;
+
+/** Drops the cloud copy of the save after a reset. The fresh local save uploads with the next move. */
+export async function clearCloudSave(): Promise<void> {
+  if (!sync) return;
+  sync.dirty.delete(KEYS.save);
+  // Without a session yet, the first sync finds the local save newer and uploads it over the old one.
+  if (!sync.uid) return;
+  await sync.inflight;
+  try {
+    await deleteCloudSave(sync.sb, sync.uid);
+  } catch (err) {
+    sync.dirty.add(KEYS.save);
+    console.warn("[hushh] Could not clear the cloud save, it will be overwritten on the next sync:", err);
+  }
+}
 
 /** Starts the sync once per page load and keeps it for the page's lifetime. A no-op without Supabase. */
 export function startCloudSync(): void {
   const sb = getSupabase();
-  if (!sb || started) return;
-  started = true;
-  let uid: string | null = null;
-  const dirty = new Set<string>();
+  if (!sb || sync) return;
+  const state: SyncState = { sb, uid: null, dirty: new Set<string>(), inflight: null };
+  sync = state;
+  const { dirty } = state;
   let timer: number | undefined;
 
   const flush = async () => {
     window.clearTimeout(timer);
+    const uid = state.uid;
     if (!uid || !dirty.size) return;
     const keys = new Set(dirty);
     dirty.clear();
+    const job = push(sb, uid, keys);
+    state.inflight = job.catch(() => {});
     try {
-      await push(sb, uid, keys);
+      await job;
       setStatus("synced");
     } catch (err) {
       keys.forEach((k) => dirty.add(k));
@@ -180,8 +210,8 @@ export function startCloudSync(): void {
         session = res.data.session;
       }
       if (!session) throw new Error("no session");
-      uid = session.user.id;
-      await pull(sb, uid);
+      state.uid = session.user.id;
+      await pull(sb, state.uid);
       [KEYS.profile, KEYS.save, KEYS.progress].forEach((k) => dirty.add(k));
       await flush();
     } catch (err) {

@@ -19,6 +19,7 @@ export const Sound = ({ size = 20, on = true, ...p }: P & { on?: boolean }) => (
   <svg {...stroke(size, p)} strokeWidth={1.7}><path d="M4 8v4h3l4 3V5L7 8z" />{on ? <path d="M14 7.5a3.5 3.5 0 0 1 0 5" /> : <path d="M14 8l4 4M18 8l-4 4" />}</svg>
 );
 export const Rewind = ({ size = 20, ...p }: P) => (<svg {...stroke(size, p)} strokeWidth={1.7}><path d="M4 4v4.5h4.5" /><path d="M4.6 8.5A6.5 6.5 0 1 1 3.5 12" /></svg>);
+export const Restart = ({ size = 20, ...p }: P) => (<svg {...stroke(size, p)} strokeWidth={1.7}><path d="M16 4v4.5h-4.5" /><path d="M15.4 8.5A6.5 6.5 0 1 0 16.5 12" /></svg>);
 export const Book = ({ size = 20, ...p }: P) => (<svg {...stroke(size, p)} strokeWidth={1.7}><path d="M5 4h10v12H5z" /><path d="M8 8h4M8 11h4" /></svg>);
 export const Expand = ({ size = 20, ...p }: P) => (<svg {...stroke(size, p)} strokeWidth={1.7}><path d="M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4" /></svg>);
 export const Check = ({ size = 13, ...p }: P) => (<svg {...stroke(size, p)} strokeWidth={2.6}><path d="M4.5 10.5l3.5 3.5 7.5-8" /></svg>);

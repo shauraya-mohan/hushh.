@@ -15,7 +15,6 @@ import {
   getScene,
   meter,
   meterValue,
-  newGame,
   replayAct,
   rewindMove,
   sceneChoices,
@@ -26,7 +25,8 @@ import type { Choice, ChoiceKey, Line, PlayState } from "@/story/types";
 import { classifyTyped, cleanTyped } from "@/lib/classify";
 import { type Profile, useProgress } from "@/lib/storage";
 import { useCloudStatus } from "@/lib/cloud-status";
-import { Back, Bolt, Book, Check, Close, Expand, Heart, Lock, Pencil, Rewind, Send, Sound } from "../icons";
+import { resetStory } from "@/lib/reset";
+import { Back, Bolt, Book, Check, Close, Expand, Heart, Lock, Pencil, Restart, Rewind, Send, Sound } from "../icons";
 
 interface Pop {
   id: number;
@@ -70,6 +70,7 @@ export function Player({
   const [pops, setPops] = useState<Pop[]>([]);
   const [showLog, setShowLog] = useState(false);
   const [showSave, setShowSave] = useState(false);
+  const [showReset, setShowReset] = useState(false);
   const [readAs, setReadAs] = useState<{ beatId: string; label: string; tone: string; source: "ai" | "script" } | null>(null);
   const popId = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -126,9 +127,9 @@ export function Player({
   );
 
   const next = useCallback(() => {
-    if (offered.length || pending || showLog || showSave || atActCard) return;
+    if (offered.length || pending || showLog || showSave || showReset || atActCard) return;
     setGame(advance(game));
-  }, [offered.length, pending, showLog, showSave, atActCard, game, setGame]);
+  }, [offered.length, pending, showLog, showSave, showReset, atActCard, game, setGame]);
 
   const recentLines = useMemo(() => {
     const out: { speaker: string; text: string }[] = [];
@@ -184,9 +185,10 @@ export function Player({
       const inInput = (e.target as HTMLElement)?.tagName === "INPUT";
       if (e.key === "Escape") {
         setShowLog(false);
+        setShowReset(false);
         return;
       }
-      if (inInput || showLog || showSave || atActCard) return;
+      if (inInput || showLog || showSave || showReset || atActCard) return;
       if (offered.length && !pending) {
         const c = offered[Number(e.key) - 1];
         if (c) {
@@ -202,7 +204,7 @@ export function Player({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [offered, pending, pick, next, showLog, showSave, atActCard]);
+  }, [offered, pending, pick, next, showLog, showSave, showReset, atActCard]);
 
   const canRewind = game.rewind.length > 0 && !pending;
   const doRewind = () => {
@@ -216,8 +218,16 @@ export function Player({
     else void document.documentElement.requestFullscreen?.();
   };
   const restart = () => {
+    setShowReset(false);
+    setShowLog(false);
+    setShowSave(false);
+    setPops([]);
     setReadAs(null);
-    setGame(newGame());
+    setDraft("");
+    resetStory();
+  };
+  const askReset = () => {
+    if (!pending) setShowReset(true);
   };
 
   const choicePoint = offered.length > 0 && !atActCard;
@@ -294,6 +304,20 @@ export function Player({
               <span data-meter="tension"><Bolt size={13} /><span className="mini-bar"><span style={{ width: `${meterValue(game.stats.tension) * 10}%`, background: "var(--lilac)" }} /></span>{meter(game.stats.tension)}</span>
             </div>
           </div>
+
+          <button
+            className="gl-strong round mobile-only reset-fab"
+            type="button"
+            aria-label="Reset story"
+            title="Reset story"
+            disabled={Boolean(pending)}
+            onClick={(e) => {
+              e.stopPropagation();
+              askReset();
+            }}
+          >
+            <Restart size={18} />
+          </button>
 
           <div className="pops" aria-live="polite">
             {pops.map((p) => (
@@ -389,6 +413,7 @@ export function Player({
             />
           )}
           {showLog && <StoryLog game={game} onClose={() => setShowLog(false)} />}
+          {showReset && <ResetSheet game={game} onConfirm={restart} onClose={() => setShowReset(false)} />}
         </main>
 
         <aside className="rail rail-right" aria-label="Player controls">
@@ -398,6 +423,7 @@ export function Player({
           <button className="gl-strong rail-btn" type="button" onClick={doRewind} disabled={!canRewind}><Rewind />Rewind a move</button>
           <button className="gl-strong rail-btn" type="button" onClick={() => setShowLog(true)}><Book />The story so far</button>
           <button className="gl-strong rail-btn" type="button" onClick={fullScreen}><Expand />Full screen</button>
+          <button className="gl-strong rail-btn" type="button" onClick={askReset} disabled={Boolean(pending)} data-reset><Restart />Reset story</button>
           <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 10, fontSize: 14, fontWeight: 600, color: "var(--mist)" }}>
             <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
               {(offered.length ? offered : [0, 1, 2]).map((_, i) => <span key={i} className="kbd">{i + 1}</span>)}pick a reply
@@ -566,6 +592,28 @@ function SaveSheet({ game, onClose }: { game: PlayState; onClose: () => void }) 
         <button className="btn2" type="button" disabled>Continue with Google</button>
         <button className="btn2" type="button" disabled>Continue with Apple</button>
         <button className="link-btn" type="button" onClick={onClose} autoFocus>Not now, keep playing</button>
+      </div>
+    </>
+  );
+}
+
+function ResetSheet({ game, onConfirm, onClose }: { game: PlayState; onConfirm: () => void; onClose: () => void }) {
+  const pos = actPosition(getBeat(game.beatId).scene);
+  return (
+    <>
+      <div className="scrim" style={{ zIndex: 30 }} onClick={(e) => { e.stopPropagation(); onClose(); }} />
+      <div className="sheet" role="alertdialog" aria-modal="true" aria-labelledby="reset-title" aria-describedby="reset-desc" data-reset-sheet onClick={(e) => e.stopPropagation()} style={{ zIndex: 31 }}>
+        <span className="grabber" aria-hidden="true" />
+        <h2 id="reset-title">Start Room 404 over?</h2>
+        <p id="reset-desc">
+          You're in Act {pos.act.n}, scene {pos.index}. Resetting erases every choice, typed reply and flag from this run. Tension and Connection go back to 5 and you begin again at the first scene. Your name and pronouns stay.
+        </p>
+        <div style={{ display: "flex", gap: 8 }}>
+          <span className="chip conn"><Heart />Connection {meter(game.stats.connection)}</span>
+          <span className="chip tens"><Bolt />Tension {meter(game.stats.tension)}</span>
+        </div>
+        <button className="btn" type="button" onClick={onConfirm} data-confirm-reset>Reset and start over</button>
+        <button className="btn2" type="button" onClick={onClose} autoFocus>Keep playing</button>
       </div>
     </>
   );
