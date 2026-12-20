@@ -45,6 +45,9 @@ const FLAG_POPS: { test: (b: PlayState, a: PlayState) => boolean; text: (a: Play
   { test: (b, a) => a.flags.lies_caught > b.flags.lies_caught, text: (a) => `Lie caught ${a.flags.lies_caught}/3` },
   { test: (b, a) => !b.flags.noticed_ticket_lie && a.flags.noticed_ticket_lie, text: () => "You noticed her lie" },
   { test: (b, a) => !b.flags.borrowed_shirt && a.flags.borrowed_shirt, text: () => "She has your shirt" },
+  { test: (b, a) => !b.flags.fireside_confided && a.flags.fireside_confided, text: () => "She told you something true" },
+  { test: (b, a) => !b.flags.ruben_hint && a.flags.ruben_hint, text: () => "Ruben dropped the act" },
+  { test: (b, a) => !b.flags.blanket_shared && a.flags.blanket_shared, text: () => "You shared the blanket" },
 ];
 
 export function Player({
@@ -461,6 +464,9 @@ function FlagChips({ game, size = 26 }: { game: PlayState; size?: number }) {
     f.borrowed_shirt && "She has your shirt",
     f.washroom_reaction && { respectful: "You looked away", deflected: "You joked it off", lingered: "You looked too long" }[f.washroom_reaction],
     f.pillow_wall_status && { up: "Pillow wall: up", fell: "Pillow wall: fell", never_built: "Pillow wall: never built" }[f.pillow_wall_status],
+    f.branch_path && { A: "Path: rooftop", B: "Path: fireside", C: "Path: bar" }[f.branch_path],
+    f.blanket_shared && "Shared the blanket",
+    f.stand_off_answer && { honest: "Stand-off: honest", all_in: "Stand-off: all in", heat: "Stand-off: heat", dodge: "Stand-off: dodge" }[f.stand_off_answer],
   ].filter(Boolean) as string[];
   if (!chips.length) return null;
   return (
@@ -701,19 +707,20 @@ function ActEnd({
       {toBeContinued ? (
         <>
           <p style={{ fontSize: 14 }}>
-            Act 3 is being written. Your path, Tension, Connection and every flag are saved, and the story picks up here when it lands.
+            Act 4 is being written. Your path, Tension, Connection and every flag are saved, and the story picks up here when it lands.
           </p>
           <div className="endings-row">
             {["Sweet", "Bold", "Cliffhanger"].map((b) => (
               <div key={b} className="ending-slot" style={{ height: 52 }}><Lock />{b}</div>
             ))}
           </div>
-          <button className="btn" type="button" onClick={onRewind}>Pick another path</button>
+          {act === 2 && <button className="btn" type="button" onClick={onRewind}>Pick another path</button>}
         </>
       ) : (
         <>
           <p style={{ fontSize: 14 }}>Up next: Act {nextAct?.n}, {nextAct?.title.toLowerCase()}. Tension, Connection and your choices carry over.</p>
           <button className="btn" type="button" onClick={onContinue} data-continue>Start Act {nextAct?.n}</button>
+          {act === 2 && <button className="btn2" type="button" onClick={onRewind} style={{ fontSize: 16 }}>Pick another path</button>}
           <button className="btn2" type="button" onClick={onReplayAct} style={{ fontSize: 16 }}>Replay Act {act}</button>
         </>
       )}

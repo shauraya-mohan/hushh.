@@ -10,8 +10,8 @@ export const metadata: Metadata = { title: "Room 404 | hushh." };
 
 const ACTS = [
   { n: 1, title: "Gate 12 and the lie", when: "Friday night, 5 scenes", text: "The lounge bar, a whiteout, and a front desk that only has a room for couples.", open: true },
-  { n: 2, title: "Ground rules and the morning after", when: "Late Friday to Saturday morning, 7 scenes", text: "Rules for the one bed, a stuck latch, and how quickly they get tested.", open: true },
-  { n: 3, title: "Playing the couple", when: "Saturday afternoon to night, 7 scenes", text: "Out of the room: the concierge, the rooftop pool, the fireside, the bar." },
+  { n: 2, title: "Ground rules and the morning after", when: "Late Friday to Saturday morning, 9 scenes", text: "Rules for the one bed, a stuck latch, the hotel bathrobe, and how quickly they get tested.", open: true },
+  { n: 3, title: "Playing the couple", when: "Saturday afternoon to 2 AM, 6 scenes on your path", text: "The snow walk, the rooftop or the fireside or Theo, then the bar, the blackout, and 2 AM.", open: true },
   { n: 4, title: "Flights reopen", when: "Sunday morning, 4 scenes and the endings", text: "Boarding passes go live. Your last choices decide how the weekend ends." },
 ];
 

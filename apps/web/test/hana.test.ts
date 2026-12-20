@@ -33,6 +33,14 @@ describe("classifyTyped (offline fallback)", () => {
     expect(classifyTyped("ok", ["ally", "cocky", "pathA", "pathB", "pathC"])).toBe("pathC");
   });
 
+  it("maps Act 3 lines onto Act 3 choice kinds", () => {
+    expect(classifyTyped("Ruben, what do you honestly think?", ["ruben", "sweet", "bold"])).toBe("ruben");
+    expect(classifyTyped("Why do you have two huge bags for a quick gig?", ["banter", "sweet", "bold", "secret"])).toBe("secret");
+    expect(classifyTyped("Part of it was never pretend", ["honest", "allin", "heat", "dodge"])).toBe("honest");
+    expect(classifyTyped("I stopped pretending since the zipper", ["honest", "allin", "heat", "dodge"])).toBe("allin");
+    expect(classifyTyped("Ask me when the flights are back", ["honest", "allin", "heat", "dodge"])).toBe("dodge");
+  });
+
   it("cleans input", () => {
     expect(cleanTyped("  hi\n\tthere \u0007 ")).toBe("hi there");
     expect(cleanTyped("x".repeat(500))).toHaveLength(240);
@@ -109,7 +117,7 @@ describe("askHana", () => {
     expect(body.model).toBe("gpt-5.4-mini");
     expect(body.messages[0].content).toMatch(/You are Hana Sato/);
     expect(body.messages[1].content).toMatch(/Act 1, scene 1 of 5: Last Seat at the Bar/);
-    expect(body.messages[1].content).toMatch(/Retakes available after the pretzel/);
+    expect(body.messages[1].content).toMatch(/You can try again after the pretzel/);
     expect(body.messages[1].content).toMatch(/Next beat: .*half stool/);
     expect(body.messages[1].content).toMatch(/"""To the blizzard"""/);
     expect(body.messages[1].content).toMatch(/Sam/);
@@ -125,7 +133,7 @@ describe("askHana", () => {
     const { buildMessages } = await load(true);
     const m = buildMessages({ beat: "s10-b3", typed: "x", flags: { borrowed_shirt: true, washroom_reaction: "lingered" } });
     expect(m.allowed).toEqual(["safe", "sweet", "bold"]);
-    expect(m.user).toMatch(/Act 2, scene 5 of 7: Pillow Wall/);
+    expect(m.user).toMatch(/Act 2, scene 6 of 9: Pillow Wall/);
     expect(m.user).toMatch(/borrowed ivory shirt/);
     expect(m.user).toMatch(/looked a beat too long/);
     expect(buildMessages({ beat: "s11-b4", typed: "x" }).allowed).toEqual(["ally", "cocky", "pathA", "pathB", "pathC"]);
@@ -133,6 +141,15 @@ describe("askHana", () => {
     expect(after.allowed).toEqual(["pathA", "pathB", "pathC"]);
     expect(after.user).toMatch(/Rooftop soak/);
     expect(() => buildMessages({ beat: "s06-b1", typed: "x" })).toThrow();
+  });
+
+  it("builds Act 3 prompts from the choice beat", async () => {
+    const { buildMessages } = await load(true);
+    expect(buildMessages({ beat: "s08r-b3", typed: "x" }).allowed).toEqual(["banter", "sweet", "bold"]);
+    expect(buildMessages({ beat: "s13a-b3", typed: "x" }).allowed).toEqual(["banter", "sweet", "bold"]);
+    expect(buildMessages({ beat: "s15-b3", typed: "x" }).allowed).toEqual(["banter", "sweet", "bold", "cocky"]);
+    expect(buildMessages({ beat: "s18-b3", typed: "x" }).allowed).toEqual(["honest", "allin", "heat", "dodge"]);
+    expect(buildMessages({ beat: "s18-b3", typed: "x" }).user).toMatch(/Are we still pretending/);
   });
 
   it("ignores an invented branch and keeps the story moving", async () => {

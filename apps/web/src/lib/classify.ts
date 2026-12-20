@@ -31,6 +31,12 @@ const KEYS: Partial<Record<ChoiceKey, RegExp[]>> = {
   pathA: [/\b(roof|rooftop|hot ?tub|pool|soak|steam|swim|outside|snow|give them a show)\b/],
   pathB: [/\b(fire|fireside|library|quiet|books?|blanket|just us|alone|cosy|cozy|talk)\b/],
   pathC: [/\b(bar|theo|drinks?|games? room|cocktail|let him watch|pool table|darts)\b/],
+  ruben: [/\b(ruben|bartender|what do you think|honestly|your take|be boring)\b/],
+  secret: [/\b(bags?|suitcase|tokyo|voicemail|9 ?am|your mom|mother|secret|why two)\b/],
+  honest: [/\b(honest|never pretend|which part|part of it|not sure how to say)\b/],
+  allin: [/\b(not pretending|stopped pretending|all in|since the (zipper|bar)|no more pretend)\b/],
+  heat: [/\b(shirt|walked out|want you|come here|don't talk|heat)\b/],
+  dodge: [/\b(flights?|morning|later|ask me|two in the morning|joke|laugh)\b/],
 };
 
 const KEY_TONE: Record<ChoiceKey, "banter" | "sweet" | "bold"> = {
@@ -47,6 +53,12 @@ const KEY_TONE: Record<ChoiceKey, "banter" | "sweet" | "bold"> = {
   pathA: "bold",
   pathB: "sweet",
   pathC: "banter",
+  ruben: "banter",
+  secret: "sweet",
+  honest: "banter",
+  allin: "sweet",
+  heat: "bold",
+  dodge: "banter",
 };
 
 const count = (t: string, patterns: RegExp[] = []) => patterns.reduce((n, re) => n + (t.match(new RegExp(re.source, "g")) ?? []).length, 0);

@@ -1,6 +1,6 @@
-# hushh web player (Room 404, Acts 1 and 2)
+# hushh web player (Room 404, Acts 1 to 3)
 
-Next.js 16 app that plays Room 404 Act 1 (Scenes 1-5) and Act 2 (Scenes 6-11, with 10B) in the Claude Design player. Typed moves are answered by Hana through the OpenAI API, and saves can optionally sync to Supabase.
+Next.js 16 app that plays Room 404 Act 1 (Scenes 1-5), Act 2 (Scenes 6-11, with 8B, 10C and 10B) and Act 3 (Scenes 13-18) in the Claude Design player. Typed moves are answered by Hana through the OpenAI API, and saves can optionally sync to Supabase.
 
 ## Run it
 
@@ -60,19 +60,21 @@ Row Level Security limits every row to `auth.uid()`; the anon role has no access
 
 ## How the story is wired
 
-- `stories/room-404/act1-script.md` and `act2-script.md` are the source. `npm run story:build` compiles both into `src/story/room-404.json` and fails if a beat has no image (`public/story/room-404/act1/` and `act2/`, named by beat id; the scripts' `images/<beat>.png` maps to `<beat>.jpg`) or a clip is missing.
-- Each tap moves to the next beat and shows that beat's image. The last opening beat of a scene shows its choices. A choice runs its own branch beats, then rejoins the first beat of the next scene. Scene 4 offers ally and cocky; Scenes 7, 8 and 10 use their own choice kinds (observant, respectful / joke / lingered, safe), tagged with the walkthrough's tone colour.
-- Scene 11 offers two side moves (ally, cocky). Their three beats lead back to the path A / B / C choice, which ends Act 2.
-- Paths: every Act 1 path (324) shows 34 beats. Every Act 2 path (8,748) shows 46 beats, or 49 with a Scene 11 side move. The tests walk all of them.
-- Acts: the end of Act 1 shows an act card with "Start Act 2". Act 2 continues with the same Tension, Connection and flags. The end of Act 2 shows a "to be continued" card titled by the path (The Rooftop, The Fireside, The Bar), with "Pick another path" (rewinds the path choice), "Replay Act 2" (back to Scene 6 with the stats carried out of Act 1) and "Start over".
+- `stories/room-404/act1-script.md`, `act2-script.md` and `act3-script.md` are the source. `npm run story:build` compiles them into `src/story/room-404.json` and fails if a beat has no image (`public/story/room-404/act1/`, `act2/` and `act3/`, named by beat id; the scripts' `images/<beat>.png` maps to `<beat>.jpg`) or a clip is missing.
+- Each tap moves to the next beat and shows that beat's image. The last opening beat of a scene shows its choices. A choice runs its own branch beats, then rejoins the first beat of the next scene. Scene 4 offers ally and cocky; Scenes 7, 8 and 10 use their own choice kinds (observant, respectful / joke / lingered, safe), tagged with the walkthrough's tone colour. Scene 8 then opens the bathrobe scene 8B, and Scene 10 opens the morning bathrobe scene 10C.
+- Scene 11 offers two side moves (ally, cocky). Their three beats lead back to the path A / B / C choice, which ends Act 2. Path A continues into Scene 13A, path B into 13B, path C into 13C.
+- Paths: every Act 1 path (324) shows 34 beats. Every Act 2 path shows 56 beats, or 59 with a Scene 11 side move. Every Act 3 path shows 39 beats. The tests walk all of them.
+- Acts: the end of Act 1 shows an act card with "Start Act 2". Act 2 continues with the same Tension, Connection and flags. The end of Act 2 shows a card titled by the path (The Rooftop, The Fireside, The Bar), with "Start Act 3", "Pick another path" (rewinds the path choice) and "Replay Act 2". The end of Act 3 shows a "to be continued" card titled by the Scene 18 answer.
 - Reset story: the right rail on desktop, and the round button under the back arrow on phones, ask for confirmation and then start the run over at Act 1's first beat (`src/lib/reset.ts`). It replaces the local save with a fresh one, deletes the player's `story_saves` row when Supabase is on, and keeps the profile and finished-act records.
-- `src/story/engine.ts` holds the rules. Tension and Connection run 0-100 and start at 5, because the walkthrough's ending gates use that scale (for example C >= 70). The meters read out of 10 with the start at 5/10: 0-5 shows one to one, and 5-100 is spread over 5-10. Act 2 sets `noticed_ticket_lie`, `washroom_reaction`, `borrowed_shirt`, `pillow_wall_status`, `branch_path` and, through the Scene 11 side moves, `odile_ally` and `lies_caught`.
-- Saves from part 1 (Act 1 only, save version 1) are migrated on load; a save that ended Act 1 opens on the "Start Act 2" card.
+- `src/story/engine.ts` holds the rules. Tension and Connection run 0-100 and start at 5, because the walkthrough's ending gates use that scale (for example C >= 70). The meters read out of 10 with the start at 5/10: 0-5 shows one to one, and 5-100 is spread over 5-10. Act 2 sets `noticed_ticket_lie`, `washroom_reaction`, `borrowed_shirt`, `pillow_wall_status`, `branch_path` and, through the Scene 11 side moves, `odile_ally` and `lies_caught`. Act 3 sets `rooftop_tease`, `fireside_confided`, `theo_challenged`, `bar_kiss_bluff`, `ruben_hint`, `blanket_shared` and `stand_off_answer`.
+- Saves from part 1 (Act 1 only, save version 1) are migrated on load; a save that ended Act 1 opens on the "Start Act 2" card. A save that ended Act 2 opens on the "Start Act 3" card.
 
 ## Video
 
 - `intro` (slot V01) plays `public/story/room-404/video/intro-room404-setup-480p.mp4` once before Scene 1, then moves on by itself; a tap skips it.
 - `s04-b1` (slot V02) loops `s04-checkin-whisper-480p.mp4`, Hana's whisper at the check-in desk.
+- `s08r-b1`, `s08r-b2` and `s10r-b1` loop the three bathrobe clips (`robe-1-found-the-bathrobe-480p.mp4`, `robe-2-eyes-up-here-480p.mp4`, `robe-3-armour-morning-480p.mp4`).
+- `s13a-b1`, `s13b-b1` and `s13c-b1` (slot V13) loop `act3-snow-walk-hana-480p.mp4`, Hana on the snow walk that opens Act 3.
 - Clips autoplay muted with `playsInline` and the beat's still as the poster, which is what iOS and Android allow without a tap. With sound on, the player tries to unmute and falls back to muted if the browser refuses. If a clip fails to load, the still is shown instead.
 - `s05-b1` (V00) is still a placeholder slot. To add a clip, set its `src` in `scripts/build-story.mjs` and rebuild the story.
 

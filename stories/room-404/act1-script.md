@@ -27,13 +27,13 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: front, head tilted | mischievous toothy grin, eyes sparkling*
 
 - She tears the pretzel in half and keeps the bigger half.
-- HANA: "Four out of ten. Your small talk. Retakes available after the pretzel."
+- HANA: "Four out of ten for your small talk. You can try again after the pretzel."
 
 ### Choice
 
 - **banter**: YOU (banter): "That's my pretzel too. I'm not leaving without a lawyer or a refund."  [T+2 C+3]
 - **sweet**: YOU (sweet): "Keep the stool. I'll stand if you tell me what you're drinking to."  [T+1 C+6]
-- **bold**: YOU (bold): "You could just ask me to share. Closer is warmer."  [T+7 C+1]
+- **bold**: YOU (bold): "You could just ask me to share. It's warmer if we sit closer."  [T+7 C+1]
 
 ### After choosing BANTER
 
@@ -85,7 +85,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 **10. `s01-bold-r`**  image: `images/s01-bold-r.png` (reused from act1/s01-choice-bold.png)  
 *Face: low angle, 3/4, chin tucked | sly daring smirk*
 
-- YOU (bold): "You could just ask me to share. Closer is warmer."  [T+7 C+1]
+- YOU (bold): "You could just ask me to share. It's warmer if we sit closer."  [T+7 C+1]
 - HANA: "Closer. Okay. Eight inches. Don't make it weird, I can see your face."
 
 **11. `s01-bold-2`**  image: `images/s01-bold-2.png` (new)  
@@ -98,7 +98,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: profile right, looking away | hiding a smile, embarrassed, eyes lowered*
 
 - She turns to the window, ears pink.
-- HANA: "The blizzard is more subtle than you. Barely."
+- HANA: "Even the blizzard is more subtle than you. Barely."
 - NARR: Outside, the departures board flickers.
 
 *Rejoins: Scene 2: Cancelled.*
@@ -111,7 +111,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: front | wide-eyed gasp, excited*
 
 - NARR: Gate 12. Every screen flips red. CANCELLED. Two hundred people rush one desk.
-- HANA: "Don't run. Everyone runs. The desk will still be a desk in four minutes."
+- HANA: "Don't run. Everyone runs. That desk isn't going anywhere in the next four minutes."
 
 **2. `s02-b2`**  image: `images/s02-b2.png` (reused from act1/s02-filler-luggage-tag.png)  
 *Face: over the shoulder, looking back | cool daring sideways glance*
@@ -124,7 +124,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: profile left, eyes closed | serene, focused listening, lips slightly parted*
 
 - She sits back down and lifts the small black recorder toward the crowd.
-- HANA: "Room tone, but angrier. Two hundred people discovering they have nowhere to be."
+- HANA: "This is what I call room tone, but angrier: two hundred people finding out they have nowhere to go."
 
 **4. `s02-b4`**  image: `images/s02-b4.png` (new)  
 *Face: low angle, chin up, looking down at viewer | challenging sly grin*
@@ -156,7 +156,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: over the shoulder, looking back | wry knowing smirk*
 
 - She stands and grabs both suitcases.
-- HANA: "Come on. The desk is doing triage, and I refuse to sleep on a cot shaped like a regret."
+- HANA: "Come on. They're sorting people fast at that desk, and I refuse to sleep on a cot at the gate."
 
 *Rejoins: Scene 3: Tell Them We're Together.*
 
@@ -166,7 +166,8 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: high angle, head bowed | shy touched smile, blushing, biting lip*
 
 - YOU (sweet): "True thing: I'm glad the one person still sitting is you."  [T+2 C+6]
-- HANA: She looks at the recorder, then at you. "...That's going in the good folder."
+- NARR: She looks at the recorder, then at you.
+- HANA: "...That's going in the good folder."
 
 **9. `s02-sweet-2`**  image: `images/s02-sweet-2.png` (new)  
 *Face: 3/4 left | embarrassed flustered protest, blushing, hand raised*
@@ -177,7 +178,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: low angle, looking up | soft dreamy smile, eyes gentle*
 
 - She zips the recorder into her coat pocket, carefully.
-- HANA: "Good folder. Don't make me regret the filing system." She stands. "Desk. Now. Before the regrets get cots."
+- HANA: "Good folder. Don't make me regret the filing system." She stands. "Desk. Now. Before all the hotel rooms are gone."
 
 *Rejoins: Scene 3: Tell Them We're Together.*
 
@@ -187,7 +188,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: 3/4 left, sideways glance | knowing impressed smirk*
 
 - YOU (bold): "True thing: I noticed you before the pretzel."  [T+6 C+1]
-- HANA: "Bold, for a man whose pretzel I stole." She doesn't move the recorder away.
+- HANA: "Bold, coming from someone whose pretzel I just stole." She doesn't move the recorder away.
 
 **12. `s02-bold-2`**  image: `images/s02-bold-2.png` (new)  
 *Face: profile left | delighted suppressed giggle, eyes closed*
@@ -199,7 +200,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: front | mock-suspicious narrowed eyes, playful*
 
 - She stands, hauling the bags, and points the recorder at you one last time.
-- HANA: "For the record: I'm watching you, pretzel thief's victim."
+- HANA: "For the record: I'm watching you, pretzel thief."
 
 *Rejoins: Scene 3: Tell Them We're Together.*
 
@@ -227,7 +228,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 ### Choice
 
 - **banter**: YOU (banter): "We promised never to book the last flight of the night. Again."  [T+2 C+3]
-- **sweet**: YOU (sweet): "That we'd go anywhere as long as it's the same room."  [T+3 C+6]
+- **sweet**: YOU (sweet): "We promised we'd go anywhere, as long as we end up in the same room."  [T+3 C+6]
 - **bold**: YOU (bold): "That I'd stop teasing you in public. Obviously I lied."  [T+7 C+0]
 
 ### After choosing BANTER
@@ -257,8 +258,8 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 **7. `s03-sweet-r`**  image: `images/s03-sweet-r.png` (reused from act1/s03-choice-sweet.png)  
 *Face: high angle, head bowed, looking down at hands | quiet surprised tender, lips parted*
 
-- YOU (sweet): "That we'd go anywhere as long as it's the same room."  [T+3 C+6]
-- HANA: She quietly lets go of your sleeve and takes your hand, like she checked it twice.
+- YOU (sweet): "We promised we'd go anywhere, as long as we end up in the same room."  [T+3 C+6]
+- NARR: She quietly lets go of your sleeve and takes your hand instead, as if she has been thinking about it.
 
 **8. `s03-sweet-2`**  image: `images/s03-sweet-2.png` (new)  
 *Face: 3/4 right | soft startled blush, eyes wide and gentle*
@@ -286,7 +287,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: profile right, chin lifted | wicked delighted grin*
 
 - Her nails press into your sleeve, just enough.
-- HANA (sweetly, to the agent): "He's a menace. I married him for the punishment."
+- HANA (sweetly, to the agent): "He's a menace. I married him anyway."
 
 **12. `s03-bold-3`**  image: `images/s03-bold-3.png` (new)  
 *Face: high angle, chin lowered, eyes up | sultry challenging stare*
@@ -331,8 +332,8 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 
 - **banter**: YOU (banter): Invent an anniversary date on the spot.  [T+2 C+3]
 - **sweet**: YOU (sweet): Let her answer for both of you and slide your hand over hers.  [T+3 C+6]
-- **ally**: YOU (ally): Ask Odile how she knew it was the honeymoon suite.  [T+1 C+3]
-- **cocky**: YOU (cocky): Squeeze her hand and talk over her. The years don't match.  [T+2 C-5, lies_caught +1]
+- **ally**: YOU (ally): Ask Odile whether she gives every couple the honeymoon suite, or just the convincing ones.  [T+1 C+3]
+- **cocky**: YOU (cocky): Squeeze her hand and talk over her, even though your answers don't match.  [T+2 C-5, lies_caught +1]
 
 ### After choosing BANTER
 
@@ -340,7 +341,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: profile right | comic concentration, mouthing a date*
 
 - YOU (banter): Invent an anniversary date on the spot.  [T+2 C+3]
-- HANA: Hana mouths the date back at you so she won't forget it. Odile writes it down. Of course she does.
+- NARR: Hana mouths the date back at you so she won't forget it. Odile writes it down. Of course she does.
 
 **7. `s04-banter-2`**  image: `images/s04-banter-2.png` (new)  
 *Face: high angle, head bowed | guilty sheepish grimace*
@@ -362,7 +363,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: high angle, head bowed, looking at hands | shy blush, soft*
 
 - YOU (sweet): Let her answer for both of you and slide your hand over hers.  [T+3 C+6]
-- HANA: She answers perfectly, and doesn't move her hand.
+- NARR: She answers perfectly, and doesn't move her hand.
 
 **10. `s04-sweet-2`**  image: `images/s04-sweet-2.png` (new)  
 *Face: 3/4 left | surprised soft laugh, touched*
@@ -383,8 +384,9 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 **12. `s04-ally-r`**  image: `images/s04-ally-r.png` (reused from act1/s04-choice-ally.png)  
 *Face: Odile 3/4 | Odile: rare amused pleased smile*
 
-- YOU (ally): Ask Odile how she knew it was the honeymoon suite.  [T+1 C+3]
-- ODILE: Odile's mouth twitches. "I know everything, dear. But I like that you asked."
+- YOU (ally): Ask Odile whether she gives every couple the honeymoon suite, or just the convincing ones.  [T+1 C+3]
+- NARR: Odile's mouth twitches.
+- ODILE: "I know everything here, dear. But I like that you asked."
 
 **13. `s04-ally-2`**  image: `images/s04-ally-2.png` (new)  
 *Face: front, head tilted | Hana impressed delighted grin*
@@ -404,8 +406,8 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 **15. `s04-cocky-r`**  image: `images/s04-cocky-r.png` (reused from act1/s04-choice-cocky.png)  
 *Face: 3/4 left | frozen polite smile, quiet warning glare*
 
-- YOU (cocky): Squeeze her hand and talk over her. The years don't match.  [T+2 C-5, lies_caught +1]
-- HANA: Odile's pen pauses. Hana's smile goes very still.
+- YOU (cocky): Squeeze her hand and talk over her, even though your answers don't match.  [T+2 C-5, lies_caught +1]
+- NARR: Odile's pen pauses. Hana's smile goes very still.
 
 **16. `s04-cocky-2`**  image: `images/s04-cocky-2.png` (new)  
 *Face: profile left | Odile: cold suspicious stare*
@@ -441,7 +443,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: high angle, head bowed | calm focused concentration*
 
 - She sits on the edge of the bed, sets the recorder down, and presses record.
-- HANA: "Room tone. Forty seconds. Everyone talks in rooms. I like to hear what they say when nobody's talking."
+- HANA: "Room tone. Forty seconds. I like to hear what a room sounds like when nobody's talking."
 
 ### Choice
 
@@ -455,7 +457,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: 3/4 | amused instructive grin*
 
 - YOU (banter): "Should I be quiet, or is talking part of it?"  [T+1 C+3]
-- HANA: "Talking is part of it. Everyone talks in rooms. That's the point."
+- HANA: "Talking is part of it, at first. Rooms sound different once people stop performing."
 
 **5. `s05-banter-2`**  image: `images/s05-banter-2.png` (new)  
 *Face: over the shoulder from behind | playful wink, finger to lips*
@@ -483,7 +485,7 @@ Locked looks: Hana (23) in the oversized charcoal overcoat, black mock-neck and 
 *Face: high angle, head tipped back, eyes closed | peaceful content smile*
 
 - YOU (sweet): Sit on the floor by the radiator and just listen with her.  [T+2 C+6]
-- HANA: She slides the recorder a little closer to you. The forty seconds run long.
+- NARR: She slides the recorder a little closer to you. The forty seconds run long.
 
 **9. `s05-sweet-2`**  image: `images/s05-sweet-2.png` (new)  
 *Face: 3/4 right | gentle wondering smile, eyes open soft*

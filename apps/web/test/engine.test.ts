@@ -60,25 +60,29 @@ function explore(from: PlayState, act: number, onEnd: (s: PlayState, picks: Choi
 
 const act1Beats = (s: PlayState) => s.path.filter((id) => id !== "intro" && getBeat(id).act === 1);
 const act2Beats = (s: PlayState) => s.path.filter((id) => getBeat(id).act === 2);
+const act3Beats = (s: PlayState) => s.path.filter((id) => getBeat(id).act === 3);
 
 describe("Room 404 story graph", () => {
-  it("has every Act 1 and Act 2 beat with an image on disk", () => {
+  it("has every Act 1, Act 2 and Act 3 beat with an image on disk", () => {
     const beats = Object.values(story.beats);
     expect(beats.filter((b) => b.act === 1 && b.id !== "intro")).toHaveLength(69);
-    expect(beats.filter((b) => b.act === 2)).toHaveLength(97);
+    expect(beats.filter((b) => b.act === 2)).toHaveLength(115);
+    expect(beats.filter((b) => b.act === 3)).toHaveLength(132);
     for (const b of beats) {
       expect(existsSync(path.join(publicDir, b.image)), b.id).toBe(true);
       if (b.act === 2) expect(b.image).toBe(`/story/room-404/act2/${b.id}.jpg`);
+      if (b.act === 3) expect(b.image).toBe(`/story/room-404/act3/${b.id}.jpg`);
       if (b.video?.src) expect(existsSync(path.join(publicDir, b.video.src)), b.video.src).toBe(true);
       expect(b.lines.length, b.id).toBeGreaterThan(0);
       for (const l of b.lines) if (l.kind === "dialogue") expect(l.text, b.id).not.toMatch(/"/);
     }
   });
 
-  it("lays out the acts and scenes from the scripts, including 10B", () => {
+  it("lays out the acts and scenes from the scripts, including 8B, 10C and 10B", () => {
     expect(story.acts.map((a) => a.scenes.map((n) => story.scenes[n - 1].label))).toEqual([
       ["1", "2", "3", "4", "5"],
-      ["6", "7", "8", "9", "10", "10B", "11"],
+      ["6", "7", "8", "8B", "9", "10", "10C", "10B", "11"],
+      ["13A", "13B", "13C", "14A", "14B", "14C", "15", "16", "17", "18"],
     ]);
     expect(story.scenes.map((s) => s.choices.map((c) => c.key))).toEqual([
       ["banter", "sweet", "bold"],
@@ -90,16 +94,34 @@ describe("Room 404 story graph", () => {
       ["observant", "sweet", "bold", "banter"],
       ["respectful", "joke", "lingered"],
       ["banter", "sweet", "bold"],
+      ["banter", "sweet", "bold"],
       ["safe", "sweet", "bold"],
       ["banter", "sweet", "bold"],
+      ["banter", "sweet", "bold"],
       ["ally", "cocky", "pathA", "pathB", "pathC"],
+      ["banter", "sweet", "bold"],
+      ["banter", "sweet", "bold"],
+      ["banter", "sweet", "bold"],
+      ["banter", "sweet", "bold"],
+      ["banter", "sweet", "bold"],
+      ["banter", "sweet", "bold"],
+      ["banter", "sweet", "bold", "cocky"],
+      ["ruben", "sweet", "bold"],
+      ["banter", "sweet", "bold", "secret"],
+      ["honest", "allin", "heat", "dodge"],
     ]);
   });
 
-  it("wires the intro clip before Scene 1 and the check-in whisper on s04-b1", () => {
+  it("wires the intro clip, the check-in whisper, the bathrobe clips and the Act 3 snow walk", () => {
     expect(story.start).toBe("intro");
     expect(getBeat("intro")).toMatchObject({ next: "s01-b1", video: { slot: "V01", once: true } });
     expect(getBeat("s04-b1").video).toMatchObject({ slot: "V02", src: "/story/room-404/video/s04-checkin-whisper-480p.mp4" });
+    expect(getBeat("s08r-b1").video).toMatchObject({ slot: "R1", src: "/story/room-404/video/robe-1-found-the-bathrobe-480p.mp4" });
+    expect(getBeat("s08r-b2").video).toMatchObject({ slot: "R2", src: "/story/room-404/video/robe-2-eyes-up-here-480p.mp4" });
+    expect(getBeat("s10r-b1").video).toMatchObject({ slot: "R3", src: "/story/room-404/video/robe-3-armour-morning-480p.mp4" });
+    expect(getBeat("s13a-b1").video).toMatchObject({ slot: "V13", src: "/story/room-404/video/act3-snow-walk-hana-480p.mp4" });
+    expect(getBeat("s13b-b1").video?.src).toBe("/story/room-404/video/act3-snow-walk-hana-480p.mp4");
+    expect(getBeat("s13c-b1").video?.src).toBe("/story/room-404/video/act3-snow-walk-hana-480p.mp4");
   });
 
   it("finishes every Act 1 path in 34 beats, each with its own image", () => {
@@ -115,17 +137,17 @@ describe("Room 404 story graph", () => {
     expect(n).toBe(3 * 3 * 3 * 4 * 3);
   });
 
-  it("finishes every Act 2 path, playing each pick's own branch beats, in 46 beats (49 with a Scene 11 side move)", () => {
+  it("finishes every Act 2 path, playing each pick's own branch beats, in 56 beats (59 with a Scene 11 side move)", { timeout: 60_000 }, () => {
     const start = continueToNextAct(play(["banter", "sweet", "bold", "ally", "sweet"], { stopAtAct: 1 }), 0);
     expect(start.beatId).toBe("s06-b1");
     let n = 0;
     const lengths = new Map<number, number>();
     explore(start, 2, (s, picks) => {
       n++;
-      expect(s.finished).toBe(true);
+      expect(s.finished).toBe(false);
       const beats = act2Beats(s);
       const side = picks.includes("ally") || picks.includes("cocky");
-      expect(beats, picks.join(",")).toHaveLength(side ? 49 : 46);
+      expect(beats, picks.join(",")).toHaveLength(side ? 59 : 56);
       expect(new Set(beats.map((id) => getBeat(id).image)).size).toBe(beats.length);
       lengths.set(beats.length, (lengths.get(beats.length) ?? 0) + 1);
       // Every branch beat in a scene belongs to a pick made in that scene.
@@ -134,21 +156,59 @@ describe("Room 404 story graph", () => {
         if (b.branch) expect(Object.values(s.choices).some((c) => c.scene === b.scene && c.key === b.branch), id).toBe(true);
       }
       expect(s.flags.branch_path).toBe(picks.at(-1)!.slice(-1));
+      const next = { A: "s13a-b1", B: "s13b-b1", C: "s13c-b1" }[s.flags.branch_path!];
+      expect(getBeat(s.beatId).next).toBe(next);
     });
-    const main = 3 * 4 * 3 * 3 * 3 * 3;
+    const main = 3 * 4 * 3 * 3 * 3 * 3 * 3 * 3;
     expect(n).toBe(main * 9);
-    expect(lengths.get(46)).toBe(main * 3);
-    expect(lengths.get(49)).toBe(main * 6);
+    expect(lengths.get(56)).toBe(main * 3);
+    expect(lengths.get(59)).toBe(main * 6);
+  });
+
+  it("finishes every Act 3 path from each Scene 11 route, in 39 beats", { timeout: 30_000 }, () => {
+    const starts: Record<string, PlayState> = {
+      pathA: continueToNextAct(play(["banter", "sweet", "bold", "ally", "sweet", "banter", "banter", "respectful", "banter", "sweet", "sweet", "banter", "sweet", "pathA"], { stopAtAct: 2 }), 0),
+      pathB: continueToNextAct(play(["banter", "sweet", "bold", "ally", "sweet", "banter", "banter", "respectful", "banter", "sweet", "sweet", "banter", "sweet", "pathB"], { stopAtAct: 2 }), 0),
+      pathC: continueToNextAct(play(["banter", "sweet", "bold", "ally", "sweet", "banter", "banter", "respectful", "banter", "sweet", "sweet", "banter", "sweet", "pathC"], { stopAtAct: 2 }), 0),
+    };
+    expect(starts.pathA.beatId).toBe("s13a-b1");
+    expect(starts.pathB.beatId).toBe("s13b-b1");
+    expect(starts.pathC.beatId).toBe("s13c-b1");
+    for (const [path, start] of Object.entries(starts)) {
+      let n = 0;
+      explore(start, 3, (s, picks) => {
+        n++;
+        expect(s.finished).toBe(true);
+        const beats = act3Beats(s);
+        expect(beats, `${path} ${picks.join(",")}`).toHaveLength(39);
+        expect(new Set(beats.map((id) => getBeat(id).image)).size).toBe(39);
+        for (const id of beats) {
+          const b = getBeat(id);
+          if (b.branch) expect(Object.values(s.choices).some((c) => c.scene === b.scene && c.key === b.branch), id).toBe(true);
+        }
+        expect(getBeat(s.beatId).actEnd).toBe(3);
+      });
+      expect(n, path).toBe(3 * 3 * 4 * 3 * 4 * 4);
+    }
   });
 
   it("each branch rejoins the first beat of the next scene, across the act break too", () => {
+    const nextByPath: Record<string, string> = { pathA: "s13a-b1", pathB: "s13b-b1", pathC: "s13c-b1" };
+    const nextByLabel: Record<string, string> = {
+      "13A": "s14a-b1",
+      "13B": "s14b-b1",
+      "13C": "s14c-b1",
+      "14A": "s15-b1",
+      "14B": "s15-b1",
+      "14C": "s15-b1",
+    };
     for (const sc of story.scenes.slice(0, -1)) {
-      const nextFirst = story.scenes[sc.n].firstBeat;
       for (const c of sc.choices) {
         let id: string | null = c.next;
         while (id && getBeat(id).scene === sc.n && !getBeat(id).choices) id = getBeat(id).next;
         if (id && getBeat(id).choices) continue;
-        expect(id, `${sc.label}/${c.key}`).toBe(nextFirst);
+        const want = nextByPath[c.key] ?? nextByLabel[sc.label] ?? story.scenes[sc.n]?.firstBeat;
+        expect(id, `${sc.label}/${c.key}`).toBe(want);
       }
     }
   });
@@ -171,11 +231,12 @@ describe("state across acts", () => {
   });
 
   it("adds up Act 2's numbers and flags from the script", () => {
-    const s = play([...bold1, "bold", "observant", "lingered", "sweet", "safe", "banter", "cocky", "pathA"]);
-    expect(s.finished).toBe(true);
+    const s = play([...bold1, "bold", "observant", "lingered", "banter", "sweet", "safe", "sweet", "banter", "cocky", "pathA"], { stopAtAct: 2 });
+    expect(s.finished).toBe(false);
+    expect(s.actBreak).toBe(2);
     expect(s.stats).toEqual({
-      tension: Math.min(100, 34 + 7 + 1 + 8 + 3 - 3 + 1 + 2 + 3),
-      connection: Math.max(0, 3 + 1 + 3 - 2 + 7 + 2 + 3 - 5 + 1),
+      tension: Math.min(100, 34 + 7 + 1 + 8 + 2 + 3 - 3 + 3 + 1 + 2 + 3),
+      connection: Math.max(0, 3 + 1 + 3 - 2 + 3 + 7 + 2 + 6 + 3 - 5 + 1),
     });
     expect(s.flags).toMatchObject({
       noticed_ticket_lie: true,
@@ -189,7 +250,7 @@ describe("state across acts", () => {
   });
 
   it("sets odile_ally from the Scene 11 side move", () => {
-    const s = play(["banter", "banter", "banter", "banter", "banter", "banter", "banter", "respectful", "banter", "sweet", "sweet", "ally", "pathB"]);
+    const s = play(["banter", "banter", "banter", "banter", "banter", "banter", "banter", "respectful", "banter", "banter", "sweet", "sweet", "sweet", "ally", "pathB"], { stopAtAct: 2 });
     expect(s.flags).toMatchObject({ odile_ally: true, washroom_reaction: "respectful", pillow_wall_status: "fell", branch_path: "B" });
   });
 
@@ -197,14 +258,15 @@ describe("state across acts", () => {
     const end1 = play(bold1, { stopAtAct: 1 });
     expect(end1.actBreak).toBe(1);
     expect(advance(end1, 0)).toBe(end1);
-    const end2 = play([...bold1, "banter", "banter", "joke", "banter", "bold", "bold", "pathC"]);
-    expect(end2).toMatchObject({ actBreak: 2, finished: true });
-    expect(continueToNextAct(end2, 0)).toBe(end2);
+    const end2 = play([...bold1, "banter", "banter", "joke", "sweet", "banter", "bold", "banter", "bold", "pathC"], { stopAtAct: 2 });
+    expect(end2).toMatchObject({ actBreak: 2, finished: false });
+    const a3 = continueToNextAct(end2, 0);
+    expect(a3.beatId).toBe("s13c-b1");
     expect(advance(end2, 0)).toBe(end2);
   });
 
   it("rewinds the path choice from the end-of-Act-2 card", () => {
-    const end2 = play([...bold1, "banter", "banter", "joke", "banter", "bold", "bold", "pathC"]);
+    const end2 = play([...bold1, "banter", "banter", "joke", "sweet", "banter", "bold", "banter", "bold", "pathC"], { stopAtAct: 2 });
     const back = rewindMove(end2, 0);
     expect(back).toMatchObject({ beatId: "s11-b4", actBreak: null, finished: false });
     expect(back.flags.branch_path).toBeNull();
@@ -212,7 +274,7 @@ describe("state across acts", () => {
 
   it("replays Act 2 with the stats the player carried out of Act 1", () => {
     const end1 = play(bold1, { stopAtAct: 1 });
-    const end2 = play([...bold1, "sweet", "sweet", "respectful", "sweet", "sweet", "sweet", "pathB"]);
+    const end2 = play([...bold1, "sweet", "sweet", "respectful", "sweet", "sweet", "sweet", "sweet", "sweet", "pathB"], { stopAtAct: 2 });
     const again = replayAct(end2, 2, 0);
     expect(again).toMatchObject({ beatId: "s06-b1", actBreak: null, finished: false, stats: end1.stats });
     expect(again.flags).toEqual(end1.flags);
@@ -222,7 +284,7 @@ describe("state across acts", () => {
   });
 
   it("tracks progress inside Scene 11 including a side move", () => {
-    let s = play([...bold1, "banter", "banter", "joke", "banter", "bold", "bold"]);
+    let s = play([...bold1, "banter", "banter", "joke", "sweet", "banter", "bold", "banter", "bold"]);
     expect(s.beatId).toBe("s11-b4");
     expect(sceneProgress(s)).toMatchObject({ done: 4, total: 7 });
     s = choose(s, "ally", {}, 0);
@@ -300,6 +362,13 @@ describe("saves", () => {
     expect(s.flags.borrowed_shirt).toBe(false);
     expect(s.rewind[0]).toMatchObject({ version: 2, actBreak: null });
     expect(continueToNextAct(s, 0).beatId).toBe("s06-b1");
+  });
+
+  it("reopens a finished Act 2 save so Act 3 can start", () => {
+    const end2 = play(["banter", "sweet", "bold", "ally", "sweet", "banter", "banter", "respectful", "banter", "sweet", "sweet", "banter", "sweet", "pathA"], { stopAtAct: 2 });
+    const loaded = loadState({ ...end2, finished: true })!;
+    expect(loaded).toMatchObject({ actBreak: 2, finished: false });
+    expect(continueToNextAct(loaded, 0).beatId).toBe("s13a-b1");
   });
 
   it("rejects saves pointing at beats that don't exist", () => {

@@ -12,8 +12,14 @@ export type ChoiceKey =
   | "safe"
   | "pathA"
   | "pathB"
-  | "pathC";
-export type Speaker = "Hana" | "Odile" | "Agent" | "You";
+  | "pathC"
+  | "ruben"
+  | "secret"
+  | "honest"
+  | "allin"
+  | "heat"
+  | "dodge";
+export type Speaker = "Hana" | "Odile" | "Agent" | "Theo" | "Ruben" | "You";
 
 export interface Line {
   kind: "narration" | "dialogue" | "you";
@@ -103,7 +109,7 @@ export interface Stats {
   connection: number;
 }
 
-/** Every flag in the walkthrough. Acts 1 and 2 set the first six and the last three. */
+/** Every flag in the walkthrough. Acts 1-3 set these as the scripts name them. */
 export interface Flags {
   washroom_reaction: "respectful" | "deflected" | "lingered" | null;
   pillow_wall_status: "up" | "fell" | "never_built" | null;
@@ -118,6 +124,8 @@ export interface Flags {
   noticed_ticket_lie: boolean;
   ruben_hint: boolean;
   fireside_confided: boolean;
+  rooftop_tease: boolean;
+  blanket_shared: boolean;
 }
 
 export interface ChoiceRecord {
