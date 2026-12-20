@@ -17,6 +17,8 @@ export const INITIAL_FLAGS: Flags = {
   noticed_ticket_lie: false,
   ruben_hint: false,
   fireside_confided: false,
+  rooftop_tease: false,
+  blanket_shared: false,
 };
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
@@ -177,7 +179,7 @@ export function sceneChoices(state: PlayState, sceneN: number): ChoiceRecord[] {
   return Object.values(state.choices).filter((c) => c.scene === sceneN);
 }
 
-/** Scene position inside its act: Scene 10B is the 6th of Act 2's 7. */
+/** Scene position inside its act: Scene 10B is the 8th of Act 2's 9. */
 export function actPosition(sceneN: number): { act: Act; index: number; count: number } {
   const act = getAct(getScene(sceneN).act);
   return { act, index: act.scenes.indexOf(sceneN) + 1, count: act.scenes.length };
@@ -217,7 +219,7 @@ export function lastSceneDelta(before: Stats, after: Stats) {
   return { tension: after.tension - before.tension, connection: after.connection - before.connection };
 }
 
-/** Act 1's ending card is titled by the Scene 5 tone, Act 2's by the path picked in Scene 11. */
+/** Act 1's ending card is titled by the Scene 5 tone, Act 2's by the path, Act 3's by the stand-off answer. */
 export const ACT_END_TITLES: Record<number, Partial<Record<ChoiceKey, { title: string; line: string }>>> = {
   1: {
     banter: { title: "Four Out of Ten", line: "You breathe loud. She scheduled a retake." },
@@ -228,6 +230,12 @@ export const ACT_END_TITLES: Record<number, Partial<Record<ChoiceKey, { title: s
     pathA: { title: "The Rooftop", line: "Two o'clock, in the steam. The recorder is coming too. Don't be late, husband." },
     pathB: { title: "The Fireside", line: "Two o'clock in the library. Bring a blanket. Bring two." },
     pathC: { title: "The Bar", line: "Theo's games room, then the bar. If he wants a show, he buys the drinks." },
+  },
+  3: {
+    honest: { title: "Which Part", line: "Thirty seconds on the recorder. She wants to figure out which part was never pretend." },
+    allin: { title: "Say It Again", line: "She stopped the recording. You said it again. It sounded like relief." },
+    heat: { title: "Don't Talk", line: "She switched the recorder off. The snow kept falling." },
+    dodge: { title: "When the Flights Are Back", line: "She pulled the blanket around herself and turned to the window." },
   },
 };
 
@@ -266,7 +274,17 @@ export function loadState(raw: unknown): PlayState | null {
     } else return null;
     if (!story.beats[state.beatId] || !state.stats || !state.flags || !Array.isArray(state.path)) return null;
     if (!state.path.every((id) => story.beats[id])) return null;
-    return { ...state, flags: { ...INITIAL_FLAGS, ...state.flags }, rewind: state.rewind.filter((r) => story.beats[r.beatId]) };
+    const remap = (s: Omit<PlayState, "rewind">): Omit<PlayState, "rewind"> => {
+      const choices: Record<string, ChoiceRecord> = {};
+      for (const [beatId, rec] of Object.entries(s.choices ?? {})) {
+        const beat = story.beats[beatId];
+        choices[beatId] = beat ? { ...rec, scene: beat.scene } : rec;
+      }
+      const finished = Boolean(s.finished && s.actBreak === lastAct);
+      return { ...s, choices, finished, flags: { ...INITIAL_FLAGS, ...s.flags } };
+    };
+    const remapped = remap(state);
+    return { ...remapped, rewind: state.rewind.filter((r) => story.beats[r.beatId]).map(remap) };
   } catch {
     return null;
   }

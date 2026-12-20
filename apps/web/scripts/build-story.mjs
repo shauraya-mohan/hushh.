@@ -13,6 +13,7 @@ const publicDir = path.resolve(appRoot, "public");
 const ACTS = [
   { n: 1, file: "act1-script.md", title: "Gate 12 and the lie", subtitle: "Act 1, Friday night" },
   { n: 2, file: "act2-script.md", title: "Ground rules and the morning after", subtitle: "Act 2, late Friday to Saturday morning" },
+  { n: 3, file: "act3-script.md", title: "Playing the couple", subtitle: "Act 3, Saturday afternoon to 2 AM" },
 ];
 
 // Locations and times come from the walkthrough; the scripts only name the scenes.
@@ -26,16 +27,34 @@ const SCENE_META = {
   "6": { location: "Room 404", time: "After midnight", clock: "Saturday, 12:30 AM", setting: "Room 404, lamp-lit: hotel stationery and a pen on the bedspread, her phone buzzing on the nightstand. One bed, and rules to write." },
   "7": { location: "Room 404, the floor", time: "After midnight", clock: "Saturday, 1:15 AM", setting: "Room 404 floor between the bed and the radiator: minibar snacks on a room-service tray, two glasses, lamp glow on the carpet. A game of two truths and a lie." },
   "8": { location: "The bathroom door", time: "2 AM", clock: "Saturday, 2 AM", setting: "Room 404 bathroom seen from the doorway: dark wood door ajar, frosted shower, fogged mirror, steam. The knocking radiator drowned out the shower and the sticking latch gave way. Keep it PG-13." },
+  "8B": { location: "Room 404", time: "2:15 AM", clock: "Saturday, 2:15 AM", setting: "Room 404 after the shower: steam from the bathroom door, the king bed, snow at the window. Hana wears the plush white hotel bathrobe, loosely tied. Keep it PG-13." },
   "9": { location: "Room 404", time: "2:30 AM", clock: "Saturday, 2:30 AM", setting: "Room 404 by the wardrobe: her snow-soaked jacket with a frozen zipper, your open suitcase, an ivory shirt on top." },
   "10": { location: "Room 404", time: "3 AM to dawn", clock: "Saturday, 3 AM to dawn", setting: "Room 404: a pillow wall down the middle of the king bed at night; at dawn the pillows are on the floor and cobalt snowlight lies across the sheets. She wears your borrowed ivory shirt." },
+  "10C": { location: "Room 404", time: "Saturday morning", clock: "Saturday, 7:30 AM", setting: "Room 404 at 7:30 AM: cobalt snowlight, a folded hotel bathrobe at the foot of the bed, an armchair by the window. She wears the bathrobe loosely over your borrowed ivory shirt. Keep it PG-13." },
   "10B": { location: "Room 404 bathroom", time: "Saturday morning", clock: "Saturday, 8 AM", setting: "Room 404 bathroom in morning light: mirror half fogged, two toothbrushes, the sticking latch propped with a slipper." },
   "11": { location: "Breakfast room", time: "Saturday morning", clock: "Saturday, 9 AM", setting: "Hotel breakfast room: long tables, copper coffee urns, snow-buried pines through tall windows. Odile brings a honeymoon basket and the Couples' Itinerary. Hana hides your shirt cuffs under her coat sleeves." },
+  "13A": { location: "Snowy terrace", time: "Saturday afternoon", clock: "Saturday, 2 PM", setting: "Covered wooden walkway along the hotel's snowy terrace: snow-laden pines, warm string lights, breath fogging, the mountain dropping away. Forty metres toward the glass stairwell up to the rooftop pool, and one pair of gloves. Hana wears her coat and scarf." },
+  "13B": { location: "Snowy terrace", time: "Saturday afternoon", clock: "Saturday, 2 PM", setting: "Covered wooden walkway along the hotel's snowy terrace: snow-laden pines, warm string lights, breath fogging. Forty metres along the book-lined corridor toward the library, and one pair of gloves. Hana wears her coat and scarf." },
+  "13C": { location: "Snowy terrace", time: "Saturday afternoon", clock: "Saturday, 2 PM", setting: "Covered wooden walkway along the hotel's snowy terrace: snow-laden pines, warm string lights, breath fogging. Forty metres past the fireplace lounge toward the games room, and one pair of gloves. Hana wears her coat and scarf." },
+  "14A": { location: "Rooftop pool", time: "Saturday afternoon", clock: "Saturday, 4 PM to 9:45 PM", setting: "Heated rooftop pool in the snow: steaming turquoise water, snow on cedar loungers, lamps with golden halos, glass wind screens, mountains in whiteout. Hana wears a dark charcoal knit midi dress, bare feet in the water." },
+  "14B": { location: "Library fireside", time: "Saturday afternoon", clock: "Saturday, 4 PM to 9:45 PM", setting: "Hotel library: floor-to-ceiling bookshelves, stone fireplace, two worn leather armchairs, a chessboard nobody plays, green-shaded reading lamps. Hana in a black mock-neck and charcoal skirt." },
+  "14C": { location: "Games room", time: "Saturday afternoon", clock: "Saturday, 4 PM to 9:45 PM", setting: "Hotel games room: billiard table under a green lamp, dartboard, leather banquette, drinks trolley, snow at the windows. Theo is chalking a cue. Hana in a black mock-neck and charcoal skirt." },
+  "15": { location: "Hotel bar", time: "Saturday night", clock: "Saturday, 10:15 PM", setting: "Hotel bar at night: bottle shelves glowing amber, candles, coupe glasses, Ruben's brass service bell on the counter, snow on the windows. Theo is loud enough for the whole room. Hana in a black mock-neck and charcoal skirt." },
+  "16": { location: "Hotel bar", time: "Saturday night", clock: "Saturday, 11 PM", setting: "Hotel bar emptying out: two glasses of water set down in perfect symmetry, candles low, chairs up on tables at the far end. Ruben behind the bar." },
+  "17": { location: "Room 404", time: "Saturday night", clock: "Saturday, 11:45 PM to midnight", setting: "Room 404 at night, then blackout: snow melting off coats, the dry ivory shirt, the hotel bathrobe slipped loosely off one shoulder, then only cobalt snowlight and one spare blanket. Keep it PG-13." },
+  "18": { location: "Room 404", time: "2 AM", clock: "Sunday, 2 AM", setting: "Room 404 window seat at 2 AM: power still out, snowlight on the glass, the recorder lying between you, one blanket. She wears the borrowed ivory shirt." },
 };
 
 // Video slots from the walkthrough asset plan. src: null keeps the still until a clip exists.
 const VIDEO = {
   "s04-b1": { slot: "V02", src: "/story/room-404/video/s04-checkin-whisper-480p.mp4" },
   "s05-b1": { slot: "V00", src: null },
+  "s08r-b1": { slot: "R1", src: "/story/room-404/video/robe-1-found-the-bathrobe-480p.mp4" },
+  "s08r-b2": { slot: "R2", src: "/story/room-404/video/robe-2-eyes-up-here-480p.mp4" },
+  "s10r-b1": { slot: "R3", src: "/story/room-404/video/robe-3-armour-morning-480p.mp4" },
+  "s13a-b1": { slot: "V13", src: "/story/room-404/video/act3-snow-walk-hana-480p.mp4" },
+  "s13b-b1": { slot: "V13", src: "/story/room-404/video/act3-snow-walk-hana-480p.mp4" },
+  "s13c-b1": { slot: "V13", src: "/story/room-404/video/act3-snow-walk-hana-480p.mp4" },
 };
 
 // The intro clip plays once before Act 1's first beat.
@@ -47,11 +66,27 @@ const INTRO = {
 };
 
 // Choice keys that are not a plain tone, mapped to the tone tag the player shows (walkthrough tone families).
-const KEY_TONE = { observant: "banter", respectful: "banter", joke: "banter", safe: "banter", ally: "banter", cocky: "bold", lingered: "bold" };
-const KEY_LABEL = { pathA: "Rooftop", pathB: "Fireside", pathC: "Bar" };
+const KEY_TONE = {
+  observant: "banter",
+  respectful: "banter",
+  joke: "banter",
+  safe: "banter",
+  ally: "banter",
+  cocky: "bold",
+  lingered: "bold",
+  ruben: "banter",
+  secret: "sweet",
+  honest: "banter",
+  allin: "sweet",
+  heat: "bold",
+  dodge: "banter",
+};
+const KEY_LABEL = { pathA: "Rooftop", pathB: "Fireside", pathC: "Bar", allin: "All-in", ruben: "Ruben" };
 // Act 1's script doesn't spell out the odile_ally flag on the Scene 4 ally choice; the walkthrough does.
 const EXTRA_FLAGS = { "4:ally": { odile_ally: true } };
-const SPEAKERS = { HANA: "Hana", ODILE: "Odile", AGENT: "Agent", YOU: "You", NARR: null };
+const SPEAKERS = { HANA: "Hana", ODILE: "Odile", AGENT: "Agent", THEO: "Theo", RUBEN: "Ruben", YOU: "You", NARR: null };
+// Scene 11's path pick opens the matching Act 3 snow walk.
+const PATH_START = { pathA: "13A", pathB: "13B", pathC: "13C" };
 
 function normKey(raw) {
   const s = raw.toLowerCase().replace(/\(optional\)/, "").trim();
@@ -140,6 +175,7 @@ function parseAct(act, startIndex) {
         opening: [],
         branches: {},
         branchThen: {},
+        rejoin: null,
       };
       scenes.push(scene);
       section = null;
@@ -170,6 +206,10 @@ function parseAct(act, startIndex) {
       scene.branchThen[section] = "paths";
       continue;
     }
+    if ((m = line.match(/^\*Rejoins: Scene (\d+[A-Z]?):/))) {
+      scene.rejoin = m[1];
+      continue;
+    }
     if (section === "choice" && (m = line.match(/^- \*\*([^*]+)\*\*: YOU \(([^)]+)\): (.*?)\s*\[([^\]]+)\]\s*$/))) {
       const key = normKey(m[1]);
       const voice = m[2].replace(/,?\s*optional/, "").trim().toLowerCase();
@@ -197,8 +237,10 @@ function build() {
     acts.push({ n: act.n, title: act.title, subtitle: act.subtitle, scenes: parsed.scenes.map((s) => s.n), start: parsed.scenes[0].opening[0] });
   }
 
+  const byLabel = Object.fromEntries(scenes.map((s) => [s.label, s]));
   scenes.forEach((s, i) => {
-    const nextScene = scenes[i + 1];
+    const nextScene = s.rejoin ? byLabel[s.rejoin] : scenes[i + 1];
+    if (s.rejoin && !nextScene) throw new Error(`Scene ${s.label} rejoins unknown scene ${s.rejoin}`);
     const sameAct = nextScene && nextScene.act === s.act;
     const rejoin = nextScene ? nextScene.opening[0] : null;
     s.opening.forEach((id, j) => (beats[id].next = s.opening[j + 1] ?? null));
@@ -223,8 +265,11 @@ function build() {
           beats[id].choices = mainKeys;
           return;
         }
-        beats[id].next = rejoin;
-        if (!sameAct) beats[id].actEnd = s.act;
+        const pathLabel = PATH_START[c.key];
+        const pathStart = pathLabel ? byLabel[pathLabel]?.opening[0] : null;
+        beats[id].next = pathStart ?? rejoin;
+        if (pathStart) beats[id].actEnd = s.act;
+        else if (!sameAct) beats[id].actEnd = s.act;
       });
     }
     if (optionalKeys.length && !optionalKeys.every((k) => s.branchThen[k] === "paths")) {
@@ -233,6 +278,7 @@ function build() {
     delete s.opening;
     delete s.branches;
     delete s.branchThen;
+    delete s.rejoin;
   });
 
   for (const b of Object.values(beats)) {

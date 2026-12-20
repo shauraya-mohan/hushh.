@@ -72,7 +72,7 @@ export default function Library() {
           <div className="card" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12, maxWidth: 460 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <span className="cover" style={{ width: 40, height: 48, borderRadius: 12 }}><img className="pic" src="/brand/scene-hana.jpg" alt="" /></span>
-              <span><strong className="d" style={{ fontSize: 17, display: "block" }}>Room 404</strong><span className="meta">{acts ? [1, 2].map((n) => [n, progress.completions.filter((c) => c.act === n).length] as const).filter(([, c]) => c).map(([n, c]) => `Act ${n} finished ${c === 1 ? "once" : `${c} times`}`).join(", ") : save ? "In progress" : "Not started"}</span></span>
+              <span><strong className="d" style={{ fontSize: 17, display: "block" }}>Room 404</strong><span className="meta">{acts ? [1, 2, 3].map((n) => [n, progress.completions.filter((c) => c.act === n).length] as const).filter(([, c]) => c).map(([n, c]) => `Act ${n} finished ${c === 1 ? "once" : `${c} times`}`).join(", ") : save ? "In progress" : "Not started"}</span></span>
             </div>
             <div className="endings-row">{["Sweet", "Bold", "Cliffhanger"].map((b) => <div key={b} className="ending-slot"><Lock />{b}</div>)}</div>
             <span className="meta">Endings unlock in Act 4.</span>

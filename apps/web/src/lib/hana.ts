@@ -49,6 +49,12 @@ const BRANCH_MEANING: Record<ChoiceKey, string> = {
   pathA: "picking the rooftop hot tub and putting on a show for the guests",
   pathB: "picking a quiet hour by the library fireside, just the two of you",
   pathC: "picking the bar, and letting Theo watch",
+  ruben: "asking Ruben the bartender honestly what he thinks",
+  secret: "asking about the two huge bags and the 9 AM message to her mom",
+  honest: "admitting part of it was never pretend, without naming which part",
+  allin: "saying you have not been pretending, maybe since the zipper or the bar",
+  heat: "leaning into the heat, naming the borrowed shirt",
+  dodge: "laughing it off and putting the question off until the flights are back",
 };
 
 /** Facts from earlier choices the reply must stay consistent with. */
@@ -64,6 +70,19 @@ function flagFacts(f: Partial<Flags> = {}): string[] {
   if (f.pillow_wall_status === "up") out.push("The pillow wall stayed up all night.");
   if (f.pillow_wall_status === "fell") out.push("The pillow wall fell in the night and nobody fixed it.");
   if (f.pillow_wall_status === "never_built") out.push("There was no pillow wall. The player called it structurally unsound.");
+  if (f.branch_path === "A") out.push("You spent Saturday afternoon at the rooftop pool.");
+  if (f.branch_path === "B") out.push("You spent Saturday afternoon by the library fire.");
+  if (f.branch_path === "C") out.push("You spent Saturday afternoon in the games room with Theo.");
+  if (f.fireside_confided) out.push("By the fire you told the player about the rain recording from your mom's greenhouse.");
+  if (f.theo_challenged === "handled") out.push("Theo tested the marriage story and the player handled it.");
+  if (f.theo_challenged === "escalated") out.push("The player squared up to Theo in the games room.");
+  if (f.bar_kiss_bluff === "none") out.push("At the bar the player shut Theo down calmly: she's with me.");
+  if (f.bar_kiss_bluff === "cheek") out.push("At the bar the player kissed your cheek and said you were theirs to worry about.");
+  if (f.bar_kiss_bluff === "kissed") out.push("At the bar you grabbed the player's collar and kissed them.");
+  if (f.bar_kiss_bluff === "failed") out.push("At the bar the player overplayed the story and Theo caught the details.");
+  if (f.ruben_hint) out.push("Ruben told the player you want someone who stays for the boring part.");
+  if (f.blanket_shared) out.push("In the blackout you shared the one blanket.");
+  if (f.rooftop_tease) out.push("At the rooftop pool the player said they were thinking about it, and you told them to think slowly.");
   return out;
 }
 

@@ -4,7 +4,7 @@ Scenes 6-11 (including 10B). Every tap moves to the next beat, and every beat ha
 
 Images are in `images/`, named by beat id. Strips are in `strips/` (two parts per scene: opening beats, then the choice branches).
 
-Locked looks: Hana (23). Scene 6-7: black ribbed mock-neck sweater, hair down. Scene 8 (Steam): wrapped modestly in a white bath towel, suggestive but non-explicit. Scene 9: snow-soaked jacket, then Look B, the oversized borrowed ivory button-up shirt, only inside Room 404. Scenes 10-10B: Look B ivory shirt. Scene 11: coat over the ivory shirt at breakfast. Odile as in the character references.
+Locked looks: Hana (23). New bathrobe scenes: Scene 8B she wears the plush white hotel bathrobe, loosely tied, over nothing else (non-explicit); Scene 10C she wears the bathrobe loosely over the borrowed ivory shirt. Scene 6-7: black ribbed mock-neck sweater, hair down. Scene 8 (Steam): wrapped modestly in a white bath towel, suggestive but non-explicit. Scene 9: snow-soaked jacket, then Look B, the oversized borrowed ivory button-up shirt, only inside Room 404. Scenes 10-10B: Look B ivory shirt. Scene 11: coat over the ivory shirt at breakfast. Odile as in the character references.
 
 Scene 10 keeps the approved teasing image for `s10-b3`: Hana on her stomach on her elbows, facing you with a teasing smile, feet kicked up. The safe choice does not use an asleep, face-in-pillow image.
 
@@ -78,7 +78,8 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 *Face: front, chin lowered | flustered blush, wide eyes, caught*
 
 - YOU (sweet): "Your rules. I'll follow them. Even the crossed-out one."  [T+2 C+6]
-- HANA: She glances at the crossed-out line. "Especially not that one."
+- NARR: She glances at the crossed-out line.
+- HANA: "You can follow the rules you can read. Just not that one."
 
 **10. `s06-sweet-2`**  image: `images/s06-sweet-2.png` (new)  
 *Face: 3/4 left, looking away | shy soft smile, embarrassed*
@@ -90,7 +91,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 *Face: over the shoulder, looking back | warm teasing smile, eyes bright*
 
 - She slides the folded page under her pillow.
-- HANA: "You can follow the rules you can read. That's plenty for one night."
+- HANA: "Stick to the rules you can read. That's plenty for one night."
 - NARR: Lights out in ten.
 
 *Rejoins: Scene 7: Two Truths and a Lie.*
@@ -101,7 +102,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 *Face: 3/4 left, leaning forward | challenging smirk, pen pointed*
 
 - YOU (bold): "Rule four: whoever crosses the middle first makes breakfast."  [T+7 C+1]
-- HANA: "Bold of you to assume you'll lose on purpose."
+- HANA: "Bold of you to assume you won't be the one making breakfast."
 
 **13. `s06-bold-2`**  image: `images/s06-bold-2.png` (new)  
 *Face: low angle, looking down at viewer | wicked competitive grin*
@@ -148,8 +149,8 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 ### Choice
 
 - **observant**: YOU (observant): "Your lie was the return ticket. You touched your ear cuff."  [T+1 C+3, noticed_ticket_lie = true]
-- **sweet**: YOU (sweet): "I told the agent we met a year ago. Part of me wishes we had."  [T+3 C+7]
-- **bold**: YOU (bold): "Truth: I noticed your mouth before your name. Lie: I've stopped."  [T+8 C+2]
+- **sweet**: YOU (sweet): "Forget her game. Here's my true thing: I told the agent we met a year ago, and part of me wishes we had."  [T+3 C+7]
+- **bold**: YOU (bold): "My turn, then. Truth: I noticed your mouth before I knew your name. Lie: I've stopped noticing."  [T+8 C+2]
 - **banter**: YOU (banter): "I've never been on a flight I wasn't nervous about. That one's true. Your turn."  [T+1 C+5]
 
 ### After choosing OBSERVANT
@@ -164,7 +165,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 *Face: high angle, head bowed | flustered, hiding behind her glass*
 
 - She picks up her glass and drinks, slowly, buying time.
-- HANA: "I touch my ear cuff all the time. It's a cuff. It wants touching."
+- HANA: "I touch my ear cuff all the time. That doesn't mean anything."
 
 **7. `s07-observant-3`**  image: `images/s07-observant-3.png` (new)  
 *Face: profile left | small uneasy smile, eyes lowered*
@@ -179,7 +180,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 **8. `s07-sweet-r`**  image: `images/s07-sweet-r.png` (reused from act2/s07-choice-sweet.png)  
 *Face: front | startled laugh, hand on chest, surprised*
 
-- YOU (sweet): "I told the agent we met a year ago. Part of me wishes we had."  [T+3 C+7]
+- YOU (sweet): "Forget her game. Here's my true thing: I told the agent we met a year ago, and part of me wishes we had."  [T+3 C+7]
 - HANA: She laughs too loudly, then stops. "You didn't have to make that one easy."
 
 **9. `s07-sweet-2`**  image: `images/s07-sweet-2.png` (new)  
@@ -201,8 +202,8 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 **11. `s07-bold-r`**  image: `images/s07-bold-r.png` (reused from act2/s07-choice-bold.png)  
 *Face: profile left | cool unimpressed, lips pressed*
 
-- YOU (bold): "Truth: I noticed your mouth before your name. Lie: I've stopped."  [T+8 C+2]
-- HANA: "...Lie. Obviously the lie." She turns the recorder off. "Not the second one. The first."
+- YOU (bold): "My turn, then. Truth: I noticed your mouth before I knew your name. Lie: I've stopped noticing."  [T+8 C+2]
+- HANA: "...That's a lie. Obviously." She turns the recorder off. "I mean the part about you stopping. Not the part about my mouth."
 
 **12. `s07-bold-2`**  image: `images/s07-bold-2.png` (new)  
 *Face: front, head tilted | mock-outraged glare, blushing, finger pointed*
@@ -263,7 +264,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 ### Choice
 
 - **respectful**: YOU (respectful): Back out, eyes on the ceiling, apologise through the door.  [T+1 C+6, washroom_reaction = respectful]
-- **joke**: YOU (joke): Crack a joke and retreat with a bad pun.  [T+2 C+3, washroom_reaction = deflected]
+- **joke**: YOU (joke): Crack a joke as you back out: "Sorry! I thought this was the steam room."  [T+2 C+3, washroom_reaction = deflected]
 - **lingered**: YOU (lingered): Hold the look a beat too long before you look away.  [T+8 C-2, washroom_reaction = lingered]
 
 ### After choosing RESPECTFUL
@@ -286,15 +287,15 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 - The door opens a crack. Her hand appears, then her face.
 - HANA: "Towel delivered. Dignity mostly intact. Points awarded."
 
-*Rejoins: Scene 9: The Zipper.*
+*Rejoins: Scene 8B: The Hotel Bathrobe.*
 
 ### After choosing JOKE
 
 **7. `s08-joke-r`**  image: `images/s08-joke-r.png` (reused from act2/s08-choice-joke.png)  
 *Face: front | mock-angry shout, mouth open*
 
-- YOU (joke): Crack a joke and retreat with a bad pun.  [T+2 C+3, washroom_reaction = deflected]
-- HANA (through the door): "Do not narrate. Do not narrate."
+- YOU (joke): Crack a joke as you back out: "Sorry! I thought this was the steam room."  [T+2 C+3, washroom_reaction = deflected]
+- HANA (through the door): "Oh no. He's making jokes. Do not make jokes."
 
 **8. `s08-joke-2`**  image: `images/s08-joke-2.png` (new)  
 *Face: high angle, head bowed | laughing despite herself, hand over mouth*
@@ -308,7 +309,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 - NARR: She comes out dressed and throws a pillow at your head without a word.
 - HANA: "That's for the pun."
 
-*Rejoins: Scene 9: The Zipper.*
+*Rejoins: Scene 8B: The Hotel Bathrobe.*
 
 ### After choosing LINGERED
 
@@ -330,6 +331,82 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 - NARR: When she comes out, she doesn't look at you. She looks at the latch.
 - HANA: "This latch is getting fixed. Tomorrow. By someone."
 
+*Rejoins: Scene 8B: The Hotel Bathrobe.*
+
+## Scene 8B: The Hotel Bathrobe
+
+### Opening beats (tap to continue)
+
+**1. `s08r-b1`**  image: `images/s08r-b1.png` (new bathrobe scene)  
+*Face: profile left, looking down | soft private smile, tying the belt*
+
+- NARR: 2:15 AM. The bathroom door opens again and steam rolls out.
+- HANA (not looking up): "Relax. I found the hotel bathrobe. It's fluffier than anything I packed."
+
+**2. `s08r-b2`**  image: `images/s08r-b2.png` (new bathrobe scene)  
+*Face: low angle, chin up | sly teasing smirk, eyebrow raised*
+
+- NARR: She turns, catches you looking, and doesn't pull the collar closed.
+- HANA: "Eyes up here. Or don't. I'm curious which one you'll pick."
+
+**3. `s08r-b3`**  image: `images/s08r-b3.png` (new bathrobe scene)  
+*Face: high angle, sitting on the bed, looking up | playful challenging grin*
+
+- NARR: She sits on the edge of the bed and crosses her legs, the robe falling open at the knee.
+- HANA: "So. Are you going to say something, or just keep staring like the radiator?"
+
+### Choice
+
+- **banter**: YOU (banter): "I'm not staring. I'm admiring the hotel's bathrobe budget."  [T+2 C+3]
+- **sweet**: YOU (sweet): "You look warm. That's all I'm going to say."  [T+3 C+6]
+- **bold**: YOU (bold): "The robe suits you. I'd hate to see it go."  [T+8 C+1]
+
+### After choosing BANTER
+
+**4. `s08r-banter-r`**  image: `images/s08r-banter-r.png` (new bathrobe scene)  
+*Face: over the shoulder, looking back | mock-offended gasp, hand on chest*
+
+- YOU (banter): "I'm not staring. I'm admiring the hotel's bathrobe budget."  [T+2 C+3]
+- HANA (gasping): "The bathrobe budget. Wow. Romantic."
+
+**5. `s08r-banter-2`**  image: `images/s08r-banter-2.png` (new bathrobe scene)  
+*Face: 3/4 right, head tilted | laughing, eyes crinkled*
+
+- NARR: She laughs and throws a spare towel at your face.
+- HANA: "For the record, it's very soft. You can be jealous from over there."
+
+*Rejoins: Scene 9: The Zipper.*
+
+### After choosing SWEET
+
+**6. `s08r-sweet-r`**  image: `images/s08r-sweet-r.png` (new bathrobe scene)  
+*Face: front, head tilted down | shy warm blush, small smile*
+
+- YOU (sweet): "You look warm. That's all I'm going to say."  [T+3 C+6]
+- HANA (quietly): "That's... annoyingly nice."
+
+**7. `s08r-sweet-2`**  image: `images/s08r-sweet-2.png` (new bathrobe scene)  
+*Face: profile right, looking at the window | soft dreamy smile*
+
+- NARR: She pulls the robe a little closer and looks out at the snow.
+- HANA: "Stay on your side of the bed, and I'll let you borrow it tomorrow."
+
+*Rejoins: Scene 9: The Zipper.*
+
+### After choosing BOLD
+
+**8. `s08r-bold-r`**  image: `images/s08r-bold-r.png` (new bathrobe scene)  
+*Face: 3/4 left, chin lowered | daring slow smile, lip caught*
+
+- YOU (bold): "The robe suits you. I'd hate to see it go."  [T+8 C+1]
+- HANA: "Then stop looking at it like that." She doesn't move away.
+
+**9. `s08r-bold-2`**  image: `images/s08r-bold-2.png` (new bathrobe scene)  
+*Face: over the shoulder, looking back | laughing out loud, eyes bright*
+
+- NARR: She turns away, then looks back over her shoulder, laughing.
+- HANA: "Careful. Compliments after 2 AM cost extra."
+
 *Rejoins: Scene 9: The Zipper.*
 
 ## Scene 9: The Zipper
@@ -340,7 +417,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 *Face: low angle, chin up | shivering, teeth chattering, exasperated*
 
 - NARR: 2:30 AM. She comes back from the ice machine with a bucket and a jacket soaked through with snow.
-- HANA: "The ice machine is outside. Outside is a snowdrift. I have learned things."
+- HANA: "The ice machine is outside. Outside is basically a snowdrift. Lesson learned."
 
 **2. `s09-b2`**  image: `images/s09-b2.png` (reused from act2/s09-base.png)  
 *Face: 3/4, head bowed | comic frustrated pout, cheeks puffed*
@@ -388,7 +465,8 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 *Face: high angle, head bowed | shy touched smile, looking down*
 
 - YOU (sweet): "Take the shirt. It's clean, and it's the warmest thing I own."  [T+3 C+7, borrowed_shirt = true]
-- HANA: She takes it and looks at the label too long. "Thank you," in a voice you haven't heard yet.
+- NARR: She takes it and looks at the label for a long moment.
+- HANA (softly, in a voice you haven't heard yet): "Thank you."
 
 **8. `s09-sweet-2`**  image: `images/s09-sweet-2.png` (new)  
 *Face: profile right | soft tender smile, eyes lowered*
@@ -451,7 +529,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 
 ### Choice
 
-- **safe**: YOU (safe): Rebuild the wall properly, pillow by pillow, and wish her goodnight.  [T-3 C+2, pillow_wall_status = up]
+- **safe**: YOU (safe): Rebuild the wall properly, pillow by pillow. "Truce. I'll stay on my side."  [T-3 C+2, pillow_wall_status = up]
 - **sweet**: YOU (sweet): Leave it where it fell. "Whoever moved it can confess at breakfast."  [T+3 C+6, pillow_wall_status = fell]
 - **bold**: YOU (bold): "Forget the wall. It's a terrible wall. No structural integrity."  [T+7 C+1, pillow_wall_status = never_built]
 
@@ -460,7 +538,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 **4. `s10-safe-r`**  image: `images/s10-safe-r.png` (new)  
 *Face: profile right | comic determined frown, rebuilding*
 
-- YOU (safe): Rebuild the wall properly, pillow by pillow, and wish her goodnight.  [T-3 C+2, pillow_wall_status = up]
+- YOU (safe): Rebuild the wall properly, pillow by pillow. "Truce. I'll stay on my side."  [T-3 C+2, pillow_wall_status = up]
 - HANA: "Thank you. Very... architectural."
 
 **5. `s10-safe-2`**  image: `images/s10-safe-2.png` (new)  
@@ -473,10 +551,10 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 *Face: over the shoulder, looking back | sly wink over the pillow wall*
 
 - NARR: She lies down on her side of the wall.
-- HANA: "Goodnight, architect." A pause. "The wall says goodnight too."
-- NARR: She is asleep in a minute. You are not.
+- HANA: "There. Stay on your side, architect." A pause. "The wall agrees."
+- NARR: She dozes off again in a minute. You don't.
 
-*Rejoins: Scene 10B: Foggy Mirror.*
+*Rejoins: Scene 10C: Morning in the Bathrobe.*
 
 ### After choosing SWEET
 
@@ -497,7 +575,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 - She stretches and finally pulls her feet back, slowly.
 - HANA: "Fine. If someone confesses, I'll split the blame. Fifty-fifty. Sixty-forty."
 
-*Rejoins: Scene 10B: Foggy Mirror.*
+*Rejoins: Scene 10C: Morning in the Bathrobe.*
 
 ### After choosing BOLD
 
@@ -505,7 +583,8 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 *Face: 3/4, lying on side, finger to lips | sly amused smile*
 
 - YOU (bold): "Forget the wall. It's a terrible wall. No structural integrity."  [T+7 C+1, pillow_wall_status = never_built]
-- HANA: She considers the ceiling. "...Structurally, you're not wrong."
+- NARR: She considers the ceiling.
+- HANA: "...Structurally, you're not wrong."
 
 **11. `s10-bold-2`**  image: `images/s10-bold-2.png` (new)  
 *Face: front, chin on fists | wicked grin, eyebrows up*
@@ -517,6 +596,82 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 
 - She kicks the fallen pillow further under the bed with her heel.
 - HANA: "There. No evidence. Breakfast in an hour."
+
+*Rejoins: Scene 10C: Morning in the Bathrobe.*
+
+## Scene 10C: Morning in the Bathrobe
+
+### Opening beats (tap to continue)
+
+**1. `s10r-b1`**  image: `images/s10r-b1.png` (new bathrobe scene)  
+*Face: profile right, arms stretched up | big sleepy stretch, eyes closed, content*
+
+- NARR: 7:30 AM. She sits up, still in your ivory shirt, and finds a folded hotel bathrobe at the foot of the bed.
+- HANA (stretching): "Oh, good. Armour."
+
+**2. `s10r-b2`**  image: `images/s10r-b2.png` (new bathrobe scene)  
+*Face: front, head tilted | mischievous grin, holding up the robe*
+
+- NARR: She slips the bathrobe on over the shirt, one shoulder sliding free.
+- HANA: "Don't get used to this. It's freezing in here, and you're staring."
+
+**3. `s10r-b3`**  image: `images/s10r-b3.png` (new bathrobe scene)  
+*Face: high angle, looking up | teasing bright smile, chin on knees*
+
+- NARR: She curls up in the armchair by the window, knees to her chest, and pats the armrest.
+- HANA: "Ten minutes before we have to be married in public. Sit. Or don't. Your loss."
+
+### Choice
+
+- **banter**: YOU (banter): "Armour? Who are you planning to fight, breakfast?"  [T+1 C+3]
+- **sweet**: YOU (sweet): Sit on the armrest and gently pull the robe back up over her shoulder.  [T+3 C+6]
+- **bold**: YOU (bold): "Ten minutes is a lot of time."  [T+7 C+1]
+
+### After choosing BANTER
+
+**4. `s10r-banter-r`**  image: `images/s10r-banter-r.png` (new bathrobe scene)  
+*Face: over the shoulder, looking back | comic suspicious squint*
+
+- YOU (banter): "Armour? Who are you planning to fight, breakfast?"  [T+1 C+3]
+- HANA: "You, mostly."
+
+**5. `s10r-banter-2`**  image: `images/s10r-banter-2.png` (new bathrobe scene)  
+*Face: 3/4 left | triumphant laugh, pointing*
+
+- NARR: She points at you with a sleeve-covered hand.
+- HANA: "And I'm winning. Obviously."
+
+*Rejoins: Scene 10B: Foggy Mirror.*
+
+### After choosing SWEET
+
+**6. `s10r-sweet-r`**  image: `images/s10r-sweet-r.png` (new bathrobe scene)  
+*Face: low angle, chin up | soft surprised smile, blush*
+
+- YOU (sweet): Sit on the armrest and gently pull the robe back up over her shoulder.  [T+3 C+6]
+- HANA (softly): "...Thanks. Don't make it a thing."
+
+**7. `s10r-sweet-2`**  image: `images/s10r-sweet-2.png` (new bathrobe scene)  
+*Face: over the shoulder, looking back | small secret smile, playful*
+
+- NARR: She turns away toward the window, then glances back over her shoulder at you.
+- HANA: "That didn't happen."
+
+*Rejoins: Scene 10B: Foggy Mirror.*
+
+### After choosing BOLD
+
+**8. `s10r-bold-r`**  image: `images/s10r-bold-r.png` (new bathrobe scene)  
+*Face: 3/4 right, chin lowered | slow inviting smile, eyebrow raised*
+
+- YOU (bold): "Ten minutes is a lot of time."  [T+7 C+1]
+- HANA: "It's really not. Stop looking at me like that."
+
+**9. `s10r-bold-2`**  image: `images/s10r-bold-2.png` (new bathrobe scene)  
+*Face: front, looking up from under her lashes | flustered laugh, cheeks pink*
+
+- NARR: She pulls the robe tight and laughs, cheeks pink.
+- HANA: "Okay. Time's up. Sink. Now."
 
 *Rejoins: Scene 10B: Foggy Mirror.*
 
@@ -533,7 +688,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 **2. `s10b-b2`**  image: `images/s10b-b2.png` (new)  
 *Face: 3/4 left, looking down | sleepy grumpy frown, pointing at the latch*
 
-- NARR: She taps the latch propped with a slipper.
+- NARR: She taps the bathroom latch, which is propped open with a slipper.
 - HANA: "And this latch still sticks. Somebody should have knocked."
 
 **3. `s10b-b3`**  image: `images/s10b-b3.png` (new)  
@@ -559,7 +714,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 *Face: over the shoulder, looking back | mock-outraged gasp, eyes wide*
 
 - NARR: She turns and finds the toothpaste in your hand.
-- HANA: "That's mine. That's the mint one. You had a whole trip to buy mint."
+- HANA: "That's mine. That's the mint one. You could have brought your own toothpaste."
 
 **6. `s10b-banter-3`**  image: `images/s10b-banter-3.png` (new)  
 *Face: high angle, head bowed | giggling, squeezing toothpaste*
@@ -575,7 +730,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 *Face: 3/4 right, in the mirror | delighted smile at the drawn sun*
 
 - YOU (sweet): Draw a tiny sun in the fog on the mirror and leave it for her.  [T+2 C+6]
-- HANA: She looks at it, then draws a second one beside it.
+- NARR: She looks at it, then draws a second one beside it.
 
 **8. `s10b-sweet-2`**  image: `images/s10b-sweet-2.png` (new)  
 *Face: profile right, facing mirror | playful concentration, tongue poking out*
@@ -702,7 +857,7 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 **12. `s11-pathA-2`**  image: `images/s11-pathA-2.png` (new)  
 *Face: front, chin lifted | daring confident smirk*
 
-- HANA: "Fine. Rooftop. But I'm bringing the recorder, so if you say anything embarrassing, it's on tape."
+- HANA: "Rooftop it is. But I'm bringing the recorder, so if you say anything embarrassing, it's on tape."
 
 **13. `s11-pathA-3`**  image: `images/s11-pathA-3.png` (new)  
 *Face: low angle, looking up | excited grin, standing up*
@@ -758,15 +913,17 @@ Face-angle rule: no two consecutive images on any path share the same face angle
 
 ## Images per playthrough
 
-Expanded Act 2: 46 images on a path that skips the optional Scene 11 beat, 49 on a path that takes it (before: 18, or 19 with an optional Scene 11 choice; before counts each scene's base, its filler where there is one, and one choice image per scene).
+Expanded Act 2 with the two new bathrobe scenes: 56 images on a path that skips the optional Scene 11 beat, 59 on a path that takes it (46 / 49 before the bathrobe scenes were added; originally 18, or 19 with an optional Scene 11 choice; before counts each scene's base, its filler where there is one, and one choice image per scene).
 
 - Scene 6: Ground Rules: 8 (before 3)
 - Scene 7: Two Truths and a Lie: 7 (before 3)
 - Scene 8: Steam: 6 (before 3)
+- Scene 8B: The Hotel Bathrobe (new): 5
 - Scene 9: The Zipper: 6 (before 3)
 - Scene 10: Pillow Wall: 6 (before 2)
+- Scene 10C: Morning in the Bathrobe (new): 5
 - Scene 10B: Foggy Mirror: 6 (before 2)
 - Scene 11: Breakfast Hub: 7, or 10 with the optional ally/cocky beat (before 2, or 3 with the optional)
 
-Unique images in the expanded Act 2: 97 (30 reused from the original Act 2, 67 new).
+Unique images in the expanded Act 2: 115 (30 reused from the original Act 2, 67 new for the expansion, 18 new for the bathrobe scenes). Plus 3 bathrobe video start frames, kept separately in `video-start-frames/`.
 

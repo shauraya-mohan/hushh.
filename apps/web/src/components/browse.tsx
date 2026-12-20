@@ -14,11 +14,11 @@ export function ContinueCard({ compact = false }: { compact?: boolean }) {
   const scene = beat ? getScene(beat.scene) : null;
   const pos = scene ? actPosition(scene.n) : null;
   const started = Boolean(save && save.path.length > 2);
-  const title = save?.finished ? "Room 404, Act 2 done" : save?.actBreak ? `Room 404, Act ${save.actBreak} done` : "Room 404";
+  const title = save?.finished ? `Room 404, Act ${save.actBreak ?? 3} done` : save?.actBreak ? `Room 404, Act ${save.actBreak} done` : "Room 404";
   const detail = !save || !scene || !pos
     ? "Act 1, scene 1 of 5. The lounge bar, and a stranger on your stool."
     : save.finished
-      ? "Act 2 complete. Act 3 is being written; your path is saved."
+      ? "Act 3 complete. Act 4 is being written; your path is saved."
       : save.actBreak
         ? `Act ${save.actBreak} complete. Act ${save.actBreak + 1} is ready.`
         : `Act ${pos.act.n}, scene ${pos.index} of ${pos.count}. ${scene.title}.`;

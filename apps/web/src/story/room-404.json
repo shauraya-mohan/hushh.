@@ -31,9 +31,29 @@
         9,
         10,
         11,
-        12
+        12,
+        13,
+        14
       ],
       "start": "s06-b1"
+    },
+    {
+      "n": 3,
+      "title": "Playing the couple",
+      "subtitle": "Act 3, Saturday afternoon to 2 AM",
+      "scenes": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "start": "s13a-b1"
     }
   ],
   "scenes": [
@@ -78,7 +98,7 @@
           "key": "bold",
           "tone": "bold",
           "label": "Bold",
-          "text": "You could just ask me to share. Closer is warmer.",
+          "text": "You could just ask me to share. It's warmer if we sit closer.",
           "quoted": true,
           "effects": {
             "tension": 7,
@@ -185,7 +205,7 @@
           "key": "sweet",
           "tone": "sweet",
           "label": "Sweet",
-          "text": "That we'd go anywhere as long as it's the same room.",
+          "text": "We promised we'd go anywhere, as long as we end up in the same room.",
           "quoted": true,
           "effects": {
             "tension": 3,
@@ -258,7 +278,7 @@
           "key": "ally",
           "tone": "banter",
           "label": "Ally",
-          "text": "Ask Odile how she knew it was the honeymoon suite.",
+          "text": "Ask Odile whether she gives every couple the honeymoon suite, or just the convincing ones.",
           "quoted": false,
           "effects": {
             "tension": 1,
@@ -273,7 +293,7 @@
           "key": "cocky",
           "tone": "bold",
           "label": "Cocky",
-          "text": "Squeeze her hand and talk over her. The years don't match.",
+          "text": "Squeeze her hand and talk over her, even though your answers don't match.",
           "quoted": false,
           "effects": {
             "tension": 2,
@@ -445,7 +465,7 @@
           "key": "sweet",
           "tone": "sweet",
           "label": "Sweet",
-          "text": "I told the agent we met a year ago. Part of me wishes we had.",
+          "text": "Forget her game. Here's my true thing: I told the agent we met a year ago, and part of me wishes we had.",
           "quoted": true,
           "effects": {
             "tension": 3,
@@ -458,7 +478,7 @@
           "key": "bold",
           "tone": "bold",
           "label": "Bold",
-          "text": "Truth: I noticed your mouth before your name. Lie: I've stopped.",
+          "text": "My turn, then. Truth: I noticed your mouth before I knew your name. Lie: I've stopped noticing.",
           "quoted": true,
           "effects": {
             "tension": 8,
@@ -521,7 +541,7 @@
           "key": "joke",
           "tone": "banter",
           "label": "Joke",
-          "text": "Crack a joke and retreat with a bad pun.",
+          "text": "Crack a joke as you back out: \"Sorry! I thought this was the steam room.\"",
           "quoted": false,
           "effects": {
             "tension": 2,
@@ -559,6 +579,66 @@
     },
     {
       "n": 9,
+      "label": "8B",
+      "id": "s08b",
+      "act": 2,
+      "title": "The Hotel Bathrobe",
+      "location": "Room 404",
+      "time": "2:15 AM",
+      "clock": "Saturday, 2:15 AM",
+      "setting": "Room 404 after the shower: steam from the bathroom door, the king bed, snow at the window. Hana wears the plush white hotel bathrobe, loosely tied. Keep it PG-13.",
+      "choices": [
+        {
+          "key": "banter",
+          "tone": "banter",
+          "label": "Banter",
+          "text": "I'm not staring. I'm admiring the hotel's bathrobe budget.",
+          "quoted": true,
+          "effects": {
+            "tension": 2,
+            "connection": 3,
+            "flags": {}
+          },
+          "next": "s08r-banter-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "You look warm. That's all I'm going to say.",
+          "quoted": true,
+          "effects": {
+            "tension": 3,
+            "connection": 6,
+            "flags": {}
+          },
+          "next": "s08r-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "The robe suits you. I'd hate to see it go.",
+          "quoted": true,
+          "effects": {
+            "tension": 8,
+            "connection": 1,
+            "flags": {}
+          },
+          "next": "s08r-bold-r"
+        }
+      ],
+      "firstBeat": "s08r-b1",
+      "choiceBeat": "s08r-b3",
+      "openingBeats": 3,
+      "branchBeats": {
+        "banter": 2,
+        "sweet": 2,
+        "bold": 2
+      }
+    },
+    {
+      "n": 10,
       "label": "9",
       "id": "s09",
       "act": 2,
@@ -624,7 +704,7 @@
       }
     },
     {
-      "n": 10,
+      "n": 11,
       "label": "10",
       "id": "s10",
       "act": 2,
@@ -638,7 +718,7 @@
           "key": "safe",
           "tone": "banter",
           "label": "Safe",
-          "text": "Rebuild the wall properly, pillow by pillow, and wish her goodnight.",
+          "text": "Rebuild the wall properly, pillow by pillow. \"Truce. I'll stay on my side.\"",
           "quoted": false,
           "effects": {
             "tension": -3,
@@ -690,7 +770,67 @@
       }
     },
     {
-      "n": 11,
+      "n": 12,
+      "label": "10C",
+      "id": "s10c",
+      "act": 2,
+      "title": "Morning in the Bathrobe",
+      "location": "Room 404",
+      "time": "Saturday morning",
+      "clock": "Saturday, 7:30 AM",
+      "setting": "Room 404 at 7:30 AM: cobalt snowlight, a folded hotel bathrobe at the foot of the bed, an armchair by the window. She wears the bathrobe loosely over your borrowed ivory shirt. Keep it PG-13.",
+      "choices": [
+        {
+          "key": "banter",
+          "tone": "banter",
+          "label": "Banter",
+          "text": "Armour? Who are you planning to fight, breakfast?",
+          "quoted": true,
+          "effects": {
+            "tension": 1,
+            "connection": 3,
+            "flags": {}
+          },
+          "next": "s10r-banter-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "Sit on the armrest and gently pull the robe back up over her shoulder.",
+          "quoted": false,
+          "effects": {
+            "tension": 3,
+            "connection": 6,
+            "flags": {}
+          },
+          "next": "s10r-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "Ten minutes is a lot of time.",
+          "quoted": true,
+          "effects": {
+            "tension": 7,
+            "connection": 1,
+            "flags": {}
+          },
+          "next": "s10r-bold-r"
+        }
+      ],
+      "firstBeat": "s10r-b1",
+      "choiceBeat": "s10r-b3",
+      "openingBeats": 3,
+      "branchBeats": {
+        "banter": 2,
+        "sweet": 2,
+        "bold": 2
+      }
+    },
+    {
+      "n": 13,
       "label": "10B",
       "id": "s10b",
       "act": 2,
@@ -750,7 +890,7 @@
       }
     },
     {
-      "n": 12,
+      "n": 14,
       "label": "11",
       "id": "s11",
       "act": 2,
@@ -848,6 +988,681 @@
         "pathB": 3,
         "pathC": 3
       }
+    },
+    {
+      "n": 15,
+      "label": "13A",
+      "id": "s13a",
+      "act": 3,
+      "title": "Snow Walk (Path A, rooftop)",
+      "location": "Snowy terrace",
+      "time": "Saturday afternoon",
+      "clock": "Saturday, 2 PM",
+      "setting": "Covered wooden walkway along the hotel's snowy terrace: snow-laden pines, warm string lights, breath fogging, the mountain dropping away. Forty metres toward the glass stairwell up to the rooftop pool, and one pair of gloves. Hana wears her coat and scarf.",
+      "choices": [
+        {
+          "key": "banter",
+          "tone": "banter",
+          "label": "Banter",
+          "text": "Race her to the door.",
+          "quoted": false,
+          "effects": {
+            "tension": 1,
+            "connection": 3,
+            "flags": {}
+          },
+          "next": "s13a-banter-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "Give her both gloves and take her cold hand instead.",
+          "quoted": false,
+          "effects": {
+            "tension": 2,
+            "connection": 6,
+            "flags": {}
+          },
+          "next": "s13a-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "Pull her into the sheltered doorway, out of the wind and close.",
+          "quoted": false,
+          "effects": {
+            "tension": 7,
+            "connection": 1,
+            "flags": {}
+          },
+          "next": "s13a-bold-r"
+        }
+      ],
+      "firstBeat": "s13a-b1",
+      "choiceBeat": "s13a-b3",
+      "openingBeats": 3,
+      "branchBeats": {
+        "banter": 3,
+        "sweet": 3,
+        "bold": 3
+      }
+    },
+    {
+      "n": 16,
+      "label": "13B",
+      "id": "s13b",
+      "act": 3,
+      "title": "Snow Walk (Path B, library)",
+      "location": "Snowy terrace",
+      "time": "Saturday afternoon",
+      "clock": "Saturday, 2 PM",
+      "setting": "Covered wooden walkway along the hotel's snowy terrace: snow-laden pines, warm string lights, breath fogging. Forty metres along the book-lined corridor toward the library, and one pair of gloves. Hana wears her coat and scarf.",
+      "choices": [
+        {
+          "key": "banter",
+          "tone": "banter",
+          "label": "Banter",
+          "text": "Race her to the door.",
+          "quoted": false,
+          "effects": {
+            "tension": 1,
+            "connection": 3,
+            "flags": {}
+          },
+          "next": "s13b-banter-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "Give her both gloves and take her cold hand instead.",
+          "quoted": false,
+          "effects": {
+            "tension": 2,
+            "connection": 6,
+            "flags": {}
+          },
+          "next": "s13b-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "Pull her into the sheltered doorway, out of the wind and close.",
+          "quoted": false,
+          "effects": {
+            "tension": 7,
+            "connection": 1,
+            "flags": {}
+          },
+          "next": "s13b-bold-r"
+        }
+      ],
+      "firstBeat": "s13b-b1",
+      "choiceBeat": "s13b-b3",
+      "openingBeats": 3,
+      "branchBeats": {
+        "banter": 3,
+        "sweet": 3,
+        "bold": 3
+      }
+    },
+    {
+      "n": 17,
+      "label": "13C",
+      "id": "s13c",
+      "act": 3,
+      "title": "Snow Walk (Path C, games room)",
+      "location": "Snowy terrace",
+      "time": "Saturday afternoon",
+      "clock": "Saturday, 2 PM",
+      "setting": "Covered wooden walkway along the hotel's snowy terrace: snow-laden pines, warm string lights, breath fogging. Forty metres past the fireplace lounge toward the games room, and one pair of gloves. Hana wears her coat and scarf.",
+      "choices": [
+        {
+          "key": "banter",
+          "tone": "banter",
+          "label": "Banter",
+          "text": "Race her to the door.",
+          "quoted": false,
+          "effects": {
+            "tension": 1,
+            "connection": 3,
+            "flags": {}
+          },
+          "next": "s13c-banter-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "Give her both gloves and take her cold hand instead.",
+          "quoted": false,
+          "effects": {
+            "tension": 2,
+            "connection": 6,
+            "flags": {}
+          },
+          "next": "s13c-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "Pull her into the sheltered doorway, out of the wind and close.",
+          "quoted": false,
+          "effects": {
+            "tension": 7,
+            "connection": 1,
+            "flags": {}
+          },
+          "next": "s13c-bold-r"
+        }
+      ],
+      "firstBeat": "s13c-b1",
+      "choiceBeat": "s13c-b3",
+      "openingBeats": 3,
+      "branchBeats": {
+        "banter": 3,
+        "sweet": 3,
+        "bold": 3
+      }
+    },
+    {
+      "n": 18,
+      "label": "14A",
+      "id": "s14a",
+      "act": 3,
+      "title": "Rooftop Heat (Path A)",
+      "location": "Rooftop pool",
+      "time": "Saturday afternoon",
+      "clock": "Saturday, 4 PM to 9:45 PM",
+      "setting": "Heated rooftop pool in the snow: steaming turquoise water, snow on cedar loungers, lamps with golden halos, glass wind screens, mountains in whiteout. Hana wears a dark charcoal knit midi dress, bare feet in the water.",
+      "choices": [
+        {
+          "key": "banter",
+          "tone": "banter",
+          "label": "Banter",
+          "text": "Listen. The snow is actually quiet.",
+          "quoted": true,
+          "effects": {
+            "tension": 2,
+            "connection": 3,
+            "flags": {}
+          },
+          "next": "s14a-banter-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "I wasn't going to make a joke. I was going to say I'm glad you ended up sitting next to me at that bar.",
+          "quoted": true,
+          "effects": {
+            "tension": 3,
+            "connection": 6,
+            "flags": {}
+          },
+          "next": "s14a-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "Your feet in the water, steam on your shoulders. Yeah, I'm thinking about it.",
+          "quoted": true,
+          "effects": {
+            "tension": 8,
+            "connection": 1,
+            "flags": {
+              "rooftop_tease": true
+            }
+          },
+          "next": "s14a-bold-r"
+        }
+      ],
+      "firstBeat": "s14a-b1",
+      "choiceBeat": "s14a-b3",
+      "openingBeats": 3,
+      "branchBeats": {
+        "banter": 3,
+        "sweet": 3,
+        "bold": 3
+      }
+    },
+    {
+      "n": 19,
+      "label": "14B",
+      "id": "s14b",
+      "act": 3,
+      "title": "Fireside Quiet (Path B)",
+      "location": "Library fireside",
+      "time": "Saturday afternoon",
+      "clock": "Saturday, 4 PM to 9:45 PM",
+      "setting": "Hotel library: floor-to-ceiling bookshelves, stone fireplace, two worn leather armchairs, a chessboard nobody plays, green-shaded reading lamps. Hana in a black mock-neck and charcoal skirt.",
+      "choices": [
+        {
+          "key": "banter",
+          "tone": "banter",
+          "label": "Banter",
+          "text": "Play a terrible chess opening on purpose.",
+          "quoted": false,
+          "effects": {
+            "tension": 1,
+            "connection": 3,
+            "flags": {}
+          },
+          "next": "s14b-banter-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "Ask what she records when nobody's listening.",
+          "quoted": false,
+          "effects": {
+            "tension": 2,
+            "connection": 7,
+            "flags": {
+              "fireside_confided": true
+            }
+          },
+          "next": "s14b-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "Move your chair until the armrests touch.",
+          "quoted": false,
+          "effects": {
+            "tension": 7,
+            "connection": 1,
+            "flags": {}
+          },
+          "next": "s14b-bold-r"
+        }
+      ],
+      "firstBeat": "s14b-b1",
+      "choiceBeat": "s14b-b3",
+      "openingBeats": 3,
+      "branchBeats": {
+        "banter": 3,
+        "sweet": 3,
+        "bold": 3
+      }
+    },
+    {
+      "n": 20,
+      "label": "14C",
+      "id": "s14c",
+      "act": 3,
+      "title": "Theo's Corner (Path C)",
+      "location": "Games room",
+      "time": "Saturday afternoon",
+      "clock": "Saturday, 4 PM to 9:45 PM",
+      "setting": "Hotel games room: billiard table under a green lamp, dartboard, leather banquette, drinks trolley, snow at the windows. Theo is chalking a cue. Hana in a black mock-neck and charcoal skirt.",
+      "choices": [
+        {
+          "key": "banter",
+          "tone": "banter",
+          "label": "Banter",
+          "text": "Answer calmly, then turn his questions back on him.",
+          "quoted": false,
+          "effects": {
+            "tension": 1,
+            "connection": 3,
+            "flags": {
+              "theo_challenged": "handled"
+            }
+          },
+          "next": "s14c-banter-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "Let Hana answer, and back her up without missing a beat.",
+          "quoted": false,
+          "effects": {
+            "tension": 2,
+            "connection": 6,
+            "flags": {
+              "theo_challenged": "handled"
+            }
+          },
+          "next": "s14c-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "Square up to Theo: \"Ask her yourself. Or don't.\"",
+          "quoted": false,
+          "effects": {
+            "tension": 4,
+            "connection": -3,
+            "flags": {
+              "theo_challenged": "escalated"
+            }
+          },
+          "next": "s14c-bold-r"
+        }
+      ],
+      "firstBeat": "s14c-b1",
+      "choiceBeat": "s14c-b3",
+      "openingBeats": 3,
+      "branchBeats": {
+        "banter": 3,
+        "sweet": 3,
+        "bold": 3
+      }
+    },
+    {
+      "n": 21,
+      "label": "15",
+      "id": "s15",
+      "act": 3,
+      "title": "The Bar (shared)",
+      "location": "Hotel bar",
+      "time": "Saturday night",
+      "clock": "Saturday, 10:15 PM",
+      "setting": "Hotel bar at night: bottle shelves glowing amber, candles, coupe glasses, Ruben's brass service bell on the counter, snow on the windows. Theo is loud enough for the whole room. Hana in a black mock-neck and charcoal skirt.",
+      "choices": [
+        {
+          "key": "banter",
+          "tone": "banter",
+          "label": "Banter",
+          "text": "She's with me. Next round's on me too, Theo. Good to see you.",
+          "quoted": true,
+          "effects": {
+            "tension": 2,
+            "connection": 3,
+            "flags": {
+              "bar_kiss_bluff": "none"
+            }
+          },
+          "next": "s15-banter-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "Tuck her hair back and kiss her cheek: \"She's not single. She's mine to worry about.\"",
+          "quoted": false,
+          "effects": {
+            "tension": 3,
+            "connection": 6,
+            "flags": {
+              "bar_kiss_bluff": "cheek"
+            }
+          },
+          "next": "s15-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "Kiss for the room, or kiss for me?",
+          "quoted": true,
+          "effects": {
+            "tension": 8,
+            "connection": 1,
+            "flags": {
+              "bar_kiss_bluff": "kissed"
+            }
+          },
+          "next": "s15-bold-r"
+        },
+        {
+          "key": "cocky",
+          "tone": "bold",
+          "label": "Cocky",
+          "text": "Dare Theo to prove it, and overplay the story. The details don't match.",
+          "quoted": false,
+          "effects": {
+            "tension": 2,
+            "connection": -5,
+            "flags": {
+              "bar_kiss_bluff": "failed",
+              "lies_caught": 1
+            }
+          },
+          "next": "s15-cocky-r"
+        }
+      ],
+      "firstBeat": "s15-b1",
+      "choiceBeat": "s15-b3",
+      "openingBeats": 3,
+      "branchBeats": {
+        "banter": 3,
+        "sweet": 3,
+        "bold": 3,
+        "cocky": 3
+      }
+    },
+    {
+      "n": 22,
+      "label": "16",
+      "id": "s16",
+      "act": 3,
+      "title": "Last Call (shared)",
+      "location": "Hotel bar",
+      "time": "Saturday night",
+      "clock": "Saturday, 11 PM",
+      "setting": "Hotel bar emptying out: two glasses of water set down in perfect symmetry, candles low, chairs up on tables at the far end. Ruben behind the bar.",
+      "choices": [
+        {
+          "key": "ruben",
+          "tone": "banter",
+          "label": "Ruben",
+          "text": "Ask him honestly what he thinks.",
+          "quoted": false,
+          "effects": {
+            "tension": 1,
+            "connection": 3,
+            "flags": {
+              "ruben_hint": true
+            }
+          },
+          "next": "s16-ruben-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "I would have asked you to stay, without the act.",
+          "quoted": true,
+          "effects": {
+            "tension": 2,
+            "connection": 6,
+            "flags": {}
+          },
+          "next": "s16-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "I would have walked you upstairs about two hours ago.",
+          "quoted": true,
+          "effects": {
+            "tension": 6,
+            "connection": 1,
+            "flags": {}
+          },
+          "next": "s16-bold-r"
+        }
+      ],
+      "firstBeat": "s16-b1",
+      "choiceBeat": "s16-b4",
+      "openingBeats": 4,
+      "branchBeats": {
+        "ruben": 3,
+        "sweet": 3,
+        "bold": 3
+      }
+    },
+    {
+      "n": 23,
+      "label": "17",
+      "id": "s17",
+      "act": 3,
+      "title": "Blackout, Bathrobe and One Blanket (shared)",
+      "location": "Room 404",
+      "time": "Saturday night",
+      "clock": "Saturday, 11:45 PM to midnight",
+      "setting": "Room 404 at night, then blackout: snow melting off coats, the dry ivory shirt, the hotel bathrobe slipped loosely off one shoulder, then only cobalt snowlight and one spare blanket. Keep it PG-13.",
+      "choices": [
+        {
+          "key": "banter",
+          "tone": "banter",
+          "label": "Banter",
+          "text": "Take it. I'll keep warm with my coat.",
+          "quoted": true,
+          "effects": {
+            "tension": 1,
+            "connection": 3,
+            "flags": {}
+          },
+          "next": "s17-banter-r"
+        },
+        {
+          "key": "sweet",
+          "tone": "sweet",
+          "label": "Sweet",
+          "text": "We share it. Not a bit, not a bluff. Cold is cold.",
+          "quoted": true,
+          "effects": {
+            "tension": 3,
+            "connection": 7,
+            "flags": {
+              "blanket_shared": true
+            }
+          },
+          "next": "s17-sweet-r"
+        },
+        {
+          "key": "bold",
+          "tone": "bold",
+          "label": "Bold",
+          "text": "Come here. I'll bring the heat, you bring the rules.",
+          "quoted": true,
+          "effects": {
+            "tension": 8,
+            "connection": 1,
+            "flags": {
+              "blanket_shared": true
+            }
+          },
+          "next": "s17-bold-r"
+        },
+        {
+          "key": "secret",
+          "tone": "sweet",
+          "label": "Secret",
+          "text": "Ask why she has two huge bags for a quick gig, and what the 9 AM message to her mom is.",
+          "quoted": false,
+          "effects": {
+            "tension": 2,
+            "connection": 6,
+            "flags": {}
+          },
+          "next": "s17-secret-r"
+        }
+      ],
+      "firstBeat": "s17-b1",
+      "choiceBeat": "s17-b5",
+      "openingBeats": 5,
+      "branchBeats": {
+        "banter": 3,
+        "sweet": 3,
+        "bold": 3,
+        "secret": 3
+      }
+    },
+    {
+      "n": 24,
+      "label": "18",
+      "id": "s18",
+      "act": 3,
+      "title": "2 AM Stand-off (shared)",
+      "location": "Room 404",
+      "time": "2 AM",
+      "clock": "Sunday, 2 AM",
+      "setting": "Room 404 window seat at 2 AM: power still out, snowlight on the glass, the recorder lying between you, one blanket. She wears the borrowed ivory shirt.",
+      "choices": [
+        {
+          "key": "honest",
+          "tone": "banter",
+          "label": "Honest",
+          "text": "Part of it was never pretend. I just don't know how to say which part.",
+          "quoted": true,
+          "effects": {
+            "tension": 2,
+            "connection": 5,
+            "flags": {
+              "stand_off_answer": "honest"
+            }
+          },
+          "next": "s18-honest-r"
+        },
+        {
+          "key": "allin",
+          "tone": "sweet",
+          "label": "All-in",
+          "text": "No. I haven't been pretending since the zipper. Maybe since the bar.",
+          "quoted": true,
+          "effects": {
+            "tension": 3,
+            "connection": 7,
+            "flags": {
+              "stand_off_answer": "all_in"
+            }
+          },
+          "next": "s18-allin-r"
+        },
+        {
+          "key": "heat",
+          "tone": "bold",
+          "label": "Heat",
+          "text": "I stopped pretending the second you walked out in my shirt.",
+          "quoted": true,
+          "effects": {
+            "tension": 8,
+            "connection": 1,
+            "flags": {
+              "stand_off_answer": "heat"
+            }
+          },
+          "next": "s18-heat-r"
+        },
+        {
+          "key": "dodge",
+          "tone": "banter",
+          "label": "Dodge",
+          "text": "Laugh it off: \"It's two in the morning. Ask me when the flights are back.\"",
+          "quoted": false,
+          "effects": {
+            "tension": -4,
+            "connection": 0,
+            "flags": {
+              "stand_off_answer": "dodge"
+            }
+          },
+          "next": "s18-dodge-r"
+        }
+      ],
+      "firstBeat": "s18-b1",
+      "choiceBeat": "s18-b3",
+      "openingBeats": 3,
+      "branchBeats": {
+        "honest": 3,
+        "allin": 3,
+        "heat": 3,
+        "dodge": 3
+      }
     }
   ],
   "beats": {
@@ -912,7 +1727,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Four out of ten. Your small talk. Retakes available after the pretzel."
+          "text": "Four out of ten for your small talk. You can try again after the pretzel."
         }
       ],
       "next": null,
@@ -1070,7 +1885,7 @@
           "kind": "you",
           "speaker": "You",
           "direction": "Bold",
-          "text": "You could just ask me to share. Closer is warmer.",
+          "text": "You could just ask me to share. It's warmer if we sit closer.",
           "echo": true
         },
         {
@@ -1116,7 +1931,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "The blizzard is more subtle than you. Barely."
+          "text": "Even the blizzard is more subtle than you. Barely."
         },
         {
           "kind": "narration",
@@ -1140,7 +1955,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Don't run. Everyone runs. The desk will still be a desk in four minutes."
+          "text": "Don't run. Everyone runs. That desk isn't going anywhere in the next four minutes."
         }
       ],
       "next": "s02-b2",
@@ -1185,7 +2000,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Room tone, but angrier. Two hundred people discovering they have nowhere to be."
+          "text": "This is what I call room tone, but angrier: two hundred people finding out they have nowhere to go."
         }
       ],
       "next": "s02-b4",
@@ -1282,7 +2097,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Come on. The desk is doing triage, and I refuse to sleep on a cot shaped like a regret."
+          "text": "Come on. They're sorting people fast at that desk, and I refuse to sleep on a cot at the gate."
         }
       ],
       "next": "s03-b1",
@@ -1354,7 +2169,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Desk. Now. Before the regrets get cots."
+          "text": "Desk. Now. Before all the hotel rooms are gone."
         }
       ],
       "next": "s03-b1",
@@ -1377,7 +2192,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Bold, for a man whose pretzel I stole."
+          "text": "Bold, coming from someone whose pretzel I just stole."
         },
         {
           "kind": "narration",
@@ -1421,7 +2236,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "For the record: I'm watching you, pretzel thief's victim."
+          "text": "For the record: I'm watching you, pretzel thief."
         }
       ],
       "next": "s03-b1",
@@ -1566,12 +2381,12 @@
           "kind": "you",
           "speaker": "You",
           "direction": "Sweet",
-          "text": "That we'd go anywhere as long as it's the same room.",
+          "text": "We promised we'd go anywhere, as long as we end up in the same room.",
           "echo": true
         },
         {
           "kind": "narration",
-          "text": "She quietly lets go of your sleeve and takes your hand, like she checked it twice."
+          "text": "She quietly lets go of your sleeve and takes your hand instead, as if she has been thinking about it."
         }
       ],
       "next": "s03-sweet-2",
@@ -1661,7 +2476,7 @@
           "kind": "dialogue",
           "speaker": "Hana",
           "direction": "sweetly, to the agent",
-          "text": "He's a menace. I married him for the punishment."
+          "text": "He's a menace. I married him anyway."
         }
       ],
       "next": "s03-bold-3",
@@ -1935,7 +2750,7 @@
           "kind": "you",
           "speaker": "You",
           "direction": "Ally",
-          "text": "Ask Odile how she knew it was the honeymoon suite.",
+          "text": "Ask Odile whether she gives every couple the honeymoon suite, or just the convincing ones.",
           "echo": true
         },
         {
@@ -1945,7 +2760,7 @@
         {
           "kind": "dialogue",
           "speaker": "Odile",
-          "text": "I know everything, dear. But I like that you asked."
+          "text": "I know everything here, dear. But I like that you asked."
         }
       ],
       "next": "s04-ally-2",
@@ -1998,7 +2813,7 @@
           "kind": "you",
           "speaker": "You",
           "direction": "Cocky",
-          "text": "Squeeze her hand and talk over her. The years don't match.",
+          "text": "Squeeze her hand and talk over her, even though your answers don't match.",
           "echo": true
         },
         {
@@ -2108,7 +2923,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Room tone. Forty seconds. Everyone talks in rooms. I like to hear what they say when nobody's talking."
+          "text": "Room tone. Forty seconds. I like to hear what a room sounds like when nobody's talking."
         }
       ],
       "next": null,
@@ -2136,7 +2951,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Talking is part of it. Everyone talks in rooms. That's the point."
+          "text": "Talking is part of it, at first. Rooms sound different once people stop performing."
         }
       ],
       "next": "s05-banter-2",
@@ -2580,7 +3395,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Especially not that one."
+          "text": "You can follow the rules you can read. Just not that one."
         }
       ],
       "next": "s06-sweet-2",
@@ -2621,7 +3436,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "You can follow the rules you can read. That's plenty for one night."
+          "text": "Stick to the rules you can read. That's plenty for one night."
         },
         {
           "kind": "narration",
@@ -2648,7 +3463,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Bold of you to assume you'll lose on purpose."
+          "text": "Bold of you to assume you won't be the one making breakfast."
         }
       ],
       "next": "s06-bold-2",
@@ -2824,7 +3639,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "I touch my ear cuff all the time. It's a cuff. It wants touching."
+          "text": "I touch my ear cuff all the time. That doesn't mean anything."
         }
       ],
       "next": "s07-observant-3",
@@ -2861,7 +3676,7 @@
           "kind": "you",
           "speaker": "You",
           "direction": "Sweet",
-          "text": "I told the agent we met a year ago. Part of me wishes we had.",
+          "text": "Forget her game. Here's my true thing: I told the agent we met a year ago, and part of me wishes we had.",
           "echo": true
         },
         {
@@ -2929,13 +3744,13 @@
           "kind": "you",
           "speaker": "You",
           "direction": "Bold",
-          "text": "Truth: I noticed your mouth before your name. Lie: I've stopped.",
+          "text": "My turn, then. Truth: I noticed your mouth before I knew your name. Lie: I've stopped noticing.",
           "echo": true
         },
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "...Lie. Obviously the lie."
+          "text": "...That's a lie. Obviously."
         },
         {
           "kind": "narration",
@@ -2944,7 +3759,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Not the second one. The first."
+          "text": "I mean the part about you stopping. Not the part about my mouth."
         }
       ],
       "next": "s07-bold-2",
@@ -3179,7 +3994,7 @@
           "text": "Towel delivered. Dignity mostly intact. Points awarded."
         }
       ],
-      "next": "s09-b1",
+      "next": "s08r-b1",
       "face": "front, head tilted | grateful warm grin, peeking out"
     },
     "s08-joke-r": {
@@ -3193,14 +4008,14 @@
           "kind": "you",
           "speaker": "You",
           "direction": "Joke",
-          "text": "Crack a joke and retreat with a bad pun.",
+          "text": "Crack a joke as you back out: \"Sorry! I thought this was the steam room.\"",
           "echo": true
         },
         {
           "kind": "dialogue",
           "speaker": "Hana",
           "direction": "through the door",
-          "text": "Do not narrate. Do not narrate."
+          "text": "Oh no. He's making jokes. Do not make jokes."
         }
       ],
       "next": "s08-joke-2",
@@ -3243,7 +4058,7 @@
           "text": "That's for the pun."
         }
       ],
-      "next": "s09-b1",
+      "next": "s08r-b1",
       "face": "3/4, head bowed | comic frustrated pout, cheeks puffed, mid pillow throw"
     },
     "s08-lingered-r": {
@@ -3311,13 +4126,222 @@
           "text": "This latch is getting fixed. Tomorrow. By someone."
         }
       ],
-      "next": "s09-b1",
+      "next": "s08r-b1",
       "face": "over the shoulder, looking back | cool narrowed stare, lips pressed"
+    },
+    "s08r-b1": {
+      "id": "s08r-b1",
+      "act": 2,
+      "scene": 9,
+      "branch": null,
+      "image": "/story/room-404/act2/s08r-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "2:15 AM. The bathroom door opens again and steam rolls out."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "not looking up",
+          "text": "Relax. I found the hotel bathrobe. It's fluffier than anything I packed."
+        }
+      ],
+      "next": "s08r-b2",
+      "video": {
+        "slot": "R1",
+        "src": "/story/room-404/video/robe-1-found-the-bathrobe-480p.mp4"
+      },
+      "face": "profile left, looking down | soft private smile, tying the belt"
+    },
+    "s08r-b2": {
+      "id": "s08r-b2",
+      "act": 2,
+      "scene": 9,
+      "branch": null,
+      "image": "/story/room-404/act2/s08r-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She turns, catches you looking, and doesn't pull the collar closed."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Eyes up here. Or don't. I'm curious which one you'll pick."
+        }
+      ],
+      "next": "s08r-b3",
+      "video": {
+        "slot": "R2",
+        "src": "/story/room-404/video/robe-2-eyes-up-here-480p.mp4"
+      },
+      "face": "low angle, chin up | sly teasing smirk, eyebrow raised"
+    },
+    "s08r-b3": {
+      "id": "s08r-b3",
+      "act": 2,
+      "scene": 9,
+      "branch": null,
+      "image": "/story/room-404/act2/s08r-b3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She sits on the edge of the bed and crosses her legs, the robe falling open at the knee."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "So. Are you going to say something, or just keep staring like the radiator?"
+        }
+      ],
+      "next": null,
+      "face": "high angle, sitting on the bed, looking up | playful challenging grin",
+      "choices": [
+        "banter",
+        "sweet",
+        "bold"
+      ]
+    },
+    "s08r-banter-r": {
+      "id": "s08r-banter-r",
+      "act": 2,
+      "scene": 9,
+      "branch": "banter",
+      "image": "/story/room-404/act2/s08r-banter-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Banter",
+          "text": "I'm not staring. I'm admiring the hotel's bathrobe budget.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "gasping",
+          "text": "The bathrobe budget. Wow. Romantic."
+        }
+      ],
+      "next": "s08r-banter-2",
+      "face": "over the shoulder, looking back | mock-offended gasp, hand on chest"
+    },
+    "s08r-banter-2": {
+      "id": "s08r-banter-2",
+      "act": 2,
+      "scene": 9,
+      "branch": "banter",
+      "image": "/story/room-404/act2/s08r-banter-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She laughs and throws a spare towel at your face."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "For the record, it's very soft. You can be jealous from over there."
+        }
+      ],
+      "next": "s09-b1",
+      "face": "3/4 right, head tilted | laughing, eyes crinkled"
+    },
+    "s08r-sweet-r": {
+      "id": "s08r-sweet-r",
+      "act": 2,
+      "scene": 9,
+      "branch": "sweet",
+      "image": "/story/room-404/act2/s08r-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "You look warm. That's all I'm going to say.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "quietly",
+          "text": "That's... annoyingly nice."
+        }
+      ],
+      "next": "s08r-sweet-2",
+      "face": "front, head tilted down | shy warm blush, small smile"
+    },
+    "s08r-sweet-2": {
+      "id": "s08r-sweet-2",
+      "act": 2,
+      "scene": 9,
+      "branch": "sweet",
+      "image": "/story/room-404/act2/s08r-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She pulls the robe a little closer and looks out at the snow."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Stay on your side of the bed, and I'll let you borrow it tomorrow."
+        }
+      ],
+      "next": "s09-b1",
+      "face": "profile right, looking at the window | soft dreamy smile"
+    },
+    "s08r-bold-r": {
+      "id": "s08r-bold-r",
+      "act": 2,
+      "scene": 9,
+      "branch": "bold",
+      "image": "/story/room-404/act2/s08r-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "The robe suits you. I'd hate to see it go.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Then stop looking at it like that."
+        },
+        {
+          "kind": "narration",
+          "text": "She doesn't move away."
+        }
+      ],
+      "next": "s08r-bold-2",
+      "face": "3/4 left, chin lowered | daring slow smile, lip caught"
+    },
+    "s08r-bold-2": {
+      "id": "s08r-bold-2",
+      "act": 2,
+      "scene": 9,
+      "branch": "bold",
+      "image": "/story/room-404/act2/s08r-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She turns away, then looks back over her shoulder, laughing."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Careful. Compliments after 2 AM cost extra."
+        }
+      ],
+      "next": "s09-b1",
+      "face": "over the shoulder, looking back | laughing out loud, eyes bright"
     },
     "s09-b1": {
       "id": "s09-b1",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": null,
       "image": "/story/room-404/act2/s09-b1.jpg",
       "lines": [
@@ -3328,7 +4352,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "The ice machine is outside. Outside is a snowdrift. I have learned things."
+          "text": "The ice machine is outside. Outside is basically a snowdrift. Lesson learned."
         }
       ],
       "next": "s09-b2",
@@ -3337,7 +4361,7 @@
     "s09-b2": {
       "id": "s09-b2",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": null,
       "image": "/story/room-404/act2/s09-b2.jpg",
       "lines": [
@@ -3357,7 +4381,7 @@
     "s09-b3": {
       "id": "s09-b3",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": null,
       "image": "/story/room-404/act2/s09-b3.jpg",
       "lines": [
@@ -3382,7 +4406,7 @@
     "s09-banter-r": {
       "id": "s09-banter-r",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": "banter",
       "image": "/story/room-404/act2/s09-banter-r.jpg",
       "lines": [
@@ -3405,7 +4429,7 @@
     "s09-banter-2": {
       "id": "s09-banter-2",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": "banter",
       "image": "/story/room-404/act2/s09-banter-2.jpg",
       "lines": [
@@ -3425,7 +4449,7 @@
     "s09-banter-3": {
       "id": "s09-banter-3",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": "banter",
       "image": "/story/room-404/act2/s09-banter-3.jpg",
       "lines": [
@@ -3445,7 +4469,7 @@
     "s09-sweet-r": {
       "id": "s09-sweet-r",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": "sweet",
       "image": "/story/room-404/act2/s09-sweet-r.jpg",
       "lines": [
@@ -3458,16 +4482,13 @@
         },
         {
           "kind": "narration",
-          "text": "She takes it and looks at the label too long."
+          "text": "She takes it and looks at the label for a long moment."
         },
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Thank you,"
-        },
-        {
-          "kind": "narration",
-          "text": "in a voice you haven't heard yet."
+          "direction": "softly, in a voice you haven't heard yet",
+          "text": "Thank you."
         }
       ],
       "next": "s09-sweet-2",
@@ -3476,7 +4497,7 @@
     "s09-sweet-2": {
       "id": "s09-sweet-2",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": "sweet",
       "image": "/story/room-404/act2/s09-sweet-2.jpg",
       "lines": [
@@ -3496,7 +4517,7 @@
     "s09-sweet-3": {
       "id": "s09-sweet-3",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": "sweet",
       "image": "/story/room-404/act2/s09-sweet-3.jpg",
       "lines": [
@@ -3516,7 +4537,7 @@
     "s09-bold-r": {
       "id": "s09-bold-r",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": "bold",
       "image": "/story/room-404/act2/s09-bold-r.jpg",
       "lines": [
@@ -3539,7 +4560,7 @@
     "s09-bold-2": {
       "id": "s09-bold-2",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": "bold",
       "image": "/story/room-404/act2/s09-bold-2.jpg",
       "lines": [
@@ -3559,7 +4580,7 @@
     "s09-bold-3": {
       "id": "s09-bold-3",
       "act": 2,
-      "scene": 9,
+      "scene": 10,
       "branch": "bold",
       "image": "/story/room-404/act2/s09-bold-3.jpg",
       "lines": [
@@ -3579,7 +4600,7 @@
     "s10-b1": {
       "id": "s10-b1",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": null,
       "image": "/story/room-404/act2/s10-b1.jpg",
       "lines": [
@@ -3599,7 +4620,7 @@
     "s10-b2": {
       "id": "s10-b2",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": null,
       "image": "/story/room-404/act2/s10-b2.jpg",
       "lines": [
@@ -3619,7 +4640,7 @@
     "s10-b3": {
       "id": "s10-b3",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": null,
       "image": "/story/room-404/act2/s10-b3.jpg",
       "lines": [
@@ -3648,7 +4669,7 @@
     "s10-safe-r": {
       "id": "s10-safe-r",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": "safe",
       "image": "/story/room-404/act2/s10-safe-r.jpg",
       "lines": [
@@ -3656,7 +4677,7 @@
           "kind": "you",
           "speaker": "You",
           "direction": "Safe",
-          "text": "Rebuild the wall properly, pillow by pillow, and wish her goodnight.",
+          "text": "Rebuild the wall properly, pillow by pillow. \"Truce. I'll stay on my side.\"",
           "echo": true
         },
         {
@@ -3671,7 +4692,7 @@
     "s10-safe-2": {
       "id": "s10-safe-2",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": "safe",
       "image": "/story/room-404/act2/s10-safe-2.jpg",
       "lines": [
@@ -3691,7 +4712,7 @@
     "s10-safe-3": {
       "id": "s10-safe-3",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": "safe",
       "image": "/story/room-404/act2/s10-safe-3.jpg",
       "lines": [
@@ -3702,7 +4723,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Goodnight, architect."
+          "text": "There. Stay on your side, architect."
         },
         {
           "kind": "narration",
@@ -3711,20 +4732,20 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "The wall says goodnight too."
+          "text": "The wall agrees."
         },
         {
           "kind": "narration",
-          "text": "She is asleep in a minute. You are not."
+          "text": "She dozes off again in a minute. You don't."
         }
       ],
-      "next": "s10b-b1",
+      "next": "s10r-b1",
       "face": "over the shoulder, looking back | sly wink over the pillow wall"
     },
     "s10-sweet-r": {
       "id": "s10-sweet-r",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": "sweet",
       "image": "/story/room-404/act2/s10-sweet-r.jpg",
       "lines": [
@@ -3751,7 +4772,7 @@
     "s10-sweet-2": {
       "id": "s10-sweet-2",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": "sweet",
       "image": "/story/room-404/act2/s10-sweet-2.jpg",
       "lines": [
@@ -3767,7 +4788,7 @@
     "s10-sweet-3": {
       "id": "s10-sweet-3",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": "sweet",
       "image": "/story/room-404/act2/s10-sweet-3.jpg",
       "lines": [
@@ -3781,13 +4802,13 @@
           "text": "Fine. If someone confesses, I'll split the blame. Fifty-fifty. Sixty-forty."
         }
       ],
-      "next": "s10b-b1",
+      "next": "s10r-b1",
       "face": "3/4 right, head tilted | warm sleepy smile, soft eyes"
     },
     "s10-bold-r": {
       "id": "s10-bold-r",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": "bold",
       "image": "/story/room-404/act2/s10-bold-r.jpg",
       "lines": [
@@ -3814,7 +4835,7 @@
     "s10-bold-2": {
       "id": "s10-bold-2",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": "bold",
       "image": "/story/room-404/act2/s10-bold-2.jpg",
       "lines": [
@@ -3830,7 +4851,7 @@
     "s10-bold-3": {
       "id": "s10-bold-3",
       "act": 2,
-      "scene": 10,
+      "scene": 11,
       "branch": "bold",
       "image": "/story/room-404/act2/s10-bold-3.jpg",
       "lines": [
@@ -3844,13 +4865,213 @@
           "text": "There. No evidence. Breakfast in an hour."
         }
       ],
-      "next": "s10b-b1",
+      "next": "s10r-b1",
       "face": "low angle, looking up | laughing, delighted, head tipped back"
+    },
+    "s10r-b1": {
+      "id": "s10r-b1",
+      "act": 2,
+      "scene": 12,
+      "branch": null,
+      "image": "/story/room-404/act2/s10r-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "7:30 AM. She sits up, still in your ivory shirt, and finds a folded hotel bathrobe at the foot of the bed."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "stretching",
+          "text": "Oh, good. Armour."
+        }
+      ],
+      "next": "s10r-b2",
+      "video": {
+        "slot": "R3",
+        "src": "/story/room-404/video/robe-3-armour-morning-480p.mp4"
+      },
+      "face": "profile right, arms stretched up | big sleepy stretch, eyes closed, content"
+    },
+    "s10r-b2": {
+      "id": "s10r-b2",
+      "act": 2,
+      "scene": 12,
+      "branch": null,
+      "image": "/story/room-404/act2/s10r-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She slips the bathrobe on over the shirt, one shoulder sliding free."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Don't get used to this. It's freezing in here, and you're staring."
+        }
+      ],
+      "next": "s10r-b3",
+      "face": "front, head tilted | mischievous grin, holding up the robe"
+    },
+    "s10r-b3": {
+      "id": "s10r-b3",
+      "act": 2,
+      "scene": 12,
+      "branch": null,
+      "image": "/story/room-404/act2/s10r-b3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She curls up in the armchair by the window, knees to her chest, and pats the armrest."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Ten minutes before we have to be married in public. Sit. Or don't. Your loss."
+        }
+      ],
+      "next": null,
+      "face": "high angle, looking up | teasing bright smile, chin on knees",
+      "choices": [
+        "banter",
+        "sweet",
+        "bold"
+      ]
+    },
+    "s10r-banter-r": {
+      "id": "s10r-banter-r",
+      "act": 2,
+      "scene": 12,
+      "branch": "banter",
+      "image": "/story/room-404/act2/s10r-banter-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Banter",
+          "text": "Armour? Who are you planning to fight, breakfast?",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "You, mostly."
+        }
+      ],
+      "next": "s10r-banter-2",
+      "face": "over the shoulder, looking back | comic suspicious squint"
+    },
+    "s10r-banter-2": {
+      "id": "s10r-banter-2",
+      "act": 2,
+      "scene": 12,
+      "branch": "banter",
+      "image": "/story/room-404/act2/s10r-banter-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She points at you with a sleeve-covered hand."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "And I'm winning. Obviously."
+        }
+      ],
+      "next": "s10b-b1",
+      "face": "3/4 left | triumphant laugh, pointing"
+    },
+    "s10r-sweet-r": {
+      "id": "s10r-sweet-r",
+      "act": 2,
+      "scene": 12,
+      "branch": "sweet",
+      "image": "/story/room-404/act2/s10r-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "Sit on the armrest and gently pull the robe back up over her shoulder.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "softly",
+          "text": "...Thanks. Don't make it a thing."
+        }
+      ],
+      "next": "s10r-sweet-2",
+      "face": "low angle, chin up | soft surprised smile, blush"
+    },
+    "s10r-sweet-2": {
+      "id": "s10r-sweet-2",
+      "act": 2,
+      "scene": 12,
+      "branch": "sweet",
+      "image": "/story/room-404/act2/s10r-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She turns away toward the window, then glances back over her shoulder at you."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "That didn't happen."
+        }
+      ],
+      "next": "s10b-b1",
+      "face": "over the shoulder, looking back | small secret smile, playful"
+    },
+    "s10r-bold-r": {
+      "id": "s10r-bold-r",
+      "act": 2,
+      "scene": 12,
+      "branch": "bold",
+      "image": "/story/room-404/act2/s10r-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "Ten minutes is a lot of time.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "It's really not. Stop looking at me like that."
+        }
+      ],
+      "next": "s10r-bold-2",
+      "face": "3/4 right, chin lowered | slow inviting smile, eyebrow raised"
+    },
+    "s10r-bold-2": {
+      "id": "s10r-bold-2",
+      "act": 2,
+      "scene": 12,
+      "branch": "bold",
+      "image": "/story/room-404/act2/s10r-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She pulls the robe tight and laughs, cheeks pink."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Okay. Time's up. Sink. Now."
+        }
+      ],
+      "next": "s10b-b1",
+      "face": "front, looking up from under her lashes | flustered laugh, cheeks pink"
     },
     "s10b-b1": {
       "id": "s10b-b1",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": null,
       "image": "/story/room-404/act2/s10b-b1.jpg",
       "lines": [
@@ -3870,13 +5091,13 @@
     "s10b-b2": {
       "id": "s10b-b2",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": null,
       "image": "/story/room-404/act2/s10b-b2.jpg",
       "lines": [
         {
           "kind": "narration",
-          "text": "She taps the latch propped with a slipper."
+          "text": "She taps the bathroom latch, which is propped open with a slipper."
         },
         {
           "kind": "dialogue",
@@ -3890,7 +5111,7 @@
     "s10b-b3": {
       "id": "s10b-b3",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": null,
       "image": "/story/room-404/act2/s10b-b3.jpg",
       "lines": [
@@ -3911,7 +5132,7 @@
     "s10b-banter-r": {
       "id": "s10b-banter-r",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": "banter",
       "image": "/story/room-404/act2/s10b-banter-r.jpg",
       "lines": [
@@ -3938,7 +5159,7 @@
     "s10b-banter-2": {
       "id": "s10b-banter-2",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": "banter",
       "image": "/story/room-404/act2/s10b-banter-2.jpg",
       "lines": [
@@ -3949,7 +5170,7 @@
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "That's mine. That's the mint one. You had a whole trip to buy mint."
+          "text": "That's mine. That's the mint one. You could have brought your own toothpaste."
         }
       ],
       "next": "s10b-banter-3",
@@ -3958,7 +5179,7 @@
     "s10b-banter-3": {
       "id": "s10b-banter-3",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": "banter",
       "image": "/story/room-404/act2/s10b-banter-3.jpg",
       "lines": [
@@ -3978,7 +5199,7 @@
     "s10b-sweet-r": {
       "id": "s10b-sweet-r",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": "sweet",
       "image": "/story/room-404/act2/s10b-sweet-r.jpg",
       "lines": [
@@ -4000,7 +5221,7 @@
     "s10b-sweet-2": {
       "id": "s10b-sweet-2",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": "sweet",
       "image": "/story/room-404/act2/s10b-sweet-2.jpg",
       "lines": [
@@ -4015,7 +5236,7 @@
     "s10b-sweet-3": {
       "id": "s10b-sweet-3",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": "sweet",
       "image": "/story/room-404/act2/s10b-sweet-3.jpg",
       "lines": [
@@ -4035,7 +5256,7 @@
     "s10b-bold-r": {
       "id": "s10b-bold-r",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": "bold",
       "image": "/story/room-404/act2/s10b-bold-r.jpg",
       "lines": [
@@ -4062,7 +5283,7 @@
     "s10b-bold-2": {
       "id": "s10b-bold-2",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": "bold",
       "image": "/story/room-404/act2/s10b-bold-2.jpg",
       "lines": [
@@ -4077,7 +5298,7 @@
     "s10b-bold-3": {
       "id": "s10b-bold-3",
       "act": 2,
-      "scene": 11,
+      "scene": 13,
       "branch": "bold",
       "image": "/story/room-404/act2/s10b-bold-3.jpg",
       "lines": [
@@ -4097,7 +5318,7 @@
     "s11-b1": {
       "id": "s11-b1",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": null,
       "image": "/story/room-404/act2/s11-b1.jpg",
       "lines": [
@@ -4117,7 +5338,7 @@
     "s11-b2": {
       "id": "s11-b2",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": null,
       "image": "/story/room-404/act2/s11-b2.jpg",
       "lines": [
@@ -4137,7 +5358,7 @@
     "s11-b3": {
       "id": "s11-b3",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": null,
       "image": "/story/room-404/act2/s11-b3.jpg",
       "lines": [
@@ -4158,7 +5379,7 @@
     "s11-b4": {
       "id": "s11-b4",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": null,
       "image": "/story/room-404/act2/s11-b4.jpg",
       "lines": [
@@ -4186,7 +5407,7 @@
     "s11-ally-r": {
       "id": "s11-ally-r",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "ally",
       "image": "/story/room-404/act2/s11-ally-r.jpg",
       "lines": [
@@ -4209,7 +5430,7 @@
     "s11-ally-2": {
       "id": "s11-ally-2",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "ally",
       "image": "/story/room-404/act2/s11-ally-2.jpg",
       "lines": [
@@ -4229,7 +5450,7 @@
     "s11-ally-3": {
       "id": "s11-ally-3",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "ally",
       "image": "/story/room-404/act2/s11-ally-3.jpg",
       "lines": [
@@ -4254,7 +5475,7 @@
     "s11-cocky-r": {
       "id": "s11-cocky-r",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "cocky",
       "image": "/story/room-404/act2/s11-cocky-r.jpg",
       "lines": [
@@ -4276,7 +5497,7 @@
     "s11-cocky-2": {
       "id": "s11-cocky-2",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "cocky",
       "image": "/story/room-404/act2/s11-cocky-2.jpg",
       "lines": [
@@ -4293,7 +5514,7 @@
     "s11-cocky-3": {
       "id": "s11-cocky-3",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "cocky",
       "image": "/story/room-404/act2/s11-cocky-3.jpg",
       "lines": [
@@ -4322,7 +5543,7 @@
     "s11-pathA-r": {
       "id": "s11-pathA-r",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "pathA",
       "image": "/story/room-404/act2/s11-pathA-r.jpg",
       "lines": [
@@ -4345,14 +5566,14 @@
     "s11-pathA-2": {
       "id": "s11-pathA-2",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "pathA",
       "image": "/story/room-404/act2/s11-pathA-2.jpg",
       "lines": [
         {
           "kind": "dialogue",
           "speaker": "Hana",
-          "text": "Fine. Rooftop. But I'm bringing the recorder, so if you say anything embarrassing, it's on tape."
+          "text": "Rooftop it is. But I'm bringing the recorder, so if you say anything embarrassing, it's on tape."
         }
       ],
       "next": "s11-pathA-3",
@@ -4361,7 +5582,7 @@
     "s11-pathA-3": {
       "id": "s11-pathA-3",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "pathA",
       "image": "/story/room-404/act2/s11-pathA-3.jpg",
       "lines": [
@@ -4379,14 +5600,14 @@
           "text": "End of Act 2. Path A: the rooftop."
         }
       ],
-      "next": null,
+      "next": "s13a-b1",
       "face": "low angle, looking up | excited grin, standing up",
       "actEnd": 2
     },
     "s11-pathB-r": {
       "id": "s11-pathB-r",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "pathB",
       "image": "/story/room-404/act2/s11-pathB-r.jpg",
       "lines": [
@@ -4409,7 +5630,7 @@
     "s11-pathB-2": {
       "id": "s11-pathB-2",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "pathB",
       "image": "/story/room-404/act2/s11-pathB-2.jpg",
       "lines": [
@@ -4429,7 +5650,7 @@
     "s11-pathB-3": {
       "id": "s11-pathB-3",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "pathB",
       "image": "/story/room-404/act2/s11-pathB-3.jpg",
       "lines": [
@@ -4443,14 +5664,14 @@
           "text": "End of Act 2. Path B: the library fireside."
         }
       ],
-      "next": null,
+      "next": "s13b-b1",
       "face": "3/4 left, head tilted | warm smile, wrapping hands around cup",
       "actEnd": 2
     },
     "s11-pathC-r": {
       "id": "s11-pathC-r",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "pathC",
       "image": "/story/room-404/act2/s11-pathC-r.jpg",
       "lines": [
@@ -4482,7 +5703,7 @@
     "s11-pathC-2": {
       "id": "s11-pathC-2",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "pathC",
       "image": "/story/room-404/act2/s11-pathC-2.jpg",
       "lines": [
@@ -4498,7 +5719,7 @@
     "s11-pathC-3": {
       "id": "s11-pathC-3",
       "act": 2,
-      "scene": 12,
+      "scene": 14,
       "branch": "pathC",
       "image": "/story/room-404/act2/s11-pathC-3.jpg",
       "lines": [
@@ -4512,9 +5733,2692 @@
           "text": "End of Act 2. Path C: Theo's games room and the bar."
         }
       ],
-      "next": null,
+      "next": "s13c-b1",
       "face": "low angle, chin lifted | competitive grin",
       "actEnd": 2
+    },
+    "s13a-b1": {
+      "id": "s13a-b1",
+      "act": 3,
+      "scene": 15,
+      "branch": null,
+      "image": "/story/room-404/act3/s13a-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Saturday, 2 PM. Breakfast is over, and the two of you are playing a married couple for one more day."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "pulling on her coat",
+          "text": "Forty metres through the snow toward the glass stairwell up to the rooftop pool, and one pair of gloves. This is either romantic or a survival test."
+        }
+      ],
+      "next": "s13a-b2",
+      "video": {
+        "slot": "V13",
+        "src": "/story/room-404/video/act3-snow-walk-hana-480p.mp4"
+      },
+      "face": "profile left, looking out at the snow | calm curious half-smile, breath fogging"
+    },
+    "s13a-b2": {
+      "id": "s13a-b2",
+      "act": 3,
+      "scene": 15,
+      "branch": null,
+      "image": "/story/room-404/act3/s13a-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "The wind picks up. She holds the gloves out between you, waiting to see what you'll do."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Go on. Married people share. Apparently."
+        }
+      ],
+      "next": "s13a-b3",
+      "face": "see existing | see existing"
+    },
+    "s13a-b3": {
+      "id": "s13a-b3",
+      "act": 3,
+      "scene": 15,
+      "branch": null,
+      "image": "/story/room-404/act3/s13a-b3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "A gust throws snow off the roof and straight down her collar."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "yelping",
+          "text": "Okay! The mountain has opinions about us."
+        }
+      ],
+      "next": null,
+      "face": "low angle, chin up | shivering laugh, nose scrunched",
+      "choices": [
+        "banter",
+        "sweet",
+        "bold"
+      ]
+    },
+    "s13a-banter-r": {
+      "id": "s13a-banter-r",
+      "act": 3,
+      "scene": 15,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s13a-banter-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Banter",
+          "text": "Race her to the door.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Hey! No warning? That's cheating!"
+        }
+      ],
+      "next": "s13a-banter-2",
+      "face": "see existing | see existing"
+    },
+    "s13a-banter-2": {
+      "id": "s13a-banter-2",
+      "act": 3,
+      "scene": 15,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s13a-banter-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She takes off down the walkway, scarf flying, laughing and shouting."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Last one there explains the marriage to Odile!"
+        }
+      ],
+      "next": "s13a-banter-3",
+      "face": "profile left, mid-run | determined competitive shout"
+    },
+    "s13a-banter-3": {
+      "id": "s13a-banter-3",
+      "act": 3,
+      "scene": 15,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s13a-banter-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She gets there first and leans on the door, pretending she wasn't racing."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Oh, were we racing? I was just walking fast. For warmth."
+        }
+      ],
+      "next": "s14a-b1",
+      "face": "3/4 right, leaning on the door | smug victorious grin, flushed cheeks"
+    },
+    "s13a-sweet-r": {
+      "id": "s13a-sweet-r",
+      "act": 3,
+      "scene": 15,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s13a-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "Give her both gloves and take her cold hand instead.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She looks at the gloves, then at your bare hand, and lets you take hers."
+        }
+      ],
+      "next": "s13a-sweet-2",
+      "face": "see existing | see existing"
+    },
+    "s13a-sweet-2": {
+      "id": "s13a-sweet-2",
+      "act": 3,
+      "scene": 15,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s13a-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "For forty metres, neither of you says anything. Her fingers slowly curl around yours."
+        }
+      ],
+      "next": "s13a-sweet-3",
+      "face": "profile left, eyes closed, face turned to the mountains | blissful dreamy smile, rosy cheeks"
+    },
+    "s13a-sweet-3": {
+      "id": "s13a-sweet-3",
+      "act": 3,
+      "scene": 15,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s13a-sweet-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "quietly",
+          "text": "Your hand is freezing. You know that, right?"
+        },
+        {
+          "kind": "narration",
+          "text": "She doesn't let go."
+        }
+      ],
+      "next": "s14a-b1",
+      "face": "front, chin lowered | shy warm smile, eyes glancing up"
+    },
+    "s13a-bold-r": {
+      "id": "s13a-bold-r",
+      "act": 3,
+      "scene": 15,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s13a-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "Pull her into the sheltered doorway, out of the wind and close.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "The wind is that way."
+        },
+        {
+          "kind": "narration",
+          "text": "She doesn't move away."
+        }
+      ],
+      "next": "s13a-bold-2",
+      "face": "see existing | see existing"
+    },
+    "s13a-bold-2": {
+      "id": "s13a-bold-2",
+      "act": 3,
+      "scene": 15,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s13a-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "In the doorway, out of the wind, you're suddenly very close. Snow falls past the opening behind her."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "If you're going to keep me warm, do it properly. Theo is watching."
+        }
+      ],
+      "next": "s13a-bold-3",
+      "face": "3/4 left, close, chin tilted up | breathless teasing smile, lips parted"
+    },
+    "s13a-bold-3": {
+      "id": "s13a-bold-3",
+      "act": 3,
+      "scene": 15,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s13a-bold-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She straightens your scarf slowly, taking her time."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "There. Now we look married. Let's go."
+        }
+      ],
+      "next": "s14a-b1",
+      "face": "low angle, chin lifted, looking down | smug satisfied grin"
+    },
+    "s13b-b1": {
+      "id": "s13b-b1",
+      "act": 3,
+      "scene": 16,
+      "branch": null,
+      "image": "/story/room-404/act3/s13b-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Saturday, 2 PM. Breakfast is over, and the two of you are playing a married couple for one more day."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "pulling on her coat",
+          "text": "Forty metres through the snow along the book-lined corridor toward the library, and one pair of gloves. This is either romantic or a survival test."
+        }
+      ],
+      "next": "s13b-b2",
+      "video": {
+        "slot": "V13",
+        "src": "/story/room-404/video/act3-snow-walk-hana-480p.mp4"
+      },
+      "face": "profile left, looking out at the snow | calm curious half-smile, breath fogging"
+    },
+    "s13b-b2": {
+      "id": "s13b-b2",
+      "act": 3,
+      "scene": 16,
+      "branch": null,
+      "image": "/story/room-404/act3/s13b-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "The wind picks up. She holds the gloves out between you, waiting to see what you'll do."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Go on. Married people share. Apparently."
+        }
+      ],
+      "next": "s13b-b3",
+      "face": "see existing | see existing"
+    },
+    "s13b-b3": {
+      "id": "s13b-b3",
+      "act": 3,
+      "scene": 16,
+      "branch": null,
+      "image": "/story/room-404/act3/s13b-b3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "A gust throws snow off the roof and straight down her collar."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "yelping",
+          "text": "Okay! The mountain has opinions about us."
+        }
+      ],
+      "next": null,
+      "face": "low angle, chin up | shivering laugh, nose scrunched",
+      "choices": [
+        "banter",
+        "sweet",
+        "bold"
+      ]
+    },
+    "s13b-banter-r": {
+      "id": "s13b-banter-r",
+      "act": 3,
+      "scene": 16,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s13b-banter-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Banter",
+          "text": "Race her to the door.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Hey! No warning? That's cheating!"
+        }
+      ],
+      "next": "s13b-banter-2",
+      "face": "see existing | see existing"
+    },
+    "s13b-banter-2": {
+      "id": "s13b-banter-2",
+      "act": 3,
+      "scene": 16,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s13b-banter-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She takes off down the walkway, scarf flying, laughing and shouting."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Last one there explains the marriage to Odile!"
+        }
+      ],
+      "next": "s13b-banter-3",
+      "face": "profile left, mid-run | determined competitive shout"
+    },
+    "s13b-banter-3": {
+      "id": "s13b-banter-3",
+      "act": 3,
+      "scene": 16,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s13b-banter-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She gets there first and leans on the door, pretending she wasn't racing."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Oh, were we racing? I was just walking fast. For warmth."
+        }
+      ],
+      "next": "s14b-b1",
+      "face": "3/4 right, leaning on the door | smug victorious grin, flushed cheeks"
+    },
+    "s13b-sweet-r": {
+      "id": "s13b-sweet-r",
+      "act": 3,
+      "scene": 16,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s13b-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "Give her both gloves and take her cold hand instead.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She looks at the gloves, then at your bare hand, and lets you take hers."
+        }
+      ],
+      "next": "s13b-sweet-2",
+      "face": "see existing | see existing"
+    },
+    "s13b-sweet-2": {
+      "id": "s13b-sweet-2",
+      "act": 3,
+      "scene": 16,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s13b-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "For forty metres, neither of you says anything. Her fingers slowly curl around yours."
+        }
+      ],
+      "next": "s13b-sweet-3",
+      "face": "profile left, eyes closed, face turned to the mountains | blissful dreamy smile, rosy cheeks"
+    },
+    "s13b-sweet-3": {
+      "id": "s13b-sweet-3",
+      "act": 3,
+      "scene": 16,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s13b-sweet-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "quietly",
+          "text": "Your hand is freezing. You know that, right?"
+        },
+        {
+          "kind": "narration",
+          "text": "She doesn't let go."
+        }
+      ],
+      "next": "s14b-b1",
+      "face": "front, chin lowered | shy warm smile, eyes glancing up"
+    },
+    "s13b-bold-r": {
+      "id": "s13b-bold-r",
+      "act": 3,
+      "scene": 16,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s13b-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "Pull her into the sheltered doorway, out of the wind and close.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "The wind is that way."
+        },
+        {
+          "kind": "narration",
+          "text": "She doesn't move away."
+        }
+      ],
+      "next": "s13b-bold-2",
+      "face": "see existing | see existing"
+    },
+    "s13b-bold-2": {
+      "id": "s13b-bold-2",
+      "act": 3,
+      "scene": 16,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s13b-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "In the doorway, out of the wind, you're suddenly very close. Snow falls past the opening behind her."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "If you're going to keep me warm, do it properly. Theo is watching."
+        }
+      ],
+      "next": "s13b-bold-3",
+      "face": "3/4 left, close, chin tilted up | breathless teasing smile, lips parted"
+    },
+    "s13b-bold-3": {
+      "id": "s13b-bold-3",
+      "act": 3,
+      "scene": 16,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s13b-bold-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She straightens your scarf slowly, taking her time."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "There. Now we look married. Let's go."
+        }
+      ],
+      "next": "s14b-b1",
+      "face": "low angle, chin lifted, looking down | smug satisfied grin"
+    },
+    "s13c-b1": {
+      "id": "s13c-b1",
+      "act": 3,
+      "scene": 17,
+      "branch": null,
+      "image": "/story/room-404/act3/s13c-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Saturday, 2 PM. Breakfast is over, and the two of you are playing a married couple for one more day."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "pulling on her coat",
+          "text": "Forty metres through the snow past the fireplace lounge toward the games room, and one pair of gloves. This is either romantic or a survival test."
+        }
+      ],
+      "next": "s13c-b2",
+      "video": {
+        "slot": "V13",
+        "src": "/story/room-404/video/act3-snow-walk-hana-480p.mp4"
+      },
+      "face": "profile left, looking out at the snow | calm curious half-smile, breath fogging"
+    },
+    "s13c-b2": {
+      "id": "s13c-b2",
+      "act": 3,
+      "scene": 17,
+      "branch": null,
+      "image": "/story/room-404/act3/s13c-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "The wind picks up. She holds the gloves out between you, waiting to see what you'll do."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Go on. Married people share. Apparently."
+        }
+      ],
+      "next": "s13c-b3",
+      "face": "see existing | see existing"
+    },
+    "s13c-b3": {
+      "id": "s13c-b3",
+      "act": 3,
+      "scene": 17,
+      "branch": null,
+      "image": "/story/room-404/act3/s13c-b3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "A gust throws snow off the roof and straight down her collar."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "yelping",
+          "text": "Okay! The mountain has opinions about us."
+        }
+      ],
+      "next": null,
+      "face": "low angle, chin up | shivering laugh, nose scrunched",
+      "choices": [
+        "banter",
+        "sweet",
+        "bold"
+      ]
+    },
+    "s13c-banter-r": {
+      "id": "s13c-banter-r",
+      "act": 3,
+      "scene": 17,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s13c-banter-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Banter",
+          "text": "Race her to the door.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Hey! No warning? That's cheating!"
+        }
+      ],
+      "next": "s13c-banter-2",
+      "face": "see existing | see existing"
+    },
+    "s13c-banter-2": {
+      "id": "s13c-banter-2",
+      "act": 3,
+      "scene": 17,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s13c-banter-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She takes off down the walkway, scarf flying, laughing and shouting."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Last one there explains the marriage to Odile!"
+        }
+      ],
+      "next": "s13c-banter-3",
+      "face": "profile left, mid-run | determined competitive shout"
+    },
+    "s13c-banter-3": {
+      "id": "s13c-banter-3",
+      "act": 3,
+      "scene": 17,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s13c-banter-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She gets there first and leans on the door, pretending she wasn't racing."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Oh, were we racing? I was just walking fast. For warmth."
+        }
+      ],
+      "next": "s14c-b1",
+      "face": "3/4 right, leaning on the door | smug victorious grin, flushed cheeks"
+    },
+    "s13c-sweet-r": {
+      "id": "s13c-sweet-r",
+      "act": 3,
+      "scene": 17,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s13c-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "Give her both gloves and take her cold hand instead.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She looks at the gloves, then at your bare hand, and lets you take hers."
+        }
+      ],
+      "next": "s13c-sweet-2",
+      "face": "see existing | see existing"
+    },
+    "s13c-sweet-2": {
+      "id": "s13c-sweet-2",
+      "act": 3,
+      "scene": 17,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s13c-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "For forty metres, neither of you says anything. Her fingers slowly curl around yours."
+        }
+      ],
+      "next": "s13c-sweet-3",
+      "face": "profile left, eyes closed, face turned to the mountains | blissful dreamy smile, rosy cheeks"
+    },
+    "s13c-sweet-3": {
+      "id": "s13c-sweet-3",
+      "act": 3,
+      "scene": 17,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s13c-sweet-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "quietly",
+          "text": "Your hand is freezing. You know that, right?"
+        },
+        {
+          "kind": "narration",
+          "text": "She doesn't let go."
+        }
+      ],
+      "next": "s14c-b1",
+      "face": "front, chin lowered | shy warm smile, eyes glancing up"
+    },
+    "s13c-bold-r": {
+      "id": "s13c-bold-r",
+      "act": 3,
+      "scene": 17,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s13c-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "Pull her into the sheltered doorway, out of the wind and close.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "The wind is that way."
+        },
+        {
+          "kind": "narration",
+          "text": "She doesn't move away."
+        }
+      ],
+      "next": "s13c-bold-2",
+      "face": "see existing | see existing"
+    },
+    "s13c-bold-2": {
+      "id": "s13c-bold-2",
+      "act": 3,
+      "scene": 17,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s13c-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "In the doorway, out of the wind, you're suddenly very close. Snow falls past the opening behind her."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "If you're going to keep me warm, do it properly. Theo is watching."
+        }
+      ],
+      "next": "s13c-bold-3",
+      "face": "3/4 left, close, chin tilted up | breathless teasing smile, lips parted"
+    },
+    "s13c-bold-3": {
+      "id": "s13c-bold-3",
+      "act": 3,
+      "scene": 17,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s13c-bold-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She straightens your scarf slowly, taking her time."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "There. Now we look married. Let's go."
+        }
+      ],
+      "next": "s14c-b1",
+      "face": "low angle, chin lifted, looking down | smug satisfied grin"
+    },
+    "s14a-b1": {
+      "id": "s14a-b1",
+      "act": 3,
+      "scene": 18,
+      "branch": null,
+      "image": "/story/room-404/act3/s14a-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "The rooftop. Snow falls into the steam of the heated pool, and the mountains have disappeared into white."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Oh, wow. Okay, you were right. This is a show."
+        }
+      ],
+      "next": "s14a-b2",
+      "face": "over the shoulder, looking back | delighted gasp, eyes wide"
+    },
+    "s14a-b2": {
+      "id": "s14a-b2",
+      "act": 3,
+      "scene": 18,
+      "branch": null,
+      "image": "/story/room-404/act3/s14a-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She sits on the pool edge and dips her bare feet into the warm water, dress still on."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Come on. If I'm freezing my legs off for the honeymoon package, you're joining me."
+        }
+      ],
+      "next": "s14a-b3",
+      "face": "see existing | see existing"
+    },
+    "s14a-b3": {
+      "id": "s14a-b3",
+      "act": 3,
+      "scene": 18,
+      "branch": null,
+      "image": "/story/room-404/act3/s14a-b3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Steam curls around her shoulders. A snowflake lands on her lip and melts."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Hot water, cold snow. I could stay here until the flights come back."
+        }
+      ],
+      "next": null,
+      "face": "low angle, chin up | dreamy blissful smile, eyes half closed",
+      "choices": [
+        "banter",
+        "sweet",
+        "bold"
+      ]
+    },
+    "s14a-banter-r": {
+      "id": "s14a-banter-r",
+      "act": 3,
+      "scene": 18,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s14a-banter-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Banter",
+          "text": "Listen. The snow is actually quiet.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Huh. That's the best room tone I've heard in months."
+        }
+      ],
+      "next": "s14a-banter-2",
+      "face": "see existing | see existing"
+    },
+    "s14a-banter-2": {
+      "id": "s14a-banter-2",
+      "act": 3,
+      "scene": 18,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s14a-banter-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She closes her eyes and tilts her head, recording the silence with her ears."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Snow sounds like nothing, and nothing sounds amazing."
+        }
+      ],
+      "next": "s14a-banter-3",
+      "face": "profile right, eyes closed, listening | peaceful listening smile"
+    },
+    "s14a-banter-3": {
+      "id": "s14a-banter-3",
+      "act": 3,
+      "scene": 18,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s14a-banter-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Don't ruin it. If you say something dumb right now, I'm pushing you in."
+        }
+      ],
+      "next": "s15-b1",
+      "face": "front, head tilted | playful grin, pointing"
+    },
+    "s14a-sweet-r": {
+      "id": "s14a-sweet-r",
+      "act": 3,
+      "scene": 18,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s14a-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "I wasn't going to make a joke. I was going to say I'm glad you ended up sitting next to me at that bar.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She looks at the water for five whole seconds."
+        }
+      ],
+      "next": "s14a-sweet-2",
+      "face": "see existing | see existing"
+    },
+    "s14a-sweet-2": {
+      "id": "s14a-sweet-2",
+      "act": 3,
+      "scene": 18,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s14a-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "softly",
+          "text": "Okay. That was a good one."
+        }
+      ],
+      "next": "s14a-sweet-3",
+      "face": "high angle, looking down at the water | shy smile, blush"
+    },
+    "s14a-sweet-3": {
+      "id": "s14a-sweet-3",
+      "act": 3,
+      "scene": 18,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s14a-sweet-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She slides a little closer along the pool edge until your shoulders touch."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "For warmth. Obviously."
+        }
+      ],
+      "next": "s15-b1",
+      "face": "3/4 left, leaning closer | warm tender smile"
+    },
+    "s14a-bold-r": {
+      "id": "s14a-bold-r",
+      "act": 3,
+      "scene": 18,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s14a-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "Your feet in the water, steam on your shoulders. Yeah, I'm thinking about it.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She leans back on both hands."
+        }
+      ],
+      "next": "s14a-bold-2",
+      "face": "see existing | see existing"
+    },
+    "s14a-bold-2": {
+      "id": "s14a-bold-2",
+      "act": 3,
+      "scene": 18,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s14a-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Then think slowly."
+        }
+      ],
+      "next": "s14a-bold-3",
+      "face": "3/4 right, chin lowered | slow daring smile, eyebrow raised"
+    },
+    "s14a-bold-3": {
+      "id": "s14a-bold-3",
+      "act": 3,
+      "scene": 18,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s14a-bold-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She kicks a splash of warm water at you and laughs."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Cool off. The bell hasn't rung yet."
+        }
+      ],
+      "next": "s15-b1",
+      "face": "profile left, kicking water | laughing splash, eyes bright"
+    },
+    "s14b-b1": {
+      "id": "s14b-b1",
+      "act": 3,
+      "scene": 19,
+      "branch": null,
+      "image": "/story/room-404/act3/s14b-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "The library. A fire, two leather armchairs, and a chessboard nobody plays."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "pulling a book off the shelf",
+          "text": "Quiet. Okay. I can do quiet. Probably."
+        }
+      ],
+      "next": "s14b-b2",
+      "face": "front, holding a book | curious bright smile"
+    },
+    "s14b-b2": {
+      "id": "s14b-b2",
+      "act": 3,
+      "scene": 19,
+      "branch": null,
+      "image": "/story/room-404/act3/s14b-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She drops into an armchair and tucks her legs under her."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "New game. I read you book titles, and you guess which ones I'm making up."
+        }
+      ],
+      "next": "s14b-b3",
+      "face": "see existing | see existing"
+    },
+    "s14b-b3": {
+      "id": "s14b-b3",
+      "act": 3,
+      "scene": 19,
+      "branch": null,
+      "image": "/story/room-404/act3/s14b-b3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "First one: 'The Very Quiet Avalanche'. Real or fake?"
+        }
+      ],
+      "next": null,
+      "face": "3/4 right, leaning forward | mischievous secretive smile",
+      "choices": [
+        "banter",
+        "sweet",
+        "bold"
+      ]
+    },
+    "s14b-banter-r": {
+      "id": "s14b-banter-r",
+      "act": 3,
+      "scene": 19,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s14b-banter-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Banter",
+          "text": "Play a terrible chess opening on purpose.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "That's not an opening. That's a cry for help."
+        }
+      ],
+      "next": "s14b-banter-2",
+      "face": "see existing | see existing"
+    },
+    "s14b-banter-2": {
+      "id": "s14b-banter-2",
+      "act": 3,
+      "scene": 19,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s14b-banter-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She studies the board as if it personally offended her."
+        }
+      ],
+      "next": "s14b-banter-3",
+      "face": "high angle, looking down at the board | mock-horrified grimace"
+    },
+    "s14b-banter-3": {
+      "id": "s14b-banter-3",
+      "act": 3,
+      "scene": 19,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s14b-banter-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Three moves later, she takes your queen."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "And that's why nobody plays this chessboard. It has standards."
+        }
+      ],
+      "next": "s15-b1",
+      "face": "low angle, chin up | triumphant laugh"
+    },
+    "s14b-sweet-r": {
+      "id": "s14b-sweet-r",
+      "act": 3,
+      "scene": 19,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s14b-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "Ask what she records when nobody's listening.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She goes quiet and watches the fire."
+        }
+      ],
+      "next": "s14b-sweet-2",
+      "face": "see existing | see existing"
+    },
+    "s14b-sweet-2": {
+      "id": "s14b-sweet-2",
+      "act": 3,
+      "scene": 19,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s14b-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Rain on my mom's greenhouse roof. I recorded it when I was sixteen. I still play it when I can't sleep."
+        }
+      ],
+      "next": "s14b-sweet-3",
+      "face": "profile left, looking at the fire | thoughtful soft expression"
+    },
+    "s14b-sweet-3": {
+      "id": "s14b-sweet-3",
+      "act": 3,
+      "scene": 19,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s14b-sweet-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "I've never told anyone that. Don't make it weird."
+        },
+        {
+          "kind": "narration",
+          "text": "She smiles, a little embarrassed, and doesn't look away."
+        }
+      ],
+      "next": "s15-b1",
+      "face": "over the shoulder, looking back | shy trusting smile"
+    },
+    "s14b-bold-r": {
+      "id": "s14b-bold-r",
+      "act": 3,
+      "scene": 19,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s14b-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "Move your chair until the armrests touch.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She doesn't move hers away."
+        }
+      ],
+      "next": "s14b-bold-2",
+      "face": "see existing | see existing"
+    },
+    "s14b-bold-2": {
+      "id": "s14b-bold-2",
+      "act": 3,
+      "scene": 19,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s14b-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "low",
+          "text": "Smooth. Very subtle. The fire saw everything."
+        }
+      ],
+      "next": "s14b-bold-3",
+      "face": "3/4 left, close | slow amused smile, eyes lowered"
+    },
+    "s14b-bold-3": {
+      "id": "s14b-bold-3",
+      "act": 3,
+      "scene": 19,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s14b-bold-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She rests her arm on yours and goes back to her book as if nothing happened."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Next title. Guess."
+        }
+      ],
+      "next": "s15-b1",
+      "face": "front, chin on hand | teasing smirk"
+    },
+    "s14c-b1": {
+      "id": "s14c-b1",
+      "act": 3,
+      "scene": 20,
+      "branch": null,
+      "image": "/story/room-404/act3/s14c-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "The games room. Theo is already at the billiard table, chalking a cue."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Theo",
+          "text": "The happy couple. Come on, play a round with me."
+        }
+      ],
+      "next": "s14c-b2",
+      "face": "see existing | see existing"
+    },
+    "s14c-b2": {
+      "id": "s14c-b2",
+      "act": 3,
+      "scene": 20,
+      "branch": null,
+      "image": "/story/room-404/act3/s14c-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Hana leans close to you and whispers."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "He's fishing. Smile like you're in love and let me do the talking."
+        }
+      ],
+      "next": "s14c-b3",
+      "face": "3/4 left | wary polite smile, eyes narrowed"
+    },
+    "s14c-b3": {
+      "id": "s14c-b3",
+      "act": 3,
+      "scene": 20,
+      "branch": null,
+      "image": "/story/room-404/act3/s14c-b3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Theo",
+          "text": "So, where did you two meet? And what's her coffee order? Easy questions, right?"
+        },
+        {
+          "kind": "narration",
+          "text": "Hana looks at you."
+        }
+      ],
+      "next": null,
+      "face": "front, arms crossed | challenging raised eyebrow",
+      "choices": [
+        "banter",
+        "sweet",
+        "bold"
+      ]
+    },
+    "s14c-banter-r": {
+      "id": "s14c-banter-r",
+      "act": 3,
+      "scene": 20,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s14c-banter-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Banter",
+          "text": "Answer calmly, then turn his questions back on him.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Theo",
+          "direction": "smiling thinly",
+          "text": "Well played."
+        }
+      ],
+      "next": "s14c-banter-2",
+      "face": "see existing | see existing"
+    },
+    "s14c-banter-2": {
+      "id": "s14c-banter-2",
+      "act": 3,
+      "scene": 20,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s14c-banter-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "You ask Theo who broke his heart. He misses his shot."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "murmuring",
+          "text": "Oh, that was mean. I loved it."
+        }
+      ],
+      "next": "s14c-banter-3",
+      "face": "profile right | impressed sideways smile"
+    },
+    "s14c-banter-3": {
+      "id": "s14c-banter-3",
+      "act": 3,
+      "scene": 20,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s14c-banter-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "My husband is very good at changing the subject. It's one of his best qualities."
+        }
+      ],
+      "next": "s15-b1",
+      "face": "low angle, chin up | proud grin"
+    },
+    "s14c-sweet-r": {
+      "id": "s14c-sweet-r",
+      "act": 3,
+      "scene": 20,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s14c-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "Let Hana answer, and back her up without missing a beat.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "You finish each other's sentences. Correctly, for once."
+        }
+      ],
+      "next": "s14c-sweet-2",
+      "face": "see existing | see existing"
+    },
+    "s14c-sweet-2": {
+      "id": "s14c-sweet-2",
+      "act": 3,
+      "scene": 20,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s14c-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "We met at a terrible airport bar. He stole my seat, I stole his pretzel."
+        },
+        {
+          "kind": "narration",
+          "text": "You add the ending before she gets there. She looks at you, surprised."
+        }
+      ],
+      "next": "s14c-sweet-3",
+      "face": "over the shoulder, looking back | delighted surprised smile"
+    },
+    "s14c-sweet-3": {
+      "id": "s14c-sweet-3",
+      "act": 3,
+      "scene": 20,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s14c-sweet-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She squeezes your hand under the table edge."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "See, Theo? That's how you know it's real."
+        }
+      ],
+      "next": "s15-b1",
+      "face": "high angle, looking up | warm fond smile"
+    },
+    "s14c-bold-r": {
+      "id": "s14c-bold-r",
+      "act": 3,
+      "scene": 20,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s14c-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "Square up to Theo: \"Ask her yourself. Or don't.\"",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Theo",
+          "direction": "raising his glass",
+          "text": "Oh, I will. At the bar."
+        }
+      ],
+      "next": "s14c-bold-2",
+      "face": "see existing | see existing"
+    },
+    "s14c-bold-2": {
+      "id": "s14c-bold-2",
+      "act": 3,
+      "scene": 20,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s14c-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Hana puts a hand on your arm."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "quietly",
+          "text": "Easy. Married people don't fight over questions."
+        }
+      ],
+      "next": "s14c-bold-3",
+      "face": "3/4 right | tense warning look, lips pressed"
+    },
+    "s14c-bold-3": {
+      "id": "s14c-bold-3",
+      "act": 3,
+      "scene": 20,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s14c-bold-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Theo racks his cue, smiling."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "through a smile",
+          "text": "Later, we're talking about that."
+        }
+      ],
+      "next": "s15-b1",
+      "face": "front, head tilted | forced sweet smile, eyes sharp"
+    },
+    "s15-b1": {
+      "id": "s15-b1",
+      "act": 3,
+      "scene": 21,
+      "branch": null,
+      "image": "/story/room-404/act3/s15-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "9:45 PM. Somewhere below, the hotel bar bell rings. Every path leads here."
+        }
+      ],
+      "next": "s15-b2",
+      "face": "see existing | see existing"
+    },
+    "s15-b2": {
+      "id": "s15-b2",
+      "act": 3,
+      "scene": 21,
+      "branch": null,
+      "image": "/story/room-404/act3/s15-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "10:15 PM. The hotel bar. Theo raises his voice so the whole room can hear."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Theo",
+          "text": "I'd love to buy the single lady a drink. Hana's been single since last spring, hasn't she?"
+        }
+      ],
+      "next": "s15-b3",
+      "face": "see existing | see existing"
+    },
+    "s15-b3": {
+      "id": "s15-b3",
+      "act": 3,
+      "scene": 21,
+      "branch": null,
+      "image": "/story/room-404/act3/s15-b3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Ruben sets a brass bell on the counter. Whoever speaks first loses."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "through her smile, quietly",
+          "text": "Tell me you have a plan."
+        }
+      ],
+      "next": null,
+      "face": "3/4 left, frozen smile | tense fake smile, eyes wide",
+      "choices": [
+        "banter",
+        "sweet",
+        "bold",
+        "cocky"
+      ]
+    },
+    "s15-banter-r": {
+      "id": "s15-banter-r",
+      "act": 3,
+      "scene": 21,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s15-banter-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Banter",
+          "text": "She's with me. Next round's on me too, Theo. Good to see you.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "Calm, boring, convincing. Theo frowns. That's a win."
+        }
+      ],
+      "next": "s15-banter-2",
+      "face": "see existing | see existing"
+    },
+    "s15-banter-2": {
+      "id": "s15-banter-2",
+      "act": 3,
+      "scene": 21,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s15-banter-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Hana lets out a breath and takes a sip of her drink."
+        }
+      ],
+      "next": "s15-banter-3",
+      "face": "profile right | relieved exhale, small smile"
+    },
+    "s15-banter-3": {
+      "id": "s15-banter-3",
+      "act": 3,
+      "scene": 21,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s15-banter-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Boring. I liked it. Boring is very convincing."
+        }
+      ],
+      "next": "s16-b1",
+      "face": "low angle, chin up | proud amused smile"
+    },
+    "s15-sweet-r": {
+      "id": "s15-sweet-r",
+      "act": 3,
+      "scene": 21,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s15-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "Tuck her hair back and kiss her cheek: \"She's not single. She's mine to worry about.\"",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She forgets the audience and bites her lip."
+        }
+      ],
+      "next": "s15-sweet-2",
+      "face": "see existing | see existing"
+    },
+    "s15-sweet-2": {
+      "id": "s15-sweet-2",
+      "act": 3,
+      "scene": 21,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s15-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Her hand finds yours on the counter and stays there."
+        }
+      ],
+      "next": "s15-sweet-3",
+      "face": "high angle, looking down | flustered blush, shy smile"
+    },
+    "s15-sweet-3": {
+      "id": "s15-sweet-3",
+      "act": 3,
+      "scene": 21,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s15-sweet-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "quietly",
+          "text": "Mine to worry about. I'm keeping that one."
+        }
+      ],
+      "next": "s16-b1",
+      "face": "over the shoulder, looking back | soft glowing smile"
+    },
+    "s15-bold-r": {
+      "id": "s15-bold-r",
+      "act": 3,
+      "scene": 21,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s15-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "Kiss for the room, or kiss for me?",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She grabs your collar and kisses you. The camera cuts to Ruben, who is definitely not watching."
+        }
+      ],
+      "next": "s15-bold-2",
+      "face": "see existing | see existing"
+    },
+    "s15-bold-2": {
+      "id": "s15-bold-2",
+      "act": 3,
+      "scene": 21,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s15-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She lets go of your collar slowly. The bar has gone completely quiet."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "whispering",
+          "text": "That was for the room. Obviously."
+        }
+      ],
+      "next": "s15-bold-3",
+      "face": "front, close | breathless flushed smile, lips parted"
+    },
+    "s15-bold-3": {
+      "id": "s15-bold-3",
+      "act": 3,
+      "scene": 21,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s15-bold-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Theo looks away first. Hana laughs, dazed."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Okay. Nobody can argue with that."
+        }
+      ],
+      "next": "s16-b1",
+      "face": "3/4 right | dazed happy laugh"
+    },
+    "s15-cocky-r": {
+      "id": "s15-cocky-r",
+      "act": 3,
+      "scene": 21,
+      "branch": "cocky",
+      "image": "/story/room-404/act3/s15-cocky-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Cocky",
+          "text": "Dare Theo to prove it, and overplay the story. The details don't match.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Theo",
+          "direction": "laughing",
+          "text": "Which year did you meet again?"
+        },
+        {
+          "kind": "narration",
+          "text": "The bar goes quiet."
+        }
+      ],
+      "next": "s15-cocky-2",
+      "face": "see existing | see existing"
+    },
+    "s15-cocky-2": {
+      "id": "s15-cocky-2",
+      "act": 3,
+      "scene": 21,
+      "branch": "cocky",
+      "image": "/story/room-404/act3/s15-cocky-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Hana smiles at the room like nothing happened. Her hand is gripping her glass."
+        }
+      ],
+      "next": "s15-cocky-3",
+      "face": "profile left | stiff frozen smile, jaw tight"
+    },
+    "s15-cocky-3": {
+      "id": "s15-cocky-3",
+      "act": 3,
+      "scene": 21,
+      "branch": "cocky",
+      "image": "/story/room-404/act3/s15-cocky-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "quietly",
+          "text": "We had one story. One. We'll talk upstairs."
+        }
+      ],
+      "next": "s16-b1",
+      "face": "high angle, looking up | hurt disappointed look"
+    },
+    "s16-b1": {
+      "id": "s16-b1",
+      "act": 3,
+      "scene": 22,
+      "branch": null,
+      "image": "/story/room-404/act3/s16-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "11 PM. The bar is emptying out. Hana slides off her stool."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Back in a minute. Don't let Ruben adopt you."
+        }
+      ],
+      "next": "s16-b2",
+      "face": "front, yawning | sleepy yawn, eyes squeezed shut"
+    },
+    "s16-b2": {
+      "id": "s16-b2",
+      "act": 3,
+      "scene": 22,
+      "branch": null,
+      "image": "/story/room-404/act3/s16-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Ruben pours two glasses of water and sets them down in perfect symmetry."
+        }
+      ],
+      "next": "s16-b3",
+      "face": "see existing | see existing"
+    },
+    "s16-b3": {
+      "id": "s16-b3",
+      "act": 3,
+      "scene": 22,
+      "branch": null,
+      "image": "/story/room-404/act3/s16-b3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Ruben",
+          "text": "She watched the door the whole time you were gone last night. Every time it opened."
+        }
+      ],
+      "next": "s16-b4",
+      "face": "front | deadpan serious stare"
+    },
+    "s16-b4": {
+      "id": "s16-b4",
+      "act": 3,
+      "scene": 22,
+      "branch": null,
+      "image": "/story/room-404/act3/s16-b4.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Hana comes back and sits down."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "If we didn't have to pretend tonight, what would you have done?"
+        }
+      ],
+      "next": null,
+      "face": "low angle, chin up | curious searching look",
+      "choices": [
+        "ruben",
+        "sweet",
+        "bold"
+      ]
+    },
+    "s16-ruben-r": {
+      "id": "s16-ruben-r",
+      "act": 3,
+      "scene": 22,
+      "branch": "ruben",
+      "image": "/story/room-404/act3/s16-ruben-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Ruben",
+          "text": "Ask him honestly what he thinks.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "He drops the deadpan."
+        }
+      ],
+      "next": "s16-ruben-2",
+      "face": "see existing | see existing"
+    },
+    "s16-ruben-2": {
+      "id": "s16-ruben-2",
+      "act": 3,
+      "scene": 22,
+      "branch": "ruben",
+      "image": "/story/room-404/act3/s16-ruben-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Ruben",
+          "text": "She doesn't want a performance. She wants someone who stays for the boring part. Be boring with her."
+        }
+      ],
+      "next": "s16-ruben-3",
+      "face": "3/4 left | kind knowing half-smile"
+    },
+    "s16-ruben-3": {
+      "id": "s16-ruben-3",
+      "act": 3,
+      "scene": 22,
+      "branch": "ruben",
+      "image": "/story/room-404/act3/s16-ruben-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Hana comes back just as Ruben walks away."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "What did he say? You look like someone told you a secret."
+        }
+      ],
+      "next": "s17-b1",
+      "face": "front, chin on fists, leaning forward | curious nosy grin, narrowed eyes"
+    },
+    "s16-sweet-r": {
+      "id": "s16-sweet-r",
+      "act": 3,
+      "scene": 22,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s16-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "I would have asked you to stay, without the act.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She turns her water glass slowly."
+        }
+      ],
+      "next": "s16-sweet-2",
+      "face": "see existing | see existing"
+    },
+    "s16-sweet-2": {
+      "id": "s16-sweet-2",
+      "act": 3,
+      "scene": 22,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s16-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "softly",
+          "text": "Okay."
+        }
+      ],
+      "next": "s16-sweet-3",
+      "face": "high angle, looking down at glass | quiet touched smile"
+    },
+    "s16-sweet-3": {
+      "id": "s16-sweet-3",
+      "act": 3,
+      "scene": 22,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s16-sweet-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She finishes the water and stands."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Then let's go upstairs. No act."
+        }
+      ],
+      "next": "s17-b1",
+      "face": "3/4 right | gentle smile, eyes warm"
+    },
+    "s16-bold-r": {
+      "id": "s16-bold-r",
+      "act": 3,
+      "scene": 22,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s16-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "I would have walked you upstairs about two hours ago.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Two hours,"
+        },
+        {
+          "kind": "narration",
+          "text": "she repeats."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Ambitious."
+        }
+      ],
+      "next": "s16-bold-2",
+      "face": "see existing | see existing"
+    },
+    "s16-bold-2": {
+      "id": "s16-bold-2",
+      "act": 3,
+      "scene": 22,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s16-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "And what would we have done with those two hours?"
+        }
+      ],
+      "next": "s16-bold-3",
+      "face": "profile right, chin on hand, looking at the window | slow wicked teasing smile"
+    },
+    "s16-bold-3": {
+      "id": "s16-bold-3",
+      "act": 3,
+      "scene": 22,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s16-bold-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She stands and holds out her hand."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Come on, ambitious. Let's see."
+        }
+      ],
+      "next": "s17-b1",
+      "face": "front, head tilted | playful challenging smile"
+    },
+    "s17-b1": {
+      "id": "s17-b1",
+      "act": 3,
+      "scene": 23,
+      "branch": null,
+      "image": "/story/room-404/act3/s17-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "11:45 PM. Back in Room 404, snow melting off your coats. She pulls the dry ivory shirt out of her bag."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Turn around. I'm changing out of these wet clothes, and the bathrobe is mine tonight."
+        }
+      ],
+      "next": "s17-b2",
+      "face": "over the shoulder, looking back | tired relieved smile"
+    },
+    "s17-b2": {
+      "id": "s17-b2",
+      "act": 3,
+      "scene": 23,
+      "branch": null,
+      "image": "/story/room-404/act3/s17-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "When you turn back, she's changed into the ivory shirt, with the hotel bathrobe slipped loosely over it, one shoulder bare."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "It's freezing in here. Don't say anything about the shoulder."
+        }
+      ],
+      "next": "s17-b3",
+      "face": "profile left, tying the belt | content soft smile"
+    },
+    "s17-b3": {
+      "id": "s17-b3",
+      "act": 3,
+      "scene": 23,
+      "branch": null,
+      "image": "/story/room-404/act3/s17-b3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "The radiator gives one last knock."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "And now the radiator has given up too. Great."
+        }
+      ],
+      "next": "s17-b4",
+      "face": "3/4 left, looking down, arms wrapped around herself | playful shiver, pout"
+    },
+    "s17-b4": {
+      "id": "s17-b4",
+      "act": 3,
+      "scene": 23,
+      "branch": null,
+      "image": "/story/room-404/act3/s17-b4.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "Midnight. The power dies mid-sentence. The lamp goes dark, and only snowlight is left."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Of course. Of course it does."
+        }
+      ],
+      "next": "s17-b5",
+      "face": "see existing | see existing"
+    },
+    "s17-b5": {
+      "id": "s17-b5",
+      "act": 3,
+      "scene": 23,
+      "branch": null,
+      "image": "/story/room-404/act3/s17-b5.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "In the blue dark she finds the one spare blanket and holds it up."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "One blanket. The hotel really wants us to bond."
+        }
+      ],
+      "next": null,
+      "face": "low angle, chin up | startled wide eyes, then a laugh",
+      "choices": [
+        "banter",
+        "sweet",
+        "bold",
+        "secret"
+      ]
+    },
+    "s17-banter-r": {
+      "id": "s17-banter-r",
+      "act": 3,
+      "scene": 23,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s17-banter-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Banter",
+          "text": "Take it. I'll keep warm with my coat.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She pulls the blanket aside anyway."
+        }
+      ],
+      "next": "s17-banter-2",
+      "face": "see existing | see existing"
+    },
+    "s17-banter-2": {
+      "id": "s17-banter-2",
+      "act": 3,
+      "scene": 23,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s17-banter-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "You are not freezing for a rule I wrote. Get in here."
+        }
+      ],
+      "next": "s17-banter-3",
+      "face": "3/4 right | mock-stern frown, pointing"
+    },
+    "s17-banter-3": {
+      "id": "s17-banter-3",
+      "act": 3,
+      "scene": 23,
+      "branch": "banter",
+      "image": "/story/room-404/act3/s17-banter-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She lifts the corner of the blanket for you."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Rule five: no heroes."
+        }
+      ],
+      "next": "s18-b1",
+      "face": "high angle, looking up | cheeky grin, blanket up to her nose"
+    },
+    "s17-sweet-r": {
+      "id": "s17-sweet-r",
+      "act": 3,
+      "scene": 23,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s17-sweet-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Sweet",
+          "text": "We share it. Not a bit, not a bluff. Cold is cold.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She shifts to make room."
+        }
+      ],
+      "next": "s17-sweet-2",
+      "face": "see existing | see existing"
+    },
+    "s17-sweet-2": {
+      "id": "s17-sweet-2",
+      "act": 3,
+      "scene": 23,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s17-sweet-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "For the record, my feet are freezing."
+        },
+        {
+          "kind": "narration",
+          "text": "She presses her cold feet against your leg and laughs quietly."
+        }
+      ],
+      "next": "s17-sweet-3",
+      "face": "profile right | soft sleepy smile"
+    },
+    "s17-sweet-3": {
+      "id": "s17-sweet-3",
+      "act": 3,
+      "scene": 23,
+      "branch": "sweet",
+      "image": "/story/room-404/act3/s17-sweet-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She turns on the recorder, and you listen to yourselves breathing."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "whispering",
+          "text": "This is my favourite recording so far."
+        }
+      ],
+      "next": "s18-b1",
+      "face": "front, head resting | peaceful warm smile, eyes closed"
+    },
+    "s17-bold-r": {
+      "id": "s17-bold-r",
+      "act": 3,
+      "scene": 23,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s17-bold-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Bold",
+          "text": "Come here. I'll bring the heat, you bring the rules.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Rule four: you don't say things like that and expect me to answer calmly."
+        }
+      ],
+      "next": "s17-bold-2",
+      "face": "see existing | see existing"
+    },
+    "s17-bold-2": {
+      "id": "s17-bold-2",
+      "act": 3,
+      "scene": 23,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s17-bold-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She moves closer anyway, the bathrobe slipping further off her shoulder."
+        }
+      ],
+      "next": "s17-bold-3",
+      "face": "3/4 left, chin lowered | slow heated smile, eyes half lowered"
+    },
+    "s17-bold-3": {
+      "id": "s17-bold-3",
+      "act": 3,
+      "scene": 23,
+      "branch": "bold",
+      "image": "/story/room-404/act3/s17-bold-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Stay close. For warmth. If you tell anyone, I'll deny it."
+        }
+      ],
+      "next": "s18-b1",
+      "face": "over the shoulder, looking back | teasing glance, biting lip"
+    },
+    "s17-secret-r": {
+      "id": "s17-secret-r",
+      "act": 3,
+      "scene": 23,
+      "branch": "secret",
+      "image": "/story/room-404/act3/s17-secret-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Secret",
+          "text": "Ask why she has two huge bags for a quick gig, and what the 9 AM message to her mom is.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She is quiet for a long time."
+        }
+      ],
+      "next": "s17-secret-2",
+      "face": "see existing | see existing"
+    },
+    "s17-secret-2": {
+      "id": "s17-secret-2",
+      "act": 3,
+      "scene": 23,
+      "branch": "secret",
+      "image": "/story/room-404/act3/s17-secret-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "quietly",
+          "text": "The gig is real. The rest... I came up here to tell my mom something, and I haven't been able to."
+        }
+      ],
+      "next": "s17-secret-3",
+      "face": "profile left, looking down | vulnerable, hesitant"
+    },
+    "s17-secret-3": {
+      "id": "s17-secret-3",
+      "act": 3,
+      "scene": 23,
+      "branch": "secret",
+      "image": "/story/room-404/act3/s17-secret-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "I'll tell you. Just... not all at once."
+        },
+        {
+          "kind": "narration",
+          "text": "She looks like she wants to say more, but she stops herself."
+        }
+      ],
+      "next": "s18-b1",
+      "face": "low angle, looking up | tearful brave small smile"
+    },
+    "s18-b1": {
+      "id": "s18-b1",
+      "act": 3,
+      "scene": 24,
+      "branch": null,
+      "image": "/story/room-404/act3/s18-b1.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "2 AM. The power is still out. She sits on the window seat, knees pulled up, watching the snow."
+        }
+      ],
+      "next": "s18-b2",
+      "face": "profile right, looking out the window | quiet thoughtful expression"
+    },
+    "s18-b2": {
+      "id": "s18-b2",
+      "act": 3,
+      "scene": 24,
+      "branch": null,
+      "image": "/story/room-404/act3/s18-b2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She puts the recorder on the seat between you and presses record."
+        }
+      ],
+      "next": "s18-b3",
+      "face": "see existing | see existing"
+    },
+    "s18-b3": {
+      "id": "s18-b3",
+      "act": 3,
+      "scene": 24,
+      "branch": null,
+      "image": "/story/room-404/act3/s18-b3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Thirty seconds. Nobody's performing anymore. Are we still pretending?"
+        }
+      ],
+      "next": null,
+      "face": "front, chin lifted | serious steady gaze",
+      "choices": [
+        "honest",
+        "allin",
+        "heat",
+        "dodge"
+      ]
+    },
+    "s18-honest-r": {
+      "id": "s18-honest-r",
+      "act": 3,
+      "scene": 24,
+      "branch": "honest",
+      "image": "/story/room-404/act3/s18-honest-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Honest",
+          "text": "Part of it was never pretend. I just don't know how to say which part.",
+          "echo": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "That's the most uncomfortably honest thing I've heard. Thank you."
+        }
+      ],
+      "next": "s18-honest-2",
+      "face": "see existing | see existing"
+    },
+    "s18-honest-2": {
+      "id": "s18-honest-2",
+      "act": 3,
+      "scene": 24,
+      "branch": "honest",
+      "image": "/story/room-404/act3/s18-honest-2.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She looks down at the recorder, then back at you."
+        }
+      ],
+      "next": "s18-honest-3",
+      "face": "3/4 left | small moved smile"
+    },
+    "s18-honest-3": {
+      "id": "s18-honest-3",
+      "act": 3,
+      "scene": 24,
+      "branch": "honest",
+      "image": "/story/room-404/act3/s18-honest-3.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Then let's figure out which part. We have until the flights come back."
+        }
+      ],
+      "next": null,
+      "face": "high angle, looking up | hopeful gentle smile",
+      "actEnd": 3
+    },
+    "s18-allin-r": {
+      "id": "s18-allin-r",
+      "act": 3,
+      "scene": 24,
+      "branch": "allin",
+      "image": "/story/room-404/act3/s18-allin-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "All-in",
+          "text": "No. I haven't been pretending since the zipper. Maybe since the bar.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She stops the recording and holds the recorder."
+        }
+      ],
+      "next": "s18-allin-2",
+      "face": "see existing | see existing"
+    },
+    "s18-allin-2": {
+      "id": "s18-allin-2",
+      "act": 3,
+      "scene": 24,
+      "branch": "allin",
+      "image": "/story/room-404/act3/s18-allin-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "whispering",
+          "text": "Say it again."
+        }
+      ],
+      "next": "s18-allin-3",
+      "face": "low angle, chin up | breathless wonder, eyes shining"
+    },
+    "s18-allin-3": {
+      "id": "s18-allin-3",
+      "act": 3,
+      "scene": 24,
+      "branch": "allin",
+      "image": "/story/room-404/act3/s18-allin-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "You say it again. She laughs, and it sounds like relief."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "text": "Okay. Okay."
+        }
+      ],
+      "next": null,
+      "face": "over the shoulder, looking back | happy overwhelmed smile",
+      "actEnd": 3
+    },
+    "s18-heat-r": {
+      "id": "s18-heat-r",
+      "act": 3,
+      "scene": 24,
+      "branch": "heat",
+      "image": "/story/room-404/act3/s18-heat-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Heat",
+          "text": "I stopped pretending the second you walked out in my shirt.",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "Her pulse is visible at her throat."
+        }
+      ],
+      "next": "s18-heat-2",
+      "face": "see existing | see existing"
+    },
+    "s18-heat-2": {
+      "id": "s18-heat-2",
+      "act": 3,
+      "scene": 24,
+      "branch": "heat",
+      "image": "/story/room-404/act3/s18-heat-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "barely audible",
+          "text": "Then don't talk."
+        }
+      ],
+      "next": "s18-heat-3",
+      "face": "3/4 right, close | intense quiet longing"
+    },
+    "s18-heat-3": {
+      "id": "s18-heat-3",
+      "act": 3,
+      "scene": 24,
+      "branch": "heat",
+      "image": "/story/room-404/act3/s18-heat-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She reaches over and switches off the recorder. The snow keeps falling."
+        }
+      ],
+      "next": null,
+      "face": "profile left, eyes closed | soft surrender, leaning in",
+      "actEnd": 3
+    },
+    "s18-dodge-r": {
+      "id": "s18-dodge-r",
+      "act": 3,
+      "scene": 24,
+      "branch": "dodge",
+      "image": "/story/room-404/act3/s18-dodge-r.jpg",
+      "lines": [
+        {
+          "kind": "you",
+          "speaker": "You",
+          "direction": "Dodge",
+          "text": "Laugh it off: \"It's two in the morning. Ask me when the flights are back.\"",
+          "echo": true
+        },
+        {
+          "kind": "narration",
+          "text": "She turns the recorder off."
+        }
+      ],
+      "next": "s18-dodge-2",
+      "face": "see existing | see existing"
+    },
+    "s18-dodge-2": {
+      "id": "s18-dodge-2",
+      "act": 3,
+      "scene": 24,
+      "branch": "dodge",
+      "image": "/story/room-404/act3/s18-dodge-2.jpg",
+      "lines": [
+        {
+          "kind": "dialogue",
+          "speaker": "Hana",
+          "direction": "flat",
+          "text": "Sure. When the flights are back."
+        }
+      ],
+      "next": "s18-dodge-3",
+      "face": "profile right | hurt closed-off look"
+    },
+    "s18-dodge-3": {
+      "id": "s18-dodge-3",
+      "act": 3,
+      "scene": 24,
+      "branch": "dodge",
+      "image": "/story/room-404/act3/s18-dodge-3.jpg",
+      "lines": [
+        {
+          "kind": "narration",
+          "text": "She pulls the blanket around herself and turns to the window."
+        },
+        {
+          "kind": "narration",
+          "text": "End of Act 3."
+        }
+      ],
+      "next": null,
+      "face": "front, looking away | distant polite smile",
+      "actEnd": 3
     },
     "intro": {
       "id": "intro",
